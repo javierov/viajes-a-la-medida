@@ -756,7 +756,7 @@ html{scroll-padding-top:60px}
 
   <div class="cabs"><h3 class="rv">Elijan su cabina</h3><p class="rv">Una cabina para cada uno. Toquen la que prefieran: el precio de abajo se ajusta solo.</p>
    <div class="cgrid">
-    <button type="button" class="cab rv on" data-k="ext" aria-pressed="true"><span class="sel">Elegida</span><div class="ci"><img src="img/z-cab-ext.jpg" alt="Cabina exterior del Zuiderdam" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 1</span><h4>Cabina exterior</h4><p>Con ventana al mar. Es de categoría con vista parcialmente obstruida.</p><div class="pp"><small>Por persona, todo el viaje</small><b class="js-pe"></b></div></div></button>
+    <button type="button" class="cab rv on" data-k="ext" aria-pressed="true"><span class="sel">Elegida</span><div class="ci"><img src="img/z-cab-ext.jpg" alt="Cabina exterior del Zuiderdam" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 1</span><h4>Cabina exterior</h4><p>Con ventana al mar, para despertar mirando el océano.</p><div class="pp"><small>Por persona, todo el viaje</small><b class="js-pe"></b></div></div></button>
     <button type="button" class="cab rv" data-k="bal" aria-pressed="false"><span class="sel">Elegir</span><div class="ci"><img src="img/z-cab-bal.jpg" alt="Cabina con balcón del Zuiderdam" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 2</span><h4>Cabina con balcón</h4><p>Con balcón privado y puerta de vidrio al mar, para ver llegar cada isla.</p><div class="pp"><small>Por persona, todo el viaje</small><b class="js-pb"></b></div></div></button>
    </div>
   </div>
@@ -921,7 +921,7 @@ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')
 let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)mv(dx<0?1:-1);x0=null},{passive:true});}
 
 /* precios */
-const PR={1:{ext:3567,bal:3765},2:{ext:4401,bal:4599}},FX={c:1023,t:1037};
+const PR={1:{ext:3567,bal:3765},2:{ext:4401,bal:4599}},FX={c:1037,t:1051};
 const fm=n=>n.toLocaleString('es-CL');
 const sel={1:'ext',2:'ext'};let alt=1;
 const pick=(a,k)=>{const R=document.getElementById('alt'+a),tot=PR[a][k];sel[a]=k;
