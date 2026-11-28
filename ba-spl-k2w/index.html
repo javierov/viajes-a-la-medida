@@ -482,7 +482,7 @@ html,body{max-width:100%}
 @media(min-width:760px){.appx{grid-template-columns:1.25fr 1fr;padding:34px 34px 0 36px;align-items:end}.appx .ax{padding-bottom:34px;align-self:center}.appx .ph{width:270px}}
 .appx .it.au i{width:22px;height:22px;flex:0 0 22px;background:#e0602d;color:#fff;font:700 9px/22px var(--t);text-align:center;padding-left:2px}
 :root{--ba:#3b82c4;--rio:#e0602d;--ilha:#2c8a68;--camb:#c4862a;--pde:#8b2f62;--sea:#1d6aa8}
-.cover.sea{background:linear-gradient(180deg,#132a5c 0%,#2b4f8f 45%,#c9875a 100%)}
+.cover.sea{background:linear-gradient(180deg,#132a5c 0%,#2b4f8f 55%,#2a3a2c 100%)}
 @media (min-width:900px){.hero:before{background:linear-gradient(180deg,rgba(14,30,70,.7) 0%,rgba(14,30,70,.25) 40%,transparent 58%)}.hero img{object-position:50% 40%}}
 @media (max-width:899px){.hero img{object-position:22% 40%}}
 .sp img{aspect-ratio:1}
@@ -504,8 +504,8 @@ html,body{max-width:100%}
 .cab p{margin:0 0 10px;color:var(--mut);font-size:15.5px}
 .cab .pp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid #eee5d6;padding-top:12px;margin-top:12px}
 .cab .pp small{font:700 12px/1.2 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-.cab .pp b{font:400 26px/1 var(--h)}
-.cab .sel{position:absolute;left:10px;top:10px;background:#fff;color:var(--ink);font:700 12px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.cab .pp b{font:400 26px/1 var(--h);white-space:nowrap}
+.cab .sel{z-index:3;position:absolute;left:10px;top:10px;background:#fff;color:var(--ink);font:700 12px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .cab.on .sel{background:var(--sea);color:#fff}
 .cab .sel:before{content:"○ ";}
 .cab.on .sel:before{content:"● ";}
@@ -595,7 +595,7 @@ html,body{max-width:100%}
 
   <article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos del hotel" id="galH"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thH"></div><div class="sb"><span class="tag">Su casa en Buenos Aires</span><h3>Dazzler by Wyndham Buenos Aires Recoleta</h3><div class="zone">Recoleta · Av. Gral. Las Heras 2163, a 250 m del Cementerio de la Recoleta</div><div class="chips"><span>Desayuno buffet incluido</span><span>Piscina en la azotea</span><span>Solárium</span><span>WiFi gratis</span><span>Recepción 24 horas</span><span>A 200 m del metro</span></div><div class="room">Una habitación single para cada uno, con desayuno. Check-in desde las 14:00, check-out hasta las 10:00.</div></div></article>
 
-  <div class="corners"><h3 class="rv">Imperdibles</h3><p class="rv">Para la tarde del sábado, antes de embarcar.</p><div class="pols" id="mustBA"></div></div>
+  <div class="corners"><h3 class="rv">Imperdibles</h3><p class="rv">Para la tarde del sábado, además del Obelisco de la postal.</p><div class="pols" id="mustBA"></div></div>
 
   <div class="home rv">Domingo 7: desayuno, check-out y embarque en el puerto de Buenos Aires. El MSC Splendida zarpa a las <b>18:00</b>.</div>
  </div>
@@ -608,12 +608,12 @@ html,body{max-width:100%}
 
   <div class="cabs"><h3 class="rv">Elijan su cabina</h3><p class="rv">Una cabina para cada uno. Toquen la que prefieran: el precio de abajo se ajusta solo.</p>
    <div class="cgrid">
-    <button type="button" class="cab rv on" data-k="ext" aria-pressed="true"><span class="sel">Elegida</span><div class="ci"><img src="img/cab-externa.jpg" alt="Cabina externa con ventana al mar" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 1</span><h4>Cabina externa</h4><p>Con ventana al mar, para despertar mirando el océano.</p><div class="pp"><small>Por persona, todo el viaje</small><b id="pe">USD 3.937</b></div></div></button>
-    <button type="button" class="cab rv" data-k="bal" aria-pressed="false"><span class="sel">Elegir</span><div class="ci"><img src="img/cab-balcon.jpg" alt="Cabina con balcón privado" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 2</span><h4>Cabina con balcón</h4><p>Con balcón privado: el café de la mañana o el atardecer, afuera y sin moverse.</p><div class="pp"><small>Por persona, todo el viaje</small><b id="pb">USD 4.135</b></div></div></button>
+    <button type="button" class="cab rv on" data-k="ext" aria-pressed="true"><span class="sel">Elegida</span><div class="ci"><img src="img/cab-externa.jpg" alt="Cabina externa con ventana al mar" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 1</span><h4>Cabina externa</h4><p>Con ventana al mar, para despertar mirando el océano.</p><div class="pp"><small>Por persona, todo el viaje</small><b id="pe">USD 3.567</b></div></div></button>
+    <button type="button" class="cab rv" data-k="bal" aria-pressed="false"><span class="sel">Elegir</span><div class="ci"><img src="img/cab-balcon.jpg" alt="Cabina con balcón privado" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 2</span><h4>Cabina con balcón</h4><p>Con balcón privado: el café de la mañana o el atardecer, afuera y sin moverse.</p><div class="pp"><small>Por persona, todo el viaje</small><b id="pb">USD 3.765</b></div></div></button>
    </div>
   </div>
 
-  <article class="stay rv onb"><div class="yv"><video id="yv" src="img/splendida-video.mp4" poster="img/splendida-poster.jpg" playsinline preload="none" controls></video><button class="pl" id="ypl" aria-label="Ver el video del MSC Splendida"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>El barco en video · 3 min</span></button></div><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos del barco" id="galB"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thB"></div><div class="sb"><span class="tag">Vida a bordo</span><h3>Ocho noches para disfrutar</h3><div class="zone">18 cubiertas · renovado en 2017</div><div class="chips"><span>Parque acuático</span><span>Piscina cubierta con techo de vidrio</span><span>Cine 4D</span><span>Teatro con shows cada noche</span><span>Casino</span><span>Spa y gimnasio</span></div><div class="room">La tarifa incluye agua mineral, café y la tasa de servicio. Además les sumamos el Paquete Easy de bebidas y wifi para un dispositivo, para que estén conectados en alta mar.</div></div></article>
+  <article class="stay rv onb"><div class="yv"><video id="yv" src="img/splendida-video.mp4" poster="img/splendida-poster.jpg" playsinline preload="none" controls></video><button class="pl" id="ypl" aria-label="Ver el video del MSC Splendida"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>El barco en video · 3 min</span></button></div><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos del barco" id="galB"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thB"></div><div class="sb"><span class="tag">Vida a bordo</span><h3>Ocho noches para disfrutar</h3><div class="zone">18 cubiertas · renovado en 2017</div><div class="chips"><span>Parque acuático</span><span>Piscina cubierta con techo de vidrio</span><span>Cine 4D</span><span>Teatro con shows cada noche</span><span>Casino</span><span>Spa y gimnasio</span></div><div class="room">La tarifa incluye agua mineral, café y la tasa de servicio. El precio ya incluye el Paquete Easy de bebidas y wifi para un dispositivo, para que estén conectados en alta mar.</div></div></article>
 
   <div class="route"><h3 class="rv">La ruta</h3><p class="rv">Subiendo por la costa de Brasil y de vuelta por Uruguay.</p>
    <div class="rt rv">
@@ -647,7 +647,7 @@ html,body{max-width:100%}
   <h2 class="rv">La cuenta, sin sorpresas</h2>
   <div class="seg rv" role="group" aria-label="Elegir cabina"><button type="button" data-k="ext" class="on" aria-pressed="true">Cabina externa</button><button type="button" data-k="bal" aria-pressed="false">Cabina con balcón</button></div>
   <div class="pt rv">
-   <div class="a"><small>Valor por persona · todo el viaje</small><div class="n"><span>USD</span><em id="tot" style="font-style:normal">3.937</em></div><p>En base a cabina single y habitación single, con pasajes, traslados y seguro de viaje.</p></div>
+   <div class="a"><small>Valor por persona · todo el viaje</small><div class="n"><span>USD</span><em id="tot" style="font-style:normal">3.567</em></div><p>En base a cabina single y habitación single, con pasajes, traslados y seguro de viaje.</p></div>
    <div class="b"><span>Ticket del viaje</span><span id="dos">Los dos: USD 7.874</span></div>
   </div>
   <div class="sum rv">
@@ -705,7 +705,7 @@ html,body{max-width:100%}
  </div>
 </section>
 
-<!--VIDEO-->
+<section class="vid"><div class="wrap"><h2 class="rv">¡Dale play!</h2><div class="vbox rv"><video id="vid" src="img/video-ba-30s.mp4" poster="img/poster-ba.jpg" muted playsinline loop preload="metadata" controls></video><b>El viaje en 30 segundos</b><button class="snd" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Con música</button></div></div></section>
 
 <section class="end">
  <div class="wrap">
@@ -745,8 +745,8 @@ fill(document.getElementById('galH'),document.getElementById('thH'),[['h-fachada
 fill(document.getElementById('galB'),document.getElementById('thB'),[['b-proa','El MSC Splendida'],['b-cubierta','Cubierta de piscinas'],['b-equatore','Piscina cubierta con techo de vidrio'],['b-playadelsol','Piscina Playa del Sol'],['b-solarium','Solárium en lo alto del barco'],['b-buffet','Buffet Pago Pago'],['b-reggia','Comedor La Reggia'],['b-butchers','Butcher\'s Cut, asador'],['b-teatro','Teatro The Strand'],['b-cine4d','Cine 4D'],['b-casino','Casino Royal Palm'],['b-piazzetta','La Piazzetta, café'],['b-spa','Spa MSC Aurea'],['b-malta','El Splendida en el Mediterráneo']]);
 document.querySelectorAll('.nb.l').forEach(b=>b.innerHTML=arrow(0));document.querySelectorAll('.nb.r').forEach(b=>b.innerHTML=arrow(1));
 
-const M=[['i-ba-caminito','Caminito, en La Boca','La calle-museo de casas de colores, con artistas, tango en la vereda y el estadio de Boca a pocas cuadras.'],['i-ba-obelisco','El Obelisco','El símbolo de la ciudad, en la avenida 9 de Julio, la más ancha del mundo. De ahí sale la calle Corrientes, la de los teatros.'],['h-vista','El Cementerio de la Recoleta','A pasos del hotel: mausoleos de mármol, esculturas y la tumba de Evita. Al lado, plazas y cafés para la tarde.']];
-document.getElementById('mustBA').innerHTML=M.map((s,k)=>`<div class="pc rv" style="--r:${[1.6,-1.4,1.2][k]}deg"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('');
+const M=[['i-ba-caminito','Caminito, en La Boca','La calle-museo de casas de colores, con artistas, tango en la vereda y el estadio de Boca a pocas cuadras.'],['h-vista','El Cementerio de la Recoleta','A pasos del hotel: mausoleos de mármol, esculturas y la tumba de Evita. Al lado, plazas y cafés para la tarde.']];
+document.getElementById('mustBA').innerHTML=M.map((s,k)=>`<div class="pc rv" style="--r:${[1.6,-1.4][k]}deg"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('');
 
 document.querySelectorAll('.gw').forEach(w=>{
  const g=w.querySelector('.gal'),n=g.children.length,ct=w.querySelector('.cnt');ct.textContent='1 / '+n;
@@ -776,15 +776,15 @@ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')
 let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)mv(dx<0?1:-1);x0=null},{passive:true});}
 
 /* precios */
-const P={ext:3567,bal:3765},EXTRA=370,FX={c:1023,t:1037};
+const P={ext:3567,bal:3765},EXTRA=0,PK=370,FX={c:1023,t:1037};
 const fm=n=>n.toLocaleString('es-CL');
 document.getElementById('pe').textContent='USD '+fm(P.ext+EXTRA);
 document.getElementById('pb').textContent='USD '+fm(P.bal+EXTRA);
 const pick=k=>{const tot=P[k]+EXTRA;
  document.getElementById('tot').textContent=fm(tot);
  document.getElementById('dos').textContent='Los dos: USD '+fm(tot*2);
- document.getElementById('sl1').textContent=k==='ext'?'Viaje con cabina externa':'Viaje con cabina con balcón';
- document.getElementById('sv1').textContent='USD '+fm(P[k]);
+ document.getElementById('sl1').textContent='Vuelos, traslado, hotel, crucero ('+(k==='ext'?'cabina externa':'con balcón')+') y seguro';
+ document.getElementById('sv1').textContent='USD '+fm(P[k]-PK);
  document.getElementById('sv2').textContent='USD '+fm(tot);
  document.getElementById('fc').textContent='$'+fm(FX.c);document.getElementById('ft').textContent='$'+fm(FX.t);
  document.getElementById('pc').textContent='≈ $'+fm(tot*FX.c);document.getElementById('pt2').textContent='≈ $'+fm(tot*FX.t);
@@ -818,6 +818,12 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  addEventListener('resize',()=>{meas();upd()});addEventListener('load',()=>{meas();upd()});meas();upd();
 }
 const sg=document.getElementById('sig');new IntersectionObserver(es=>es.forEach(e=>sg.classList.toggle('in',e.isIntersecting)),{threshold:.9}).observe(sg);
+
+const vd=document.getElementById('vid'),sb=document.getElementById('snd');
+if(vd){let vb=false;const L=()=>{if(vb)return;vb=true;lv.disconnect();fetch(vd.currentSrc||vd.src).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const t=vd.currentTime,pl=!vd.paused,m=vd.muted;vd.src=URL.createObjectURL(b);vd.muted=m;vd.addEventListener('loadedmetadata',()=>{try{vd.currentTime=t}catch(e){}if(pl)vd.play().catch(()=>{})},{once:true})}).catch(()=>{vb=false})};const lv=new IntersectionObserver(es=>{if(es[0].isIntersecting)L()},{rootMargin:'900px 0px'});lv.observe(vd);vd.addEventListener('play',L);vd.addEventListener('pointerdown',L);}
+if(vd){const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(vd.muted)vd.play().catch(()=>{})}else vd.pause()}),{threshold:.5});vo.observe(vd);
+sb.onclick=()=>{vd.muted=false;vd.currentTime=0;vd.play().catch(()=>{});sb.classList.add('off')};
+vd.addEventListener('volumechange',()=>sb.classList.toggle('off',!vd.muted));}
 }
 </script>
 </body>
