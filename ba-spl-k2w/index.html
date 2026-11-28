@@ -566,6 +566,7 @@ html,body{max-width:100%}
 .altbar button:focus-visible{outline:3px solid #ffd84d;outline-offset:-3px}
 html{scroll-padding-top:60px}
 .altlab{font:700 13px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;color:#ffd84d;margin:10px 0 0}
+@media (min-width:760px){#mustBA>.pc:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}}
 </style>
 </head>
 <body>
@@ -631,7 +632,7 @@ html{scroll-padding-top:60px}
 
   <article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos del hotel" id="galH"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thH"></div><div class="sb"><span class="tag">Su casa en Buenos Aires</span><h3>Dazzler by Wyndham Buenos Aires Recoleta</h3><div class="zone">Recoleta · Av. Gral. Las Heras 2163, a 250 m del Cementerio de la Recoleta</div><div class="chips"><span>Desayuno buffet incluido</span><span>Piscina en la azotea</span><span>Solárium</span><span>WiFi gratis</span><span>Recepción 24 horas</span><span>A 200 m del metro</span></div><div class="room">Una habitación single para cada uno, con desayuno. Check-in desde las 14:00, check-out hasta las 10:00.</div></div></article>
 
-  <div class="corners"><h3 class="rv">Imperdibles</h3><p class="rv">Para la tarde del sábado, a pasos del hotel.</p><div class="pols" id="mustBA"></div></div>
+  <div class="corners"><h3 class="rv">Imperdibles</h3><p class="rv">Para hacer pausas cómodas, sentarse a conversar y disfrutar de la arquitectura porteña.</p><div class="pols" id="mustBA"></div></div>
 
   <div class="home rv">Domingo 7: desayuno, check-out y embarque en el puerto de Buenos Aires. La naviera asigna la hora de embarque, y el almuerzo ya es a bordo. El MSC Splendida zarpa a las <b>18:00</b>.</div>
  </div>
@@ -890,9 +891,9 @@ fill(document.getElementById('galH2'),document.getElementById('thH2'),[['m-facha
 fill(document.getElementById('galB2'),document.getElementById('thB2'),[['z-lido','Piscina Lido'],['z-observacion','Cubierta para tomar sol'],['z-hydro','Piscina de hidroterapia del spa'],['z-spa-b','Spa Greenhouse'],['z-worldstage','Teatro World Stage'],['z-bbking','B.B. King\'s Blues Club'],['z-crowsnest','Crow\'s Nest, con vista al mar'],['z-pinnacle','Pinnacle Grill'],['z-canaletto','Canaletto, cocina italiana']]);
 document.querySelectorAll('.nb.l').forEach(b=>b.innerHTML=arrow(0));document.querySelectorAll('.nb.r').forEach(b=>b.innerHTML=arrow(1));
 
-const M=[['i-ba-biela','Un café en La Biela','El café clásico de Recoleta, frente al cementerio, donde se juntaban Borges y Bioy Casares. Ideal para una pausa en la terraza bajo el gomero.'],['i-ba-ccr','Centro Cultural Recoleta','Un antiguo convento convertido en centro cultural, al lado del cementerio: exposiciones, terrazas y entrada libre.']];
+const M=[['i-ba-biela','La Biela Recoleta','Av. Pres. Manuel Quintana 596. Frente a Plaza Francia. Es el café histórico más emblemático del barrio (fundado en 1850), con mesas bajo la sombra del Gran Gomero y estatuas de Jorge Luis Borges y Adolfo Bioy Casares en su salón. Ideal para un café con medialunas y ver pasar la vida porteña.'],['i-ba-muye','Muye Restaurante','Ayacucho 1563. Una casona histórica restaurada con un jardín interior muy tranquilo, platos cuidados y buen café, a menos de 10 minutos caminando del hotel.'],['i-ba-croque','Croque Madame Recoleta','Av. Callao 1540. Funciona dentro del histórico Colegio de Escribanos, a unos 10 minutos a pie. Tiene salones neoclásicos muy silenciosos, excelente atención y una carta de estilo francés e internacional ideal para almorzar o tomar el té.']];
 document.getElementById('mustMIA').innerHTML=[['i-miami-oceandrive','Ocean Drive','La avenida frente al mar de South Beach, con sus edificios art déco de colores pastel, cafés y palmeras.'],['m-playa','La playa de Miami Beach','Arena blanca y las casetas de salvavidas de colores, a seis cuadras del hotel.']].map((s,k)=>`<div class="pc rv" style="--r:${[1.4,-1.3][k]}deg"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('');
-document.getElementById('mustBA').innerHTML=M.map((s,k)=>`<div class="pc rv" style="--r:${[1.6,-1.4,-1.2,1.3][k]}deg"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('');
+document.getElementById('mustBA').innerHTML=M.map((s,k)=>`<div class="pc rv" style="--r:${[1.6,-1.4,1.2][k]}deg"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('');
 
 document.querySelectorAll('.gw').forEach(w=>{
  const g=w.querySelector('.gal'),n=g.children.length,ct=w.querySelector('.cnt');ct.textContent='1 / '+n;
