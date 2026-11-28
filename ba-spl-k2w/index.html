@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>¡Todos a bordo! · Crucero desde Buenos Aires</title>
+<meta name="description" content="Una propuesta de viaje: Buenos Aires y crucero MSC Splendida por Brasil y Uruguay, marzo 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡Todos a bordo! · Crucero desde Buenos Aires">
+<meta property="og:description" content="Buenos Aires y crucero por Río de Janeiro, Ilhabela, Camboriú y Punta del Este · marzo 2027. Una propuesta de Catalina Rozas, viajes a la medida.">
+<meta property="og:url" content="https://viajes-a-la-medida.pages.dev/ba-spl-k2w/">
+<meta property="og:image" content="https://viajes-a-la-medida.pages.dev/ba-spl-k2w/img/portada-wa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* VOICE: entusiasta y cercana, como una postal de alguien que ya está allá.
+   IDEA: un pasaporte con timbres, pase de abordar y postales: el viaje se arma como un álbum.
+   PICTURE: fotos tipo polaroid inclinadas y un timbre de color por ciudad que cae al hacer scroll.
+   COLOUR and TYPE: papel #fbf6ee, tinta #1f1d36; un color por ciudad. Archivo Black + DM Sans.
+   LAYOUT: portada con abanico de fotos, pase de abordar, tira de timbres, una postal por ciudad, ticket del precio. */
+@font-face{font-family:AB;src:url(fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--pap:#fbf6ee;--pap2:#f1e8da;--ink:#1f1d36;--mut:#5f5a6e;
+ --mad:#d9412f;--bcn:#eaa922;--par:#2d5bb5;--flo:#2c8a68;--rom:#8b2f62;
+ --h:AB,"Arial Black",Impact,sans-serif;--t:DM,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--pap);color:var(--ink);font:17px/1.55 var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:.95;letter-spacing:-.01em}
+p{margin:0 0 .8em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,18px)}
+.tag{display:inline-block;font:700 13px/1 var(--t);text-transform:uppercase;letter-spacing:.1em;padding:7px 10px;background:var(--ink);color:var(--pap)}
+
+/* portada */
+.cover{background:var(--ink);color:var(--pap);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;position:relative}
+.ctop{display:flex;justify-content:space-between;gap:10px;padding:18px max(5vw,18px);font:500 13px/1.3 var(--t);text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.fan{position:relative;height:100%;min-height:300px;max-height:520px;margin:0 auto;width:min(100%,560px);align-self:center}
+.pol{position:absolute;left:50%;top:50%;width:46%;background:#fff;padding:7px 7px 30px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:translate(-50%,-50%) rotate(var(--r)) translate(var(--x),var(--y));transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.pol img{aspect-ratio:3/4;width:100%;object-fit:cover}
+.pol b{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:700 12px/1 var(--t);text-transform:uppercase;letter-spacing:.12em;color:var(--ink)}
+.cbot{padding:0 max(5vw,18px) 26px;position:relative}
+.cover h1{font-size:clamp(60px,17vw,140px);line-height:.85;color:var(--pap)}
+.cover h1 em{font-style:normal;color:var(--bcn)}
+.cover .sub{margin-top:24px;font:500 18px/1.35 var(--t);max-width:30ch}
+.cover .sub b{color:var(--bcn)}
+.cstamp{position:absolute;right:max(4vw,12px);top:calc(-1 * clamp(104px,27vw,150px));z-index:6;width:clamp(92px,24vw,140px);transform:rotate(-14deg)}
+
+/* pase de abordar */
+.pass{margin:-1px 0 0;padding:44px 0 10px;background:var(--pap)}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr);background:#fff;box-shadow:0 10px 30px rgba(31,29,54,.12);position:relative}
+.tk{padding:20px 20px 18px}
+.tk .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:16px}
+.tk small{display:block;font:700 11px/1.2 var(--t);text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.tk strong{display:block;font:400 22px/1.1 var(--h);margin-top:4px}
+.tk .big{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.tk .big span{font:400 clamp(40px,12vw,64px)/1 var(--h)}
+.tk .big svg{flex:1;height:30px;min-width:40px}
+.tk .big i{display:block;font:700 11px/1.2 var(--t);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.stub{border-top:3px dashed var(--pap2);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bcn);position:relative}
+.stub:before,.stub:after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--pap)}
+.stub:before{left:-13px}.stub:after{right:-13px}
+.stub b{font:400 clamp(44px,13vw,70px)/1 var(--h)}
+.stub span{font:700 14px/1.25 var(--t);text-transform:uppercase;letter-spacing:.06em;max-width:15ch;text-align:right}
+.bars{height:46px;width:120px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 9px)}
+
+.hello{padding:34px 0 10px}
+.hello h2{font-size:clamp(34px,9vw,58px)}
+.hello p{font-size:19px;max-width:42ch;margin-top:12px}
+.duo{display:grid;gap:14px;margin-top:20px}
+.duo div{padding:18px 18px 16px;color:#fff;transform:rotate(var(--r))}
+.duo h3{font-size:22px;margin-bottom:6px}
+.duo p{margin:0;font-size:16px;opacity:.95}
+
+/* tira de timbres */
+.strip{padding:30px 0 40px}
+.strip h2{font-size:clamp(30px,8vw,48px)}
+.stamps{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 0 22px;scrollbar-width:none;overscroll-behavior-x:contain}
+.stamps::-webkit-scrollbar{display:none}
+.stamps a{flex:0 0 calc(50% - 4px);scroll-snap-align:start;scroll-snap-stop:always;text-decoration:none;color:inherit;text-align:center}
+@media (min-width:560px){.stamps a{flex-basis:calc(33.333% - 6px)}}
+@media (min-width:860px){.stamps a{flex-basis:calc(20% - 7px)}}
+.stamps a svg{width:min(120px,100%);height:auto;aspect-ratio:1;transform:rotate(var(--r))}
+.stamps a small{display:block;font:700 13px/1.2 var(--t);margin-top:4px}
+.via{font:500 14px/1.4 var(--t);color:var(--mut);margin-top:6px}
+
+/* ciudad */
+.city{padding:0 0 54px;position:relative}
+.band{background:var(--c);color:#fff;padding:40px 0 120px;position:relative;overflow:hidden}
+.band .wrap{position:relative}
+.band .no{font:700 13px/1 var(--t);text-transform:uppercase;letter-spacing:.14em;opacity:.9}
+.band h2{font-size:clamp(46px,13.5vw,140px);margin-top:8px;line-height:.9}
+.band .when{font:500 17px/1.35 var(--t);margin-top:12px;max-width:30ch}
+.bst{position:absolute;right:max(2vw,6px);top:-58px;z-index:4;width:clamp(96px,26vw,140px)}
+.post{margin:-96px auto 0;max-width:820px;padding:0 max(5vw,18px);position:relative;z-index:2}
+.card{background:#fff;padding:10px 10px 0;box-shadow:0 16px 34px rgba(31,29,54,.18);transform:rotate(-1.2deg)}
+.card>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .cap{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 6px 14px;font:700 13px/1.2 var(--t);text-transform:uppercase;letter-spacing:.1em}
+.card .cap i{font-style:normal;color:var(--c)}
+.stay{margin-top:30px;background:#fff;box-shadow:0 8px 24px rgba(31,29,54,.08);border-top:8px solid var(--c)}
+.gw{position:relative}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}
+.nb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.nb svg{width:18px;height:18px}
+.nb.l{left:10px}.nb.r{right:10px}
+.nb:focus-visible,.gal:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.cnt{position:absolute;right:10px;top:10px;background:var(--ink);color:#fff;font:700 12px/1 var(--t);padding:6px 8px}
+.sb{padding:20px 20px 22px}
+.sb .tag{background:var(--c)}
+.sb h3{font-size:clamp(26px,6.5vw,34px);margin-top:12px}
+.sb .zone{color:var(--mut);margin:6px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--pap);border:2px solid var(--ink);padding:5px 9px;font:500 14px/1.25 var(--t)}
+.room{margin-top:14px;font-size:15px;color:var(--mut)}
+.own{margin-top:30px;background:var(--ink);color:var(--pap);padding:22px}
+.own h3{font-size:28px;margin:12px 0 6px}
+.own p{margin:0;opacity:.9}
+.own .tag{background:var(--c)}
+.corners{margin-top:34px}
+.corners h3{font-size:clamp(26px,7vw,38px)}
+.corners>p{color:var(--mut);margin:6px 0 16px}
+.pols{display:grid;gap:22px}
+.pc{background:#fff;padding:9px 9px 14px;box-shadow:0 10px 24px rgba(31,29,54,.14);transform:rotate(var(--r))}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pc b{display:block;font:400 19px/1.1 var(--h);margin:12px 4px 4px}
+.pc p{margin:0 4px;font-size:15.5px;color:var(--mut)}
+
+/* precio */
+.price{background:var(--ink);color:var(--pap);padding:54px 0}
+.price h2{font-size:clamp(36px,10vw,64px)}
+.pt{margin-top:22px;background:var(--pap);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr)}
+.pt .a{padding:20px}
+.pt .a small{font:700 12px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pt .n{font:400 clamp(60px,19vw,110px)/.95 var(--h);margin-top:6px}
+.pt .n span{font-size:.3em;vertical-align:1.6em;margin-right:6px;color:var(--mad)}
+.pt .a p{margin:8px 0 0;color:var(--mut);font-size:16px}
+.pt .b{border-top:3px dashed #d9cfbf;padding:16px 20px;background:var(--mad);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pt .b span{font:700 14px/1.3 var(--t);text-transform:uppercase;letter-spacing:.06em}
+.tog{background:#fff;color:var(--ink);border:0;font:700 15px/1 var(--t);padding:13px 16px;cursor:pointer;min-height:44px}
+.tog:focus-visible{outline:3px solid var(--bcn)}
+.det{display:none;margin-top:14px}
+.det.open{display:block}
+.det div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(251,246,238,.18)}
+.det div span:first-child{display:flex;align-items:center;gap:10px}
+.det div span:first-child i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.det div span:last-child{font-weight:700;white-space:nowrap}
+.det .t{border:0;font-weight:700}
+.note{font-size:14px;opacity:.75;margin-top:16px}
+
+/* stickers */
+.why{padding:52px 0 30px}
+.why h2{font-size:clamp(34px,9vw,58px)}
+.stk{display:grid;gap:16px;margin-top:22px}
+.stk div{padding:20px;color:#fff;transform:rotate(var(--r));box-shadow:0 8px 18px rgba(31,29,54,.15)}
+.stk b{display:block;font:400 22px/1.1 var(--h);margin-bottom:6px}
+.stk p{margin:0;font-size:16px}
+
+/* cierre */
+.end{padding:40px 0 70px;text-align:center}
+.end h2{font-size:clamp(42px,13vw,110px);line-height:.85}
+.end p{max-width:30ch;margin:16px auto 26px;font-size:19px}
+.go{will-change:transform;display:inline-grid;place-items:center;width:200px;height:200px;border-radius:50%;background:var(--mad);color:#fff;text-decoration:none;font:400 26px/1 var(--h);text-transform:uppercase;box-shadow:0 0 0 6px var(--pap),0 0 0 9px var(--mad),0 14px 30px rgba(217,65,47,.35);transform:rotate(-8deg);transition:transform .25s}
+.go:hover{transform:rotate(0) scale(1.04)}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:12px}
+.go small{display:block;font:700 12px/1.2 var(--t);letter-spacing:.12em;margin-top:6px}
+.go svg{width:30px;height:30px;margin:0 auto 8px}
+.sig{margin-top:34px;font-size:16px;color:var(--mut)}
+.sig b{display:block;font:400 22px/1.1 var(--h);color:var(--ink)}
+.foot{background:var(--ink);color:#a7a2b8;font-size:13px;padding:18px max(5vw,18px) 26px}
+.foot a{color:#d6d1e4}
+
+.rv{opacity:0;transform:translateY(26px) rotate(var(--r,0deg));transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:rotate(var(--r,0deg))}
+.slam{opacity:0;transform:scale(1.7) rotate(-30deg)}
+.slam.in{opacity:1;transform:scale(1) rotate(-14deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+@media (prefers-reduced-motion:reduce){.rv,.slam{opacity:1!important;transition:none!important}.slam{transform:rotate(-14deg)}html{scroll-behavior:auto}.pol{transition:none}}
+
+@media (min-width:760px){
+ .ticket{grid-template-columns:minmax(0,1fr) 230px}
+ .stub{border-top:0;border-left:3px dashed var(--pap2);flex-direction:column;justify-content:center;text-align:center}
+ .stub span{text-align:center}
+ .stub:before{left:-13px;top:-13px}.stub:after{left:-13px;right:auto;top:auto;bottom:-13px}
+ .duo,.pols{grid-template-columns:1fr 1fr}
+ .stay .sb{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:24px 26px 26px}.stay .sb>.tag,.stay .sb>h3,.stay .sb>.zone{grid-column:1/-1}.stay .sb .room{margin-top:0}
+ .stk{grid-template-columns:repeat(3,1fr)}
+ .pt{grid-template-columns:minmax(0,1fr) 260px}
+ .pt .b{border-top:0;border-left:3px dashed #d9cfbf;flex-direction:column;justify-content:center;text-align:center}
+}
+.vid{background:var(--ink);color:var(--pap);padding:52px 0}.vid h2{font-size:clamp(36px,10vw,62px);margin-bottom:22px;color:var(--pap)}.vbox{position:relative;max-width:460px;margin:0 auto;background:#fff;padding:10px 10px 46px;transform:rotate(-1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.4)}.vbox video{display:block;width:100%;aspect-ratio:4/5;background:#1f1d36}.vbox>b{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:700 13px/1 var(--t);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}.snd{position:absolute;left:22px;top:22px;display:flex;align-items:center;gap:8px;background:var(--mad);color:#fff;border:0;font:700 15px/1 var(--t);padding:12px 14px;min-height:44px;cursor:pointer}.snd svg{width:20px;height:20px}.snd:focus-visible{outline:3px solid #fff}.snd.off{display:none}
+.sig b,.sig span{display:block;opacity:0;transform:translateX(-48px);transition:opacity .35s ease-out,transform .35s ease-out}
+.sig span{transition-delay:.18s}
+.sig.in b,.sig.in span{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sig b,.sig span{opacity:1;transform:none;transition:none}}
+html{overflow-x:clip}
+html,body{max-width:100%}
+.sw{position:relative;padding:0 46px}.sw.rv{transform:translateY(26px)}.sw.rv.in{transform:none}
+.sw:after{content:none}
+.sw.end:after{opacity:0}
+.sa{position:absolute;top:76px;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--pap);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(31,29,54,.3);transition:opacity .25s,transform .2s}
+.sa svg{width:22px;height:22px}
+.sa.l{left:-4px}.sa.r{right:-4px}
+.sa:active{transform:translateY(-50%) scale(.92)}
+.sa:focus-visible{outline:3px solid var(--bcn);outline-offset:2px}
+.sa[hidden]{display:grid;opacity:0;pointer-events:none}
+.sa.r:not([hidden]){animation:nudge 1.6s ease-in-out 3}
+@keyframes nudge{0%,100%{transform:translateY(-50%)}50%{transform:translateY(-50%) translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.sa.r{animation:none!important}}
+.fx{margin-top:16px;background:rgba(251,246,238,.08);border:2px dashed rgba(251,246,238,.35);padding:16px 18px}
+.fxh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:8px}
+.fxh small{font:700 12px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--bcn)}
+.fxh b{font:700 14px/1.3 var(--t)}
+.fxr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(251,246,238,.15)}
+.fxr span{font-weight:500}
+.fxr strong{font:400 22px/1 var(--h);white-space:nowrap}
+.fxr em{font-style:normal;font-size:14px;opacity:.75;white-space:nowrap;text-align:right;min-width:9ch}
+.gf{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:start}
+.gf img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gf figcaption{position:absolute;left:10px;bottom:10px;background:rgba(31,29,54,.82);color:#fff;font:700 13px/1 var(--t);padding:7px 10px}
+.gf img{aspect-ratio:3/2!important}
+.th{display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--ink);scrollbar-width:none}
+.th::-webkit-scrollbar{display:none}
+.th button{flex:0 0 auto;width:64px;height:46px;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+.th button img{width:100%;height:100%;object-fit:cover;display:block}
+.th button.on{opacity:1;border-color:var(--c)}
+.th button:focus-visible{outline:2px solid #fff}
+@media (min-width:760px){.th button{width:84px;height:58px}}
+:root{--la:#e0602d;--sea:#1d6aa8;--cab:#c4862a;--maz:#2c8a68;--pv:#8b2f62;--bd:#d63f86}
+.cover h1 em{color:#f2a541}
+.cover .sub b{color:#f2a541}
+.car{margin-top:30px;background:var(--ink);color:var(--pap);display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.car .ci{background:#fff;display:grid;place-items:center;padding:14px}
+.car .ci img{width:100%;max-width:300px}
+.car .cb{padding:20px 20px 22px}
+.car .tag{background:var(--c)}
+.car h3{font-size:clamp(24px,6vw,30px);margin:12px 0 6px}
+.car p{margin:0 0 12px;opacity:.9}
+.car .chips span{background:transparent;border-color:rgba(251,246,238,.5);color:var(--pap)}
+.plan{margin-top:34px}
+.plan>h3{font-size:clamp(26px,7vw,38px)}
+.plan>p{color:var(--mut);margin:6px 0 16px}
+.days{display:grid;gap:16px}
+.day{background:#fff;box-shadow:0 8px 22px rgba(31,29,54,.1);border-left:8px solid var(--c);padding:18px 18px 16px}
+.day small{font:700 12px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.day b{display:block;font:400 22px/1.1 var(--h);margin:6px 0 10px}
+.day ul{margin:0;padding:0;list-style:none}
+.day li{padding:6px 0 6px 0;border-top:1px solid #eee5d6;font-size:15.5px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
+.day li i{font-style:normal;font-weight:700;color:var(--mut)}
+.gfree{margin-top:34px;background:#fff;border:3px solid var(--maz);padding:20px 20px 16px;position:relative}
+.gfree .tag{background:var(--maz)}
+.gfree h3{font-size:clamp(24px,6.5vw,32px);margin:12px 0 6px}
+.gfree>p{color:var(--mut);margin:0 0 10px}
+.gfree dl{margin:0}
+.gfree dt{font-weight:700;margin-top:12px}
+.gfree dt span{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+.gfree dd{margin:4px 0 0;font-size:15.5px}
+.gfree .ok{display:inline-block;background:var(--maz);color:#fff;font:700 11px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;margin-right:6px;vertical-align:2px}
+.gfree .ok.w{background:var(--cab)}
+.bag{margin-top:22px;background:var(--pap2);padding:18px 20px}
+.bag b{font:400 20px/1.1 var(--h)}
+.bag ul{margin:10px 0 0;padding-left:20px}
+.bag li{margin:4px 0;font-size:15.5px}
+.route{margin-top:34px}
+.route>h3{font-size:clamp(26px,7vw,38px)}
+.route>p{color:var(--mut);margin:6px 0 16px}
+.rt{background:#fff;box-shadow:0 8px 22px rgba(31,29,54,.1)}
+.rt div{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid #eee5d6}
+.rt div:first-child{border-top:0}
+.rt small{font:700 12px/1.2 var(--t);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.rt b{font-weight:700}
+.rt span{font:500 14px/1.2 var(--t);color:var(--mut);white-space:nowrap;text-align:right}
+.rt .p b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pc);margin-right:8px;vertical-align:0}
+.rt .bd{background:#fdeef5}
+.port{margin-top:40px;scroll-margin-top:20px}
+.port .ph{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;border-bottom:4px solid var(--pc);padding-bottom:8px}
+.port h3{font-size:clamp(30px,8vw,46px);color:var(--pc)}
+.port .ph span{font:700 13px/1.3 var(--t);letter-spacing:.1em;text-transform:uppercase}
+.port .pols{margin-top:18px}
+.port .one{max-width:560px}
+.bday{margin:44px 0 0;background:var(--bd);color:#fff;padding:26px 22px;position:relative;overflow:hidden;scroll-margin-top:20px}
+.bday small{font:700 13px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.bday h3{font-size:clamp(38px,11vw,64px);margin:8px 0 10px;max-width:9ch}
+.bday p{margin:0;max-width:34ch;font-size:17px}
+.bday svg{position:absolute;right:-18px;top:14px;width:clamp(120px,32vw,170px);transform:rotate(12deg)}
+.home{margin-top:26px;background:var(--ink);color:var(--pap);padding:18px 20px;font-size:16px}
+.home b{color:#f2a541}
+.inc{margin-top:16px;display:grid;gap:0;background:rgba(251,246,238,.06)}
+.inc div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:11px 16px;border-top:1px solid rgba(251,246,238,.14)}
+.inc div:first-child{border-top:0}
+.inc i{font-style:normal;color:#f2a541;font-weight:700}
+.inc span b{display:block}
+.inc span em{font-style:normal;font-size:14.5px;opacity:.78}
+@media (min-width:760px){
+ .car{grid-template-columns:300px minmax(0,1fr)}
+ .days{grid-template-columns:repeat(3,1fr)}
+ .inc{grid-template-columns:1fr 1fr}
+ .inc div:nth-child(2){border-top:0}
+}
+.stay .sb>.tag{justify-self:start}
+.port .pols.one{grid-template-columns:minmax(0,1fr)!important;max-width:620px}
+.bday svg{position:static;float:right;width:clamp(96px,26vw,150px);margin:-6px -4px 6px 12px;transform:rotate(12deg)}
+#la .band h2{font-size:clamp(46px,12vw,124px)}
+/* portada crucero */
+.cover.sea{background:linear-gradient(180deg,#123f86 0%,#2a64bd 38%,#4682d8 100%);display:block;min-height:0;padding-bottom:0}
+.cover.sea .ctop{opacity:.9}
+.ctxt{padding:clamp(18px,5vw,48px) max(5vw,18px) 0;position:relative;z-index:2;max-width:1040px;margin:0 auto}
+.kick{font:700 14px/1.2 var(--t);letter-spacing:.14em;text-transform:uppercase;color:#ffd84d;margin:0 0 12px}
+.cover.sea h1{font-size:clamp(66px,19vw,170px);line-height:.85;color:#fff;text-shadow:0 6px 30px rgba(10,30,70,.35)}
+.cover.sea h1 em{color:#ffd84d}
+.cover.sea .sub{margin-top:20px;font:500 clamp(18px,2.2vw,22px)/1.35 var(--t);max-width:32ch;color:#fff}
+.cover.sea .sub b{color:#ffd84d}
+.hero{position:relative;margin-top:clamp(-40px,-3vw,-10px)}
+.hero img{width:100%;height:clamp(330px,56vw,720px);object-fit:cover;object-position:42% 62%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+.hero .cstamp{top:auto;bottom:clamp(70px,10vw,150px);right:max(4vw,12px);transform:rotate(-14deg)}
+.pstrip{display:flex;justify-content:center;gap:clamp(8px,2vw,22px);padding:0 max(4vw,12px) 26px;margin-top:clamp(-70px,-7vw,-40px);position:relative;z-index:3;background:linear-gradient(180deg,transparent 0,transparent 50%,var(--pap) 50%)}
+.sp{background:#fff;padding:6px 6px 26px;width:clamp(78px,21vw,200px);box-shadow:0 12px 26px rgba(10,30,70,.3);transform:rotate(var(--r));position:relative}
+.sp img{width:100%;aspect-ratio:1;object-fit:cover}
+.sp b{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 clamp(9px,1.4vw,12px)/1 var(--t);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.cover.sea+.pass{padding-top:20px}
+.cover.sea{background:linear-gradient(180deg,#0b3f8f 0%,#1667c4 45%,#2287e2 100%)}
+.hero img{object-position:30% 60%;height:clamp(300px,62vw,760px)}
+@media (min-width:900px){
+ .cover.sea{display:flex;flex-direction:column;min-height:min(100svh,900px);position:relative}
+ .cover.sea .ctop,.cover.sea .ctxt{position:relative;z-index:2}
+ .cover.sea .ctxt{margin:0;padding-left:max(5vw,18px)}
+ .hero{position:absolute;inset:0;margin:0;z-index:0}
+ .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,40,100,.55) 0%,rgba(8,40,100,.15) 38%,transparent 55%);z-index:1}
+ .hero img{height:100%;object-position:50% 70%;-webkit-mask-image:none;mask-image:none}
+ .hero .cstamp{z-index:2;bottom:auto;top:110px}
+ .pstrip{margin-top:auto;justify-content:flex-end;padding-right:max(5vw,18px);background:none;transform:translateY(40px)}
+ .cover.sea{overflow:visible}
+ .cover.sea+.pass{padding-top:70px}
+}
+@media (min-width:900px){.sp{width:150px}.pstrip{transform:translateY(56px)}}
+.cover.sea .sub{text-shadow:0 2px 12px rgba(5,25,70,.75)}
+.kick{text-shadow:0 2px 10px rgba(5,25,70,.6)}
+@media (max-width:899px){.hero .cstamp{bottom:auto;top:16%;right:max(4vw,12px)}}
+@media (max-width:899px){.hero .cstamp{top:1%;width:clamp(78px,21vw,120px)}}
+/* timbre arriba a la derecha y menos aire bajo la línea superior */
+.cover.sea .ctxt{padding-top:6px}
+.cover.sea>.cstamp{position:absolute;top:58px;right:max(5vw,18px);bottom:auto;z-index:4;width:clamp(84px,19vw,150px);transform:rotate(-14deg)}
+.cover.sea>.cstamp.slam:not(.in){transform:scale(1.7) rotate(-30deg)}
+@media (min-width:900px){.cover.sea>.cstamp{top:64px}}
+@media (max-width:899px){
+ .cover.sea>.cstamp{top:54px;width:clamp(84px,22vw,130px)}
+ .kick{max-width:calc(100% - clamp(96px,25vw,150px))}
+}
+.ctop span:last-child{white-space:nowrap}@media (max-width:400px){.ctop{font-size:11px}}
+.car .ci{padding:0;background:#fff}
+.car .ci img{max-width:none;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+@media (min-width:760px){.car{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.car .cb{align-self:center}}
+.car .ci{padding:18px;background:#fff;display:grid;place-items:center}
+.car .ci img{width:100%;max-width:520px;height:auto;aspect-ratio:auto;object-fit:contain}
+.car .ci{display:flex;flex-direction:column;gap:10px}
+.dims{display:flex;justify-content:center;gap:clamp(10px,4vw,28px);width:100%;border-top:1px solid #e6e0d4;padding-top:10px}
+.dims span{font:500 15px/1.2 var(--t);color:var(--ink);text-align:center;white-space:nowrap}
+.dims b{display:block;font:700 11px/1.2 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.strip .fin{text-align:center;max-width:34ch;margin:14px auto 0;text-wrap:balance}
+.stamps a small{text-wrap:balance}
+@media (max-width:520px){
+ .tk .row>div:first-child{grid-column:1/-1}
+ .tk .row strong{font-size:19px;white-space:nowrap}
+ .rt div{grid-template-columns:60px minmax(0,1fr) auto;padding:12px 14px}
+}
+@media (max-width:520px){
+ .tk .row>div:nth-child(2){grid-column:1/-1}
+ .tk .row>div:nth-child(n+3) strong{font-size:17px}
+ .tk .tag{font-size:11px}
+ .rt b{font-size:15px}.rt span{font-size:13px}
+}
+.card .cap i{white-space:nowrap}
+@media (max-width:899px){
+
+ .cover.sea .sub{margin-top:14px;font-size:17px}
+ .kick{margin-bottom:8px}
+ .hero{margin-top:-72px}
+ .hero img{height:clamp(250px,68vw,330px);object-position:30% 72%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}
+ .pstrip{margin-top:-62px;padding-bottom:18px}
+ .sp{width:clamp(70px,20vw,120px);padding:5px 5px 22px}
+}
+@media (max-width:899px){
+ .hero img{height:clamp(260px,72vw,350px);object-position:30% 66%}
+ .pstrip{margin-top:-30px}
+}
+@media (max-width:899px){.pstrip{margin-top:-6px}}
+@media (min-width:760px){#mustLA>.pc:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}}
+.mi{margin-top:16px;background:#fff;color:var(--ink);border-top:8px solid #ffd84d}
+.mh{padding:18px 20px 10px}
+.mh .tag{background:#ffd84d;color:var(--ink)}
+.mh h3{font-size:clamp(22px,6vw,28px);margin:12px 0 6px}
+.mh p{margin:0;color:var(--mut);font-size:15.5px}
+.mr{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:11px 20px;border-top:1px solid #eee5d6;font-size:15px}
+.mr span{color:var(--mut)}
+.mr b{white-space:nowrap}
+.mr.t{background:var(--pap)}
+.mr.t span{color:var(--ink);font-weight:700}
+.mr.t b{font:400 18px/1.2 var(--h)}
+.mn{margin:0;padding:12px 20px 16px;font-size:14.5px;color:var(--mut);border-top:1px solid #eee5d6}
+.note+.mi{margin-top:22px}
+@media (max-width:520px){.mr{flex-direction:column;align-items:flex-start;gap:2px}}
+/* timbres como botones */
+.sw{padding:0 34px}
+.sa{width:42px;height:42px;top:50%}
+.sa.l{left:-8px}.sa.r{right:-8px}
+.stamps{gap:12px;padding:14px 4px 18px}
+.stamps a{flex:0 0 calc(50% - 6px);background:#fff;border-radius:18px;padding:14px 8px 12px;box-shadow:0 6px 16px rgba(31,29,54,.12),0 0 0 1px rgba(31,29,54,.06);transition:transform .15s,box-shadow .15s}
+.stamps a:active{transform:scale(.96);box-shadow:0 2px 6px rgba(31,29,54,.15)}
+@media (hover:hover){.stamps a:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(31,29,54,.18)}}
+.stamps a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stamps a svg{width:min(150px,100%)}
+.stamps a small{font-size:14px;margin-top:8px}
+.stamps a small:after{content:"Ver ›";display:block;margin:8px auto 0;width:max-content;font:700 12px/1 var(--t);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--ink);padding:7px 12px;border-radius:99px}
+@media (min-width:560px){.stamps a{flex-basis:calc(33.333% - 8px)}}
+@media (min-width:860px){.stamps a{flex-basis:calc(20% - 10px)}}
+.stamps a small{white-space:nowrap}@media (max-width:400px){.stamps a small{font-size:12.5px}}
+.guide{margin-top:22px;background:#fff;border-left:6px solid var(--la);box-shadow:0 8px 22px rgba(31,29,54,.08)}
+.guide summary{cursor:pointer;padding:16px 18px;font:700 16px/1.3 var(--t);list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary:after{content:"+";font:400 22px/1 var(--h);color:var(--la)}
+.guide[open] summary:after{content:"–"}
+.guide p{margin:0;padding:0 18px 14px;font-size:15.5px}
+.guide p b{display:block;color:var(--la)}
+.car .cb p+p{margin-top:-4px}
+@media (min-width:760px){.days{grid-template-columns:minmax(0,1fr)}.day li{grid-template-columns:64px minmax(0,1fr)}}
+.day li span b{color:var(--ink)}
+.day li i{line-height:1.35}
+@media (min-width:760px){.day li{grid-template-columns:78px minmax(0,1fr)}}
+.day li span b{display:inline;font:700 15.5px/1.5 var(--t);margin:0;color:var(--ink)}
+.onb .bvw{position:relative;background:#0b2a55}
+.onb .bv{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.onb .bvl{position:absolute;left:12px;bottom:12px;background:rgba(8,40,100,.72);color:#fff;font:700 12px/1 var(--t);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:99px}
+.onb .gw{margin-top:4px}
+.gf .zm{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(31,29,54,.72);display:grid;place-items:center;pointer-events:none}
+.gf .zm svg{width:18px;height:18px}
+#lb{position:fixed;inset:0;z-index:999;background:rgba(10,12,28,.97);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:56px 12px 64px}
+#lb[hidden]{display:none}
+#lb figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center}
+#lb img{max-width:100%;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);object-fit:contain;display:block;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#lb figcaption{color:#fff;font:700 15px/1.35 var(--t);margin-top:12px;text-align:center}
+#lb .lx{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:400 30px/1 var(--t);cursor:pointer}
+#lb .lp,#lb .ln{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#1f1d36;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#lb .lp svg,#lb .ln svg{width:22px;height:22px}
+#lb .lp{left:10px}#lb .ln{right:10px}
+#lb.one .lp,#lb.one .ln,#lb.one .lc{display:none}
+#lb .lc{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font:700 13px/1 var(--t);background:rgba(255,255,255,.14);padding:7px 11px;border-radius:99px}
+@media(max-width:600px){#lb{padding:56px 0 64px}#lb .lp,#lb .ln{top:auto;bottom:8px;transform:none;width:42px;height:42px}#lb .lp{left:14px}#lb .ln{right:14px}}
+.hello h2{font-size:clamp(30px,7.6vw,50px);line-height:1.04}
+.hello h2 span{display:block;font:700 clamp(19px,4.8vw,26px)/1.25 var(--t);color:var(--sea);margin-top:10px;letter-spacing:0;text-transform:none}
+.hello p{max-width:60ch}
+.hello h2,.hello h2 span{text-wrap:balance}
+@media(max-width:430px){.hello h2 span{font-size:17.5px}}
+.appx{margin-top:34px;background:#14234a;color:#fff;display:grid;gap:26px;padding:26px 22px 0;overflow:hidden;box-shadow:0 10px 26px rgba(31,29,54,.18)}
+.appx .tag{background:#ffd84d;color:#14234a}
+.appx h3{font:400 clamp(26px,7vw,36px)/1.05 var(--h);margin:12px 0 8px;color:#fff}
+.appx .ax>p{margin:0 0 14px;color:#d5def0;font-size:16.5px}
+.appx ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.appx li{display:flex;gap:12px;align-items:flex-start}
+.appx li i{flex:0 0 38px;height:38px;border-radius:12px;background:rgba(255,216,77,.14);color:#ffd84d;display:grid;place-items:center}
+.appx li i svg{width:21px;height:21px}
+.appx li span{font-size:15px;color:#d5def0;line-height:1.4}
+.appx li b{display:block;color:#fff;font:700 16px/1.3 var(--t)}
+.appx .ph{justify-self:center;width:250px;background:#0a0f1f;border-radius:34px 34px 0 0;padding:10px 10px 0;box-shadow:0 -6px 30px rgba(0,0,0,.35);margin-top:4px}
+.appx .scr{background:#faf6ee;border-radius:26px 26px 0 0;overflow:hidden;color:#1f1d36;font-family:var(--t)}
+.appx .st{display:flex;justify-content:space-between;font:700 10px/1 var(--t);padding:10px 14px 6px}
+.appx .st .off{color:#2c8a68}
+.appx .hd{padding:2px 14px 8px}
+.appx .hd small{display:block;font-size:10px;color:#6b6880}
+.appx .hd b{font:400 20px/1.1 var(--h)}
+.appx .mp{display:block;width:100%}
+.appx .it{display:flex;gap:9px;align-items:center;padding:8px 12px;border-bottom:1px solid #ece5d6}
+.appx .it i{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.appx .it span{font-size:10.5px;color:#6b6880;line-height:1.3}
+.appx .it b{display:block;font-size:12px;color:#1f1d36}
+.appx .tb{display:flex;justify-content:space-around;padding:9px 6px 12px;font:700 10px/1 var(--t);color:#8b879c}
+.appx .tb .on{color:#1d6aa8}
+@media(min-width:760px){.appx{grid-template-columns:1.25fr 1fr;padding:34px 34px 0 36px;align-items:end}.appx .ax{padding-bottom:34px;align-self:center}.appx .ph{width:270px}}
+.appx .it.au i{width:22px;height:22px;flex:0 0 22px;background:#e0602d;color:#fff;font:700 9px/22px var(--t);text-align:center;padding-left:2px}
+:root{--ba:#3b82c4;--rio:#e0602d;--ilha:#2c8a68;--camb:#c4862a;--pde:#8b2f62;--sea:#1d6aa8}
+.cover.sea{background:linear-gradient(180deg,#132a5c 0%,#2b4f8f 45%,#c9875a 100%)}
+@media (min-width:900px){.hero:before{background:linear-gradient(180deg,rgba(14,30,70,.7) 0%,rgba(14,30,70,.25) 40%,transparent 58%)}.hero img{object-position:50% 40%}}
+@media (max-width:899px){.hero img{object-position:22% 40%}}
+.sp img{aspect-ratio:1}
+/* elegir cabina */
+.cabs{margin-top:30px}
+.cabs>h3{font-size:clamp(26px,7vw,38px)}
+.cabs>p{color:var(--mut);margin:6px 0 16px}
+.cgrid{display:grid;gap:18px}
+.cab{background:#fff;box-shadow:0 8px 22px rgba(31,29,54,.1);border:3px solid transparent;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;display:block;width:100%;position:relative;transition:border-color .2s,transform .2s}
+.cab.on{border-color:var(--sea)}
+.cab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cab .ci{position:relative}
+.cab .ci img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.cab .ci span{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(31,29,54,.72);display:grid;place-items:center}
+.cab .ci span svg{width:18px;height:18px}
+.cab .cb{padding:16px 18px 18px}
+.cab h4{font:400 24px/1.05 var(--h);margin:10px 0 6px}
+.cab .tag{background:var(--sea)}
+.cab p{margin:0 0 10px;color:var(--mut);font-size:15.5px}
+.cab .pp{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid #eee5d6;padding-top:12px;margin-top:12px}
+.cab .pp small{font:700 12px/1.2 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.cab .pp b{font:400 26px/1 var(--h)}
+.cab .sel{position:absolute;left:10px;top:10px;background:#fff;color:var(--ink);font:700 12px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.cab.on .sel{background:var(--sea);color:#fff}
+.cab .sel:before{content:"○ ";}
+.cab.on .sel:before{content:"● ";}
+@media (min-width:760px){.cgrid{grid-template-columns:1fr 1fr}}
+/* video del barco */
+.yv{position:relative;background:#0b2a55}
+.yv video{display:block;width:100%;aspect-ratio:16/9;background:#0b2a55;object-fit:cover}
+.yv .pl{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg,transparent 40%,rgba(8,30,70,.55));cursor:pointer;color:#fff;font:700 15px/1.2 var(--t)}
+.yv .pl span{display:flex;align-items:center;gap:10px;background:var(--mad);padding:14px 18px;border-radius:99px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.yv .pl svg{width:22px;height:22px}
+.yv .pl[hidden]{display:none}
+.yv .pl:focus-visible span{outline:3px solid #fff;outline-offset:3px}
+/* selector en el precio */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;border:2px solid rgba(251,246,238,.5)}
+.seg button{background:transparent;color:var(--pap);border:0;font:700 15px/1.2 var(--t);padding:14px 10px;min-height:48px;cursor:pointer}
+.seg button.on{background:var(--pap);color:var(--ink)}
+.seg button:focus-visible{outline:3px solid #ffd84d;outline-offset:-3px}
+.pt .n{font-size:clamp(56px,17vw,104px)}
+.sum{margin-top:14px;background:rgba(251,246,238,.06)}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid rgba(251,246,238,.14);font-size:15.5px}
+.sum div:first-child{border-top:0}
+.sum div b{white-space:nowrap}
+.sum .tt{background:rgba(255,216,77,.12)}
+.sum .tt span,.sum .tt b{font-weight:700;color:#ffd84d}
+.light{margin-top:14px;background:#fff;color:var(--ink);padding:14px 16px;border-left:6px solid var(--mad)}
+.light b{font:400 18px/1.2 var(--h)}
+.light ul{margin:8px 0 0;padding-left:20px;font-size:15px}
+.light li{margin:3px 0}
+.tk .lt{margin-top:14px;font-size:14.5px;color:var(--mut)}
+.tk .lt b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="cover sea">
+ <div class="ctop"><span>Catalina Rozas · Viajes a la medida</span><span>Mar 2027</span></div>
+ <svg class="cstamp slam" id="cst" viewBox="0 0 200 200" aria-hidden="true"></svg>
+ <div class="ctxt">
+  <p class="kick">Buenos Aires + crucero por Brasil y Uruguay</p>
+  <h1>¡Todos a <em>bordo!</em></h1>
+  <p class="sub">Una noche en Recoleta, <b>ocho en el mar</b> y cuatro puertos. Esta es la propuesta.</p>
+ </div>
+ <div class="hero"><img src="img/hero-rio.jpg" alt="Atardecer sobre la bahía de Río de Janeiro, con el Cristo Redentor en el cerro" fetchpriority="high"></div>
+ <div class="pstrip" id="fan"></div>
+</header>
+
+<section class="pass">
+ <div class="wrap">
+  <div class="ticket rv">
+   <div class="tk">
+    <span class="tag">Pase de abordar · LATAM directo · tarifa Light</span>
+    <div class="big"><span>SCL</span><svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 15H108" stroke="#1f1d36" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M104 7l12 8-12 8z" fill="#1f1d36"/></svg><span>AEP</span></div>
+    <div class="row">
+     <div><small>Pasajeros</small><strong>2 viajeros</strong></div>
+     <div><small>Viaje</small><strong>9 noches</strong></div>
+     <div><small>Ida · sáb 6 mar</small><strong>12:28 → 14:40</strong></div>
+     <div><small>Vuelta · lun 15 mar</small><strong>15:50 → 18:06</strong></div>
+    </div>
+    <p class="lt"><b>Tarifa Light:</b> bolso o mochila · maleta pequeña 12 kg · cambio con cargo + diferencia de precio · postulación a upgrade de cabina con tramos.</p>
+   </div>
+   <div class="stub" id="stub"><b id="days">98</b><span id="dl">días de viaje</span><div class="bars" aria-hidden="true"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="hello">
+ <div class="wrap">
+  <h2 class="rv">De Buenos Aires a Río, navegando:<span>nueve días para desconectarse y disfrutar</span></h2>
+  <p class="rv">Un vuelo corto a Buenos Aires, una noche en Recoleta para llegar descansados al barco y ocho noches a bordo del MSC Splendida, con escalas en Río de Janeiro, Ilhabela, Balneário Camboriú y Punta del Este. Vuelos, traslado, hotel, crucero y seguro, todo resuelto desde que salen de Santiago.</p>
+ </div>
+</section>
+
+<section class="strip">
+ <div class="wrap">
+  <h2 class="rv">Su pasaporte</h2>
+  <p class="via rv">Un timbre por parada. Toquen uno para ir directo.</p>
+  <div class="sw rv"><button class="sa l" id="sl" aria-label="Timbres anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="stamps" id="stamps"></div><button class="sa r" id="sr" aria-label="Más timbres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <p class="via fin">Lunes 15: el barco vuelve a Buenos Aires a las 08:00 y en la tarde vuelan a Santiago.</p>
+ </div>
+</section>
+
+<main>
+<section class="city" id="ba" style="--c:var(--ba)">
+ <div class="band"><div class="wrap"><div class="no">Parada 1 · 1 noche</div><h2>Buenos Aires</h2><p class="when">6 al 7 de marzo. Aterrizan en Aeroparque a las 14:40 y un traslado los lleva directo al hotel, en Recoleta.</p></div></div>
+ <div class="post"><svg class="bst slam" id="bst-ba" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <figure class="card rv" style="margin:0"><img src="img/i-ba-obelisco.jpg" alt="El Obelisco en la avenida 9 de Julio" loading="lazy"><figcaption class="cap"><span>Saludos desde Buenos Aires</span><i>6–7 MAR</i></figcaption></figure>
+
+  <article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos del hotel" id="galH"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thH"></div><div class="sb"><span class="tag">Su casa en Buenos Aires</span><h3>Dazzler by Wyndham Buenos Aires Recoleta</h3><div class="zone">Recoleta · Av. Gral. Las Heras 2163, a 250 m del Cementerio de la Recoleta</div><div class="chips"><span>Desayuno buffet incluido</span><span>Piscina en la azotea</span><span>Solárium</span><span>WiFi gratis</span><span>Recepción 24 horas</span><span>A 200 m del metro</span></div><div class="room">Una habitación single para cada uno, con desayuno. Check-in desde las 14:00, check-out hasta las 10:00.</div></div></article>
+
+  <div class="corners"><h3 class="rv">Imperdibles</h3><p class="rv">Para la tarde del sábado, antes de embarcar.</p><div class="pols" id="mustBA"></div></div>
+
+  <div class="home rv">Domingo 7: desayuno, check-out y embarque en el puerto de Buenos Aires. El MSC Splendida zarpa a las <b>18:00</b>.</div>
+ </div>
+</section>
+
+<section class="city" id="crucero" style="--c:var(--sea)">
+ <div class="band"><div class="wrap"><div class="no">Parada 2 · 8 noches en el mar</div><h2>Crucero</h2><p class="when">7 al 15 de marzo a bordo del MSC Splendida. Ida y vuelta desde Buenos Aires.</p></div></div>
+ <div class="post"><svg class="bst slam" id="bst-sea" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <figure class="card rv" style="margin:0"><img src="img/b-barco.jpg" alt="El MSC Splendida navegando" loading="lazy" style="aspect-ratio:3/2"><figcaption class="cap"><span>Saludos desde el Splendida</span><i>7–15 MAR</i></figcaption></figure>
+
+  <div class="cabs"><h3 class="rv">Elijan su cabina</h3><p class="rv">Una cabina para cada uno. Toquen la que prefieran: el precio de abajo se ajusta solo.</p>
+   <div class="cgrid">
+    <button type="button" class="cab rv on" data-k="ext" aria-pressed="true"><span class="sel">Elegida</span><div class="ci"><img src="img/cab-externa.jpg" alt="Cabina externa con ventana al mar" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 1</span><h4>Cabina externa</h4><p>Con ventana al mar, para despertar mirando el océano.</p><div class="pp"><small>Por persona, todo el viaje</small><b id="pe">USD 3.937</b></div></div></button>
+    <button type="button" class="cab rv" data-k="bal" aria-pressed="false"><span class="sel">Elegir</span><div class="ci"><img src="img/cab-balcon.jpg" alt="Cabina con balcón privado" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 2</span><h4>Cabina con balcón</h4><p>Con balcón privado: el café de la mañana o el atardecer, afuera y sin moverse.</p><div class="pp"><small>Por persona, todo el viaje</small><b id="pb">USD 4.135</b></div></div></button>
+   </div>
+  </div>
+
+  <article class="stay rv onb"><div class="yv"><video id="yv" src="img/splendida-video.mp4" poster="img/splendida-poster.jpg" playsinline preload="none" controls></video><button class="pl" id="ypl" aria-label="Ver el video del MSC Splendida"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>El barco en video · 3 min</span></button></div><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos del barco" id="galB"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thB"></div><div class="sb"><span class="tag">Vida a bordo</span><h3>Ocho noches para disfrutar</h3><div class="zone">18 cubiertas · renovado en 2017</div><div class="chips"><span>Parque acuático</span><span>Piscina cubierta con techo de vidrio</span><span>Cine 4D</span><span>Teatro con shows cada noche</span><span>Casino</span><span>Spa y gimnasio</span></div><div class="room">La tarifa incluye agua mineral, café y la tasa de servicio. Además les sumamos el Paquete Easy de bebidas y wifi para un dispositivo, para que estén conectados en alta mar.</div></div></article>
+
+  <div class="route"><h3 class="rv">La ruta</h3><p class="rv">Subiendo por la costa de Brasil y de vuelta por Uruguay.</p>
+   <div class="rt rv">
+    <div><small>Dom 7</small><b>Buenos Aires</b><span>zarpa 18:00</span></div>
+    <div><small>Lun 8</small><b>Navegación</b><span>a bordo</span></div>
+    <div><small>Mar 9</small><b>Navegación</b><span>a bordo</span></div>
+    <a href="#rio" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--rio)"><small>Mié 10</small><b>Río de Janeiro</b><span>10:00 – 20:00</span></div></a>
+    <a href="#ilhabela" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--ilha)"><small>Jue 11</small><b>Ilhabela</b><span>08:00 – 18:00</span></div></a>
+    <a href="#camboriu" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--camb)"><small>Vie 12</small><b>Balneário Camboriú</b><span>09:00 – 18:00</span></div></a>
+    <div><small>Sáb 13</small><b>Navegación</b><span>a bordo</span></div>
+    <a href="#punta" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--pde)"><small>Dom 14</small><b>Punta del Este</b><span>08:00 – 16:00</span></div></a>
+    <div><small>Lun 15</small><b>Buenos Aires</b><span>llega 08:00</span></div>
+   </div>
+  </div>
+
+  <div class="port" id="rio" style="--pc:var(--rio)"><div class="ph rv"><h3>Río de Janeiro</h3><span>Miércoles 10 · 10:00 a 20:00</span></div><div class="pols"><div class="pc rv" style="--r:-1.4deg"><img src="img/i-rio-pan.jpg" alt="El Pan de Azúcar sobre la bahía de Guanabara" loading="lazy"><b>El Pan de Azúcar</b><p>Dos teleféricos suben al cerro que custodia la bahía. Arriba, Río entero a sus pies: Copacabana, Botafogo y el Cristo al fondo.</p></div><div class="pc rv" style="--r:1.5deg"><img src="img/i-rio-cristo.jpg" alt="El Cristo Redentor" loading="lazy"><b>El Cristo Redentor</b><p>Treinta metros de piedra con los brazos abiertos en la cima del Corcovado. Se sube en el tren que cruza el bosque de Tijuca.</p></div></div></div>
+
+  <div class="port" id="ilhabela" style="--pc:var(--ilha)"><div class="ph rv"><h3>Ilhabela</h3><span>Jueves 11 · 08:00 a 18:00</span></div><div class="pols"><div class="pc rv" style="--r:1.6deg"><img src="img/i-ilha-playa.jpg" alt="Playa de Ilhabela rodeada de selva" loading="lazy"><b>Playas entre la selva</b><p>Una isla casi entera de parque nacional: bahías de agua tibia, selva atlántica y cascadas a pocos minutos de la costa.</p></div><div class="pc rv" style="--r:-1.3deg"><img src="img/i-ilha-marina.jpg" alt="Veleros en la costa de Ilhabela" loading="lazy"><b>La capital de la vela</b><p>Veleros por todas partes y un pueblito colonial de casas bajas para caminar sin apuro y almorzar frente al mar.</p></div></div></div>
+
+  <div class="port" id="camboriu" style="--pc:var(--camb)"><div class="ph rv"><h3>Balneário Camboriú</h3><span>Viernes 12 · 09:00 a 18:00</span></div><div class="pols one"><div class="pc rv" style="--r:-1.2deg"><img src="img/i-camb.jpg" alt="Praia Central de Balneário Camboriú" loading="lazy"><b>La Praia Central</b><p>Una larga playa de arena con rascacielos frente al mar. Para los que quieren más, el teleférico cruza el cerro hasta la playa de Laranjeiras.</p></div></div></div>
+
+  <div class="port" id="punta" style="--pc:var(--pde)"><div class="ph rv"><h3>Punta del Este</h3><span>Domingo 14 · 08:00 a 16:00</span></div><div class="pols one"><div class="pc rv" style="--r:1.3deg"><img src="img/i-pde-mano.jpg" alt="La Mano en la playa Brava de Punta del Este" loading="lazy"><b>La Mano</b><p>Los dedos gigantes que salen de la arena en la playa Brava: la foto obligada antes de volver al barco.</p></div></div></div>
+
+  <div class="home rv">Lunes 15: el barco llega a Buenos Aires a las <b>08:00</b>. Vuelo directo a Santiago a las <b>15:50</b>; aterrizan a las 18:06.</div>
+ </div>
+</section>
+</main>
+
+<section class="price" id="estadia">
+ <div class="wrap">
+  <h2 class="rv">La cuenta, sin sorpresas</h2>
+  <div class="seg rv" role="group" aria-label="Elegir cabina"><button type="button" data-k="ext" class="on" aria-pressed="true">Cabina externa</button><button type="button" data-k="bal" aria-pressed="false">Cabina con balcón</button></div>
+  <div class="pt rv">
+   <div class="a"><small>Valor por persona · todo el viaje</small><div class="n"><span>USD</span><em id="tot" style="font-style:normal">3.937</em></div><p>En base a cabina single y habitación single, con pasajes, traslados y seguro de viaje.</p></div>
+   <div class="b"><span>Ticket del viaje</span><span id="dos">Los dos: USD 7.874</span></div>
+  </div>
+  <div class="sum rv">
+   <div><span id="sl1">Viaje con cabina externa</span><b id="sv1">USD 3.567</b></div>
+   <div><span>Paquete Easy de bebidas + wifi 1 dispositivo</span><b>USD 370</b></div>
+   <div class="tt"><span>Total por persona</span><b id="sv2">USD 3.937</b></div>
+  </div>
+  <div class="inc rv">
+   <div><i>✓</i><span><b>Vuelos Santiago – Buenos Aires</b><em>LATAM directo, ida y vuelta, tarifa Light.</em></span></div>
+   <div><i>✓</i><span><b>Traslado al hotel</b><em>Desde el aeropuerto, el sábado 6 de marzo.</em></span></div>
+   <div><i>✓</i><span><b>1 noche en Recoleta</b><em>Dazzler by Wyndham, habitación single para cada uno, con desayuno.</em></span></div>
+   <div><i>✓</i><span><b>Crucero de 8 noches</b><em>MSC Splendida, una cabina para cada uno: externa o con balcón.</em></span></div>
+   <div><i>✓</i><span><b>Bebidas y wifi a bordo</b><em>Paquete Easy y wifi para un dispositivo.</em></span></div>
+   <div><i>✓</i><span><b>Seguro de viaje</b><em>Para los dos, todo el viaje.</em></span></div>
+  </div>
+  <div class="fx rv">
+   <div class="fxh"><small>Tipo de cambio · por persona</small><b id="fxd">Válido al 28 de noviembre de 2026</b></div>
+   <div class="fxr"><span>Contado</span><strong id="fc">$1.023</strong><em id="pc">≈ $4.027.551</em></div>
+   <div class="fxr"><span>Tarjetas</span><strong id="ft">$1.037</strong><em id="pt2">≈ $4.082.669</em></div>
+  </div>
+  <p class="note">Valores en dólares por persona; el equivalente en pesos chilenos es referencial, según el tipo de cambio del día. Valores sujetos a cambio y a disponibilidad.</p>
+ </div>
+</section>
+
+<section class="why">
+ <div class="wrap">
+  <h2 class="rv">Viajar conmigo</h2>
+  <div class="stk">
+   <div class="rv" style="--r:-1.5deg;background:var(--ilha)"><b>Sin estrés</b><p>Una noche en Buenos Aires antes de embarcar, para llegar al barco descansados.</p></div>
+   <div class="rv" style="--r:1deg;background:var(--pde)"><b>Todo encadenado</b><p>Vuelo, traslado, hotel y barco como un solo viaje, sin horas perdidas.</p></div>
+   <div class="rv" style="--r:-.8deg;background:var(--sea)"><b>Su asesora por WhatsApp</b><p>Antes y durante el viaje, si algo cambia o surge una duda, me escriben directo a mí.</p></div>
+  </div>
+  <div class="appx rv">
+   <div class="ax">
+    <span class="tag">Incluido en la asesoría</span>
+    <h3>Su viaje, en una app que funciona sin internet</h3>
+    <p>Antes de salir les instalo en el teléfono una app con todo el viaje. Se abre aunque no tengan señal ni roaming, en tierra o en alta mar.</p>
+    <ul>
+     <li><i><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><span><b>Mapa sin conexión</b>Buenos Aires y cada puerto descargados, con el hotel, el muelle y cada parada marcados.</span></li>
+     <li><i><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5m4-5v5m8-5c-2 0-3 2-3 5s1 4 3 4v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span><b>Dónde comer</b>Lugares cerca del muelle en cada escala, para aprovechar las horas en tierra.</span></li>
+     <li><i><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 16V5m4 2h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><span><b>La historia de cada lugar</b>Qué están mirando, contado corto, para leer ahí mismo.</span></li>
+     <li><i><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zm0 4h16M8 3v5m8-5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i><span><b>El plan día a día</b>Vuelos, hotel, horarios de cada puerto y los datos del crucero, todo en un lugar.</span></li>
+    </ul>
+   </div>
+   <div class="ph" aria-hidden="true"><div class="scr">
+    <div class="st"><span>09:41</span><span class="off">sin conexión ✓</span></div>
+    <div class="hd"><small>Crucero 2027</small><b>¡Todos a bordo!</b></div>
+    <svg class="mp" viewBox="0 0 200 120"><rect width="200" height="120" fill="#cfe6f5"/><path d="M200 0H96c4 12-6 22 2 34s-4 20 4 32-2 20 6 54h92z" fill="#f3ecdc"/><path d="M40 108 70 96 104 64 108 44 120 20" fill="none" stroke="#e0602d" stroke-width="3" stroke-dasharray="5 4"/><circle cx="40" cy="108" r="6" fill="#3b82c4"/><circle cx="104" cy="64" r="6" fill="#c4862a"/><circle cx="120" cy="20" r="7" fill="#e0602d" stroke="#fff" stroke-width="2"/></svg>
+    <div class="it"><i style="background:#e0602d"></i><span><b>Mié 10 · Río de Janeiro</b>10:00 a 20:00 · cómo llegar</span></div>
+    <div class="it"><i style="background:#2c8a68"></i><span><b>Dónde comer</b>3 lugares cerca del muelle</span></div>
+    <div class="it"><i style="background:#1d6aa8"></i><span><b>A bordo</b>Hora de volver al barco</span></div>
+    <div class="tb"><span class="on">Hoy</span><span>Mapa</span><span>Comer</span><span>Lugares</span></div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<!--VIDEO-->
+
+<section class="end">
+ <div class="wrap">
+  <h2 class="rv">¿Zarpamos?</h2>
+  <p class="rv">Si les gusta, me escriben y dejamos todo reservado.</p>
+  <a class="go" id="wa" href="#"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7a11 11 0 0 1-4.4-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>¡Lo quiero!<small>por WhatsApp</small></span></a>
+  <div class="sig" id="sig"><b>Catalina Rozas</b><span>Asesora de viajes a la medida · +56 9 7376 4358</span></div>
+ </div>
+</section>
+<footer class="foot">Fotos del hotel: del alojamiento. Fotos y video del barco y las cabinas: MSC Cruceros. Lugares: Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Rio_skyline_and_Cristo_Redentor_from_Sugarloaf_Mountain,_Brazil.jpg">Río al atardecer</a> y <a href="https://commons.wikimedia.org/wiki/File:Sugarloaf_Mountain,_Rio_de_Janeiro,_Brazil.jpg">Pan de Azúcar</a> (Wilfredor, CC0), <a href="https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_-_Cristo_Redentor_01.jpg">Cristo Redentor</a> (Arturdiasr, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Parque_Estadual_de_Ilhabela_-_Arthur_Grangeiro_de_Souza_(46).jpg">Ilhabela</a> (Arthr Souza, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Ilha_Bela_023.jpg">veleros en Ilhabela</a> (Jurema Oliveira, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Praia_Central_e_Barra_Norte_ao_fundo,_Balne%C3%A1rio_Cambori%C3%BA_SC.JPG">Balneário Camboriú</a> (HVL, CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:La_mano_de_Punta_del_Este.JPG">La Mano</a> (María Cecilia, CC0), <a href="https://commons.wikimedia.org/wiki/File:El_caminito2_-_Buenos_Aires_-_Argentina.jpg">Caminito</a> (Diego Delso, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_visto_desde_Avenida_9_de_Julio_y_Lavalle.jpg">Obelisco</a> (Horacio Cambeiro, CC BY-SA 4.0).</footer>
+
+<script>
+{
+const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let sid=0;
+const stamp=(top,mid,bot,color,bg)=>{const k='p'+(sid++);return `${bg?`<circle cx="100" cy="100" r="97" fill="${bg}"/>`:''}<circle cx="100" cy="100" r="93" fill="none" stroke="${color}" stroke-width="5"/><circle cx="100" cy="100" r="65" fill="none" stroke="${color}" stroke-width="2"/><circle cx="100" cy="100" r="54" fill="${color}" opacity=".12"/><defs><path id="${k}a" d="M27 100a73 73 0 0 1 146 0"/><path id="${k}b" d="M16 100a84 84 0 0 0 168 0"/></defs><text font-family="DM,sans-serif" font-weight="700" font-size="${top.length>15?13:15}" letter-spacing="${top.length>15?2:3}" fill="${color}" text-anchor="middle"><textPath href="#${k}a" startOffset="50%">${top}</textPath></text><text font-family="DM,sans-serif" font-weight="700" font-size="12" letter-spacing="3" fill="${color}" text-anchor="middle"><textPath href="#${k}b" startOffset="50%">${bot}</textPath></text><text x="100" y="${mid.length>6?107:114}" font-family="AB,sans-serif" font-size="${mid.length>7?21:mid.length>6?24:38}" fill="${color}" text-anchor="middle">${mid}</text>`};
+
+document.getElementById('cst').innerHTML=stamp('CRUCERO MSC SPLENDIDA','2027','★ BRASIL · URUGUAY ★','#ffd84d','rgba(14,30,70,.45)');
+document.getElementById('bst-ba').innerHTML=stamp('BUENOS AIRES','6–7 MAR','RECOLETA',col('--ba'),'#fbf6ee');
+document.getElementById('bst-sea').innerHTML=stamp('MSC SPLENDIDA','8 NOCHES','7–15 MAR',col('--sea'),'#fbf6ee');
+
+const F=[['i-ba-caminito','Buenos Aires'],['i-rio-pan','Río'],['i-ilha-playa','Ilhabela'],['i-pde-mano','Punta del Este']];
+document.getElementById('fan').innerHTML=F.map((c,i)=>`<div class="sp" style="--r:${[-6,4,-3,6][i]}deg"><img src="img/${c[0]}.jpg" alt="${c[1]}"><b>${c[1]}</b></div>`).join('');
+
+const S=[['ba','BUENOS AIRES','6–7 MAR','1 NOCHE','--ba','Buenos Aires'],['rio','RÍO DE JANEIRO','10 MAR','MIÉRCOLES','--rio','Río de Janeiro'],['ilhabela','ILHABELA','11 MAR','JUEVES','--ilha','Ilhabela'],['camboriu','CAMBORIÚ','12 MAR','VIERNES','--camb','Camboriú'],['punta','PUNTA DEL ESTE','14 MAR','DOMINGO','--pde','Punta del Este']];
+document.getElementById('stamps').innerHTML=S.map((c,i)=>`<a href="#${c[0]}" style="--r:${[-8,6,-4,9,-6][i]}deg"><svg viewBox="0 0 200 200" aria-hidden="true">${stamp(c[1],c[2],c[3],col(c[4]))}</svg><small>${c[5]}</small></a>`).join('');
+
+const stp=document.getElementById('stamps'),sl=document.getElementById('sl'),sr=document.getElementById('sr'),sw=stp.parentNode;
+const stu=()=>{const m=stp.scrollWidth-stp.clientWidth-4;sl.hidden=stp.scrollLeft<=4;sr.hidden=stp.scrollLeft>=m;sw.classList.toggle('end',stp.scrollLeft>=m)};
+sl.onclick=()=>stp.scrollBy({left:-stp.clientWidth,behavior:'smooth'});
+sr.onclick=()=>stp.scrollBy({left:stp.clientWidth,behavior:'smooth'});
+stp.addEventListener('scroll',stu,{passive:true});addEventListener('resize',stu);stu();
+
+const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M9 4l8 8-8 8':'M15 4l-8 8 8 8'}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
+const fill=(g,t,p)=>{g.innerHTML=p.map(x=>`<figure class="gf"><img src="img/${x[0]}.jpg" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');t.innerHTML=p.map((x,i)=>`<button type="button" aria-label="Ver ${x[1]}"${i?'':' class="on"'}><img src="img/${x[0]}.jpg" alt="" loading="lazy"></button>`).join('')};
+fill(document.getElementById('galH'),document.getElementById('thH'),[['h-fachada','Fachada en Recoleta'],['h-habitacion','Habitación'],['h-bano','Baño'],['h-lobby','Recepción'],['h-desayuno','Desayuno buffet'],['h-piscina','Piscina en la azotea'],['h-terraza','Solárium'],['h-vista','Vista a la Recoleta']]);
+fill(document.getElementById('galB'),document.getElementById('thB'),[['b-proa','El MSC Splendida'],['b-cubierta','Cubierta de piscinas'],['b-equatore','Piscina cubierta con techo de vidrio'],['b-playadelsol','Piscina Playa del Sol'],['b-solarium','Solárium en lo alto del barco'],['b-buffet','Buffet Pago Pago'],['b-reggia','Comedor La Reggia'],['b-butchers','Butcher\'s Cut, asador'],['b-teatro','Teatro The Strand'],['b-cine4d','Cine 4D'],['b-casino','Casino Royal Palm'],['b-piazzetta','La Piazzetta, café'],['b-spa','Spa MSC Aurea'],['b-malta','El Splendida en el Mediterráneo']]);
+document.querySelectorAll('.nb.l').forEach(b=>b.innerHTML=arrow(0));document.querySelectorAll('.nb.r').forEach(b=>b.innerHTML=arrow(1));
+
+const M=[['i-ba-caminito','Caminito, en La Boca','La calle-museo de casas de colores, con artistas, tango en la vereda y el estadio de Boca a pocas cuadras.'],['i-ba-obelisco','El Obelisco','El símbolo de la ciudad, en la avenida 9 de Julio, la más ancha del mundo. De ahí sale la calle Corrientes, la de los teatros.'],['h-vista','El Cementerio de la Recoleta','A pasos del hotel: mausoleos de mármol, esculturas y la tumba de Evita. Al lado, plazas y cafés para la tarde.']];
+document.getElementById('mustBA').innerHTML=M.map((s,k)=>`<div class="pc rv" style="--r:${[1.6,-1.4,1.2][k]}deg"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('');
+
+document.querySelectorAll('.gw').forEach(w=>{
+ const g=w.querySelector('.gal'),n=g.children.length,ct=w.querySelector('.cnt');ct.textContent='1 / '+n;
+ const cur=()=>Math.round(g.scrollLeft/g.clientWidth);
+ const go=k=>g.scrollTo({left:((k+n)%n)*g.clientWidth,behavior:'smooth'});
+ w.querySelector('.l').onclick=()=>go(cur()-1);
+ w.querySelector('.r').onclick=()=>go(cur()+1);
+ g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+ const tb=[...(w.nextElementSibling?.classList.contains('th')?w.nextElementSibling.children:[])];
+ tb.forEach((b,i)=>b.onclick=()=>go(i));
+ g.addEventListener('scroll',()=>{const k=cur();ct.textContent=(k+1)+' / '+n;tb.forEach((b,i)=>b.classList.toggle('on',i===k));const t=tb[k];if(t){const r=t.parentNode;r.scrollTo({left:t.offsetLeft-(r.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}},{passive:true});
+});
+
+{const lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Foto ampliada');lb.hidden=true;
+lb.innerHTML='<button class="lx" aria-label="Cerrar">×</button><button class="lp" aria-label="Foto anterior"></button><figure><img alt=""><figcaption></figcaption></figure><button class="ln" aria-label="Foto siguiente"></button><span class="lc"></span>';
+document.body.appendChild(lb);const im=lb.querySelector('img'),cp=lb.querySelector('figcaption'),lc=lb.querySelector('.lc');lb.querySelector('.lp').innerHTML=arrow(0);lb.querySelector('.ln').innerHTML=arrow(1);
+let L=[],k=0,back=null;const show=()=>{const f=L[k];im.src=f.src;im.alt=f.cap;cp.textContent=f.cap;lc.textContent=(k+1)+' / '+L.length;lb.classList.toggle('one',L.length<2)};
+const close=()=>{lb.hidden=true;document.documentElement.style.overflow='';if(back&&back.classList.contains('gal')){back.scrollTo({left:k*back.clientWidth})}back&&back.focus()};
+const mv=d=>{k=(k+d+L.length)%L.length;show()};
+const open=(list,i,from)=>{L=list;k=i;back=from;show();lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.lx').focus()};
+document.querySelectorAll('.gal').forEach(g=>{const list=[...g.children].map(f=>({src:f.querySelector('img').src,cap:f.querySelector('figcaption').textContent}));[...g.children].forEach((f,i)=>{f.style.cursor='zoom-in';f.insertAdjacentHTML('beforeend','<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>');f.addEventListener('click',()=>open(list,i,g))})});
+const cabList=[...document.querySelectorAll('.cab')].map(c=>({src:c.querySelector('img').src,cap:c.querySelector('img').alt}));
+document.querySelectorAll('.cab .ci').forEach((ci,i)=>ci.addEventListener('click',e=>{e.stopPropagation();open(cabList,i,ci.closest('.cab'))}));
+lb.querySelector('.lx').onclick=close;lb.querySelector('.lp').onclick=e=>{e.stopPropagation();mv(-1)};lb.querySelector('.ln').onclick=e=>{e.stopPropagation();mv(1)};
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)mv(dx<0?1:-1);x0=null},{passive:true});}
+
+/* precios */
+const P={ext:3567,bal:3765},EXTRA=370,FX={c:1023,t:1037};
+const fm=n=>n.toLocaleString('es-CL');
+document.getElementById('pe').textContent='USD '+fm(P.ext+EXTRA);
+document.getElementById('pb').textContent='USD '+fm(P.bal+EXTRA);
+const pick=k=>{const tot=P[k]+EXTRA;
+ document.getElementById('tot').textContent=fm(tot);
+ document.getElementById('dos').textContent='Los dos: USD '+fm(tot*2);
+ document.getElementById('sl1').textContent=k==='ext'?'Viaje con cabina externa':'Viaje con cabina con balcón';
+ document.getElementById('sv1').textContent='USD '+fm(P[k]);
+ document.getElementById('sv2').textContent='USD '+fm(tot);
+ document.getElementById('fc').textContent='$'+fm(FX.c);document.getElementById('ft').textContent='$'+fm(FX.t);
+ document.getElementById('pc').textContent='≈ $'+fm(tot*FX.c);document.getElementById('pt2').textContent='≈ $'+fm(tot*FX.t);
+ document.querySelectorAll('[data-k]').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const s=b.querySelector('.sel');if(s)s.textContent=on?'Elegida':'Elegir'});
+ cab=k;};
+let cab='ext';
+document.querySelectorAll('.cab').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
+pick('ext');
+
+/* video del barco */
+{const v=document.getElementById('yv'),p=document.getElementById('ypl');p.onclick=()=>{p.hidden=true;v.play().catch(()=>{})};v.addEventListener('play',()=>{p.hidden=true});}
+
+const dd=Math.ceil((new Date(2027,2,6)-new Date())/864e5);
+if(dd>0){document.getElementById('days').textContent=dd;document.getElementById('dl').textContent=dd===1?'día para despegar':'días para despegar'}
+else{document.getElementById('days').textContent='9';document.getElementById('dl').textContent='noches de viaje'}
+
+document.getElementById('wa').addEventListener('click',e=>{e.currentTarget.href='https://wa.me/56973764358?text='+encodeURIComponent('Hola Catalina, vi la propuesta del crucero MSC Splendida desde Buenos Aires (cabina '+(cab==='ext'?'externa':'con balcón')+') y nos gustaría reservar.')});
+document.getElementById('wa').href='https://wa.me/56973764358?text='+encodeURIComponent('Hola Catalina, vi la propuesta del crucero MSC Splendida desde Buenos Aires y nos gustaría reservar.');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv,.slam').forEach(el=>io.observe(el));
+const gb=document.getElementById('wa');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let tk=false,cy=0;
+ const meas=()=>{const t=gb.style.transform;gb.style.transform='';const r=gb.getBoundingClientRect();cy=r.top+r.height/2+scrollY;gb.style.transform=t};
+ const upd=()=>{tk=false;const c=cy-scrollY,vh=innerHeight;
+  const p=Math.max(0,Math.min(1,(1.16*vh-c)/(.36*vh))),q=1-p;
+  gb.style.transform=p>=1?'':`rotate(${-8-110*q}deg) scale(${1+.8*q})`;};
+ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+ addEventListener('resize',()=>{meas();upd()});addEventListener('load',()=>{meas();upd()});meas();upd();
+}
+const sg=document.getElementById('sig');new IntersectionObserver(es=>es.forEach(e=>sg.classList.toggle('in',e.isIntersecting)),{threshold:.9}).observe(sg);
+}
+</script>
+</body>
+</html>
