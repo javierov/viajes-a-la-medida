@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Crucero madre e hijo · MSC Splendida</title>
-<meta name="description" content="Crucero madre e hijo: Buenos Aires y MSC Splendida por Brasil y Uruguay, marzo 2027.">
+<title>Crucero madre e hijo · 2 alternativas</title>
+<meta name="description" content="Crucero madre e hijo, marzo 2027: dos alternativas, desde Buenos Aires o desde Miami.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Crucero madre e hijo · MSC Splendida">
-<meta property="og:description" content="Buenos Aires y crucero por Río de Janeiro, Ilhabela, Camboriú y Punta del Este · marzo 2027. Una propuesta de Catalina Rozas, viajes a la medida.">
+<meta property="og:title" content="Crucero madre e hijo · 2 alternativas">
+<meta property="og:description" content="Dos alternativas: crucero desde Buenos Aires por Brasil y Uruguay, o desde Miami por el Caribe · marzo 2027. Una propuesta de Catalina Rozas, viajes a la medida.">
 <meta property="og:url" content="https://viajes-a-la-medida.pages.dev/ba-spl-k2w/">
-<meta property="og:image" content="https://viajes-a-la-medida.pages.dev/ba-spl-k2w/img/portada-wa-v2.jpg">
+<meta property="og:image" content="https://viajes-a-la-medida.pages.dev/ba-spl-k2w/img/portada-wa-v3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_CL">
@@ -544,6 +544,28 @@ html,body{max-width:100%}
 .todo b{font:400 19px/1.2 var(--h);color:var(--pc)}
 .todo ul{margin:8px 0 4px;padding-left:20px}
 .todo li{margin:5px 0;font-size:15.5px}
+:root{--mia:#e2477f;--hal:#14405f;--hm:#1aa3a3;--pp:#d9822b;--gt:#2a8bc4;--na:#c23b5a}
+.alts{display:grid;gap:16px;margin-top:22px}
+.alt{display:grid;grid-template-columns:minmax(0,1fr);text-align:left;background:#fff;border:3px solid transparent;padding:0;cursor:pointer;font:inherit;color:inherit;box-shadow:0 10px 26px rgba(31,29,54,.12);position:relative;overflow:hidden;transition:border-color .2s,transform .15s}
+.alt img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
+.alt .an{position:absolute;left:12px;top:12px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:400 24px/1 var(--h)}
+.alt .at{padding:14px 18px 16px;display:block}
+.alt small{display:block;font:700 12px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.alt b{display:block;font:400 clamp(24px,6.5vw,32px)/1.05 var(--h);margin:6px 0}
+.alt em{display:block;font-style:normal;color:var(--mut);font-size:15.5px}
+.alt i{display:inline-block;font-style:normal;font-weight:700;margin-top:10px;background:var(--pap);border:2px solid var(--ink);padding:5px 9px;font-size:14.5px}
+.alt.on{border-color:#d9412f}
+.alt.on .an{background:#d9412f}
+.alt.on small:after{content:" · elegida";color:#d9412f}
+.alt:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(min-width:760px){.alts{grid-template-columns:1fr 1fr}}
+.altbar{position:fixed;left:0;right:0;top:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.altbar[hidden]{display:none}
+.altbar button{background:transparent;border:0;color:#cfcbe0;font:700 14px/1.2 var(--t);padding:12px 8px;min-height:46px;cursor:pointer}
+.altbar button.on{background:#d9412f;color:#fff}
+.altbar button:focus-visible{outline:3px solid #ffd84d;outline-offset:-3px}
+html{scroll-padding-top:60px}
+.altlab{font:700 13px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;color:#ffd84d;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -552,15 +574,28 @@ html,body{max-width:100%}
  <div class="ctop"><span>Catalina Rozas · Viajes a la medida</span><span>Mar 2027</span></div>
  <svg class="cstamp slam" id="cst" viewBox="0 0 200 200" aria-hidden="true"></svg>
  <div class="ctxt">
-  <p class="kick">Buenos Aires + MSC Splendida por Brasil y Uruguay</p>
+  <p class="kick">Dos alternativas: desde Buenos Aires o desde Miami</p>
   <h1>Crucero <em>madre e hijo</em></h1>
-  <p class="sub">Una noche en Recoleta, <b>ocho en el mar</b> y cuatro puertos. Esta es la propuesta.</p>
+  <p class="sub">Una noche en tierra, <b>siete u ocho en el mar</b> y cuatro puertos. Elijan la suya.</p>
  </div>
  <div class="hero"><img src="img/hero-rio.jpg" alt="Atardecer sobre la bahía de Río de Janeiro, con el Cristo Redentor en el cerro" fetchpriority="high"></div>
  <div class="pstrip" id="fan"></div>
 </header>
 
-<section class="pass">
+<section class="hello">
+ <div class="wrap">
+  <h2 class="rv">Dos maneras de zarpar:<span>por Sudamérica o por el Caribe</span></h2>
+  <p class="rv">Les preparé dos alternativas para las mismas fechas de marzo. Las dos incluyen vuelos, traslados, una noche de hotel antes de embarcar, el crucero con una cabina para cada uno, paquete todo incluido (wifi y bebidas) y seguro de viaje. Toquen una para ver todo el detalle.</p>
+  <div class="alts" id="alts">
+   <button type="button" class="alt on" data-alt="1" aria-pressed="true"><img src="img/i-rio-pan.jpg" alt=""><span class="an">1</span><span class="at"><small>Alternativa 1</small><b>Desde Buenos Aires</b><em>MSC Splendida · 6 al 15 de marzo · Río, Ilhabela, Camboriú y Punta del Este</em><i>Desde USD 3.567 por persona</i></span></button>
+   <button type="button" class="alt" data-alt="2" aria-pressed="false"><img src="img/i-grandturk.jpg" alt=""><span class="an">2</span><span class="at"><small>Alternativa 2</small><b>Desde Miami</b><em>Zuiderdam · 4 al 14 de marzo · Bahamas, República Dominicana y Turks y Caicos</em><i>Desde USD 4.401 por persona</i></span></button>
+  </div>
+ </div>
+</section>
+<div class="altbar" id="altbar" hidden><button type="button" data-alt="1" class="on">1 · Desde Buenos Aires</button><button type="button" data-alt="2">2 · Desde Miami</button></div>
+
+<div class="altw" id="alt1">
+<section class="pass" id="inicio1">
  <div class="wrap">
   <div class="ticket rv">
    <div class="tk">
@@ -574,23 +609,16 @@ html,body{max-width:100%}
     </div>
     <p class="lt"><b>Tarifa Light:</b> bolso o mochila · maleta pequeña 12 kg · cambio con cargo + diferencia de precio · postulación a upgrade de cabina con tramos.</p>
    </div>
-   <div class="stub" id="stub"><b id="days">98</b><span id="dl">días de viaje</span><div class="bars" aria-hidden="true"></div></div>
+   <div class="stub" ><b class="js-days">98</b><span class="js-dl">días de viaje</span><div class="bars" aria-hidden="true"></div></div>
   </div>
- </div>
-</section>
-
-<section class="hello">
- <div class="wrap">
-  <h2 class="rv">De Buenos Aires a Río, navegando:<span>nueve días para desconectarse y disfrutar</span></h2>
-  <p class="rv">Un vuelo corto a Buenos Aires, una noche en Recoleta para llegar descansados al barco y ocho noches a bordo del MSC Splendida, con escalas en Río de Janeiro, Ilhabela, Balneário Camboriú y Punta del Este. Vuelos, traslado, hotel, crucero y seguro, todo resuelto desde que salen de Santiago.</p>
  </div>
 </section>
 
 <section class="strip">
  <div class="wrap">
-  <h2 class="rv">Su pasaporte</h2>
+  <h2 class="rv">Su pasaporte · alternativa 1</h2>
   <p class="via rv">Un timbre por parada. Toquen uno para ir directo.</p>
-  <div class="sw rv"><button class="sa l" id="sl" aria-label="Timbres anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="stamps" id="stamps"></div><button class="sa r" id="sr" aria-label="Más timbres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="sw rv"><button class="sa l" aria-label="Timbres anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="stamps" id="stamps"></div><button class="sa r" aria-label="Más timbres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <p class="via fin">Lunes 15: el barco vuelve a Buenos Aires a las 08:00 y en la tarde vuelan a Santiago.</p>
  </div>
 </section>
@@ -616,8 +644,8 @@ html,body{max-width:100%}
 
   <div class="cabs"><h3 class="rv">Elijan su cabina</h3><p class="rv">Una cabina para cada uno. Toquen la que prefieran: el precio de abajo se ajusta solo.</p>
    <div class="cgrid">
-    <button type="button" class="cab rv on" data-k="ext" aria-pressed="true"><span class="sel">Elegida</span><div class="ci"><img src="img/cab-externa.jpg" alt="Cabina externa con ventana al mar" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 1</span><h4>Cabina externa</h4><p>Con ventana al mar, para despertar mirando el océano.</p><div class="pp"><small>Por persona, todo el viaje</small><b id="pe">USD 3.567</b></div></div></button>
-    <button type="button" class="cab rv" data-k="bal" aria-pressed="false"><span class="sel">Elegir</span><div class="ci"><img src="img/cab-balcon.jpg" alt="Cabina con balcón privado" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 2</span><h4>Cabina con balcón</h4><p>Con balcón privado: el café de la mañana o el atardecer, afuera y sin moverse.</p><div class="pp"><small>Por persona, todo el viaje</small><b id="pb">USD 3.765</b></div></div></button>
+    <button type="button" class="cab rv on" data-k="ext" aria-pressed="true"><span class="sel">Elegida</span><div class="ci"><img src="img/cab-externa.jpg" alt="Cabina externa con ventana al mar" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 1</span><h4>Cabina externa</h4><p>Con ventana al mar, para despertar mirando el océano.</p><div class="pp"><small>Por persona, todo el viaje</small><b class="js-pe"></b></div></div></button>
+    <button type="button" class="cab rv" data-k="bal" aria-pressed="false"><span class="sel">Elegir</span><div class="ci"><img src="img/cab-balcon.jpg" alt="Cabina con balcón privado" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 2</span><h4>Cabina con balcón</h4><p>Con balcón privado: el café de la mañana o el atardecer, afuera y sin moverse.</p><div class="pp"><small>Por persona, todo el viaje</small><b class="js-pb"></b></div></div></button>
    </div>
   </div>
 
@@ -651,15 +679,16 @@ html,body{max-width:100%}
 </section>
 </main>
 
-<section class="price" id="estadia">
+<section class="price" id="cuenta1">
  <div class="wrap">
   <h2 class="rv">La cuenta, sin sorpresas</h2>
+  <p class="altlab rv">Alternativa 1 · desde Buenos Aires</p>
   <div class="seg rv" role="group" aria-label="Elegir cabina"><button type="button" data-k="ext" class="on" aria-pressed="true">Cabina externa</button><button type="button" data-k="bal" aria-pressed="false">Cabina con balcón</button></div>
   <div class="pt rv">
-   <div class="a"><small>Valor por persona · todo el viaje</small><div class="n"><span>USD</span><em id="tot" style="font-style:normal">3.567</em></div><p>En base a cabina single y habitación single, con pasajes, traslados, seguro de viaje y paquete todo incluido (wifi y bebidas).</p></div>
-   <div class="b"><span>Ticket del viaje</span><span id="dos">Los dos: USD 7.874</span></div>
+   <div class="a"><small>Valor por persona · todo el viaje</small><div class="n"><span>USD</span><em class="js-tot" style="font-style:normal"></em></div><p>En base a cabina single y habitación single, con pasajes, traslados, seguro de viaje y paquete todo incluido (wifi y bebidas).</p></div>
+   <div class="b"><span>Ticket del viaje</span><span class="js-dos"></span></div>
   </div>
-    <div class="inc rv">
+  <div class="inc rv">
    <div><i>✓</i><span><b>Vuelos Santiago – Buenos Aires</b><em>LATAM directo, ida y vuelta, tarifa Light.</em></span></div>
    <div><i>✓</i><span><b>Traslado al hotel</b><em>Desde el aeropuerto, el sábado 6 de marzo.</em></span></div>
    <div><i>✓</i><span><b>1 noche en Recoleta</b><em>Dazzler by Wyndham, habitación single para cada uno, con desayuno.</em></span></div>
@@ -668,13 +697,122 @@ html,body{max-width:100%}
    <div><i>✓</i><span><b>Seguro de viaje</b><em>Para los dos, todo el viaje.</em></span></div>
   </div>
   <div class="fx rv">
-   <div class="fxh"><small>Tipo de cambio · por persona</small><b id="fxd">Válido al 28 de noviembre de 2026</b></div>
-   <div class="fxr"><span>Contado</span><strong id="fc">$1.023</strong><em id="pc">≈ $4.027.551</em></div>
-   <div class="fxr"><span>Tarjetas</span><strong id="ft">$1.037</strong><em id="pt2">≈ $4.082.669</em></div>
+   <div class="fxh"><small>Tipo de cambio · por persona</small><b>Válido al 28 de noviembre de 2026</b></div>
+   <div class="fxr"><span>Contado</span><strong class="js-fc"></strong><em class="js-pc"></em></div>
+   <div class="fxr"><span>Tarjetas</span><strong class="js-ft"></strong><em class="js-pt"></em></div>
   </div>
   <p class="note">Valores en dólares por persona; el equivalente en pesos chilenos es referencial, según el tipo de cambio del día. Valores sujetos a cambio y a disponibilidad.</p>
  </div>
 </section>
+</div>
+
+<div class="altw" id="alt2" hidden>
+<section class="pass" id="inicio2">
+ <div class="wrap">
+  <div class="ticket rv">
+   <div class="tk">
+    <span class="tag">Pase de abordar · American Airlines directo</span>
+    <div class="big"><span>SCL</span><svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 15H108" stroke="#1f1d36" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M104 7l12 8-12 8z" fill="#1f1d36"/></svg><span>MIA</span></div>
+    <div class="row">
+     <div><small>Pasajeros</small><strong>Madre e hijo</strong></div>
+     <div><small>Viaje</small><strong>9 noches</strong></div>
+     <div><small>Ida · jue 4 mar</small><strong>22:30 → 05:00</strong></div>
+     <div><small>Vuelta · sáb 13 mar</small><strong>22:35 → 09:05</strong></div>
+    </div>
+    <p class="lt">Vuelan de noche: llegan a Miami el viernes 5 temprano y vuelven a Santiago el domingo 14 en la mañana.</p>
+   </div>
+   <div class="stub"><b class="js-days">96</b><span class="js-dl">días para despegar</span><div class="bars" aria-hidden="true"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="strip">
+ <div class="wrap">
+  <h2 class="rv">Su pasaporte · alternativa 2</h2>
+  <p class="via rv">Un timbre por parada. Toquen uno para ir directo.</p>
+  <div class="sw rv"><button class="sa l" aria-label="Timbres anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="stamps" id="stamps2"></div><button class="sa r" aria-label="Más timbres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <p class="via fin">Sábado 13: el barco vuelve a Miami a las 07:00 y en la noche vuelan a Santiago.</p>
+ </div>
+</section>
+
+<main>
+<section class="city" id="mia" style="--c:var(--mia)">
+ <div class="band"><div class="wrap"><div class="no">Parada 1 · 1 noche</div><h2>Miami Beach</h2><p class="when">5 al 6 de marzo. Aterrizan el viernes a las 05:00 y tienen el día para la playa y Ocean Drive.</p></div></div>
+ <div class="post"><svg class="bst slam" id="bst-mia" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <figure class="card rv" style="margin:0"><img src="img/m-playa.jpg" alt="Caseta de salvavidas en la playa de Miami Beach" loading="lazy"><figcaption class="cap"><span>Saludos desde Miami Beach</span><i>5–6 MAR</i></figcaption></figure>
+
+  <article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos del hotel" id="galH2"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thH2"></div><div class="sb"><span class="tag">Su casa en Miami Beach</span><h3>Iberostar Waves Miami Beach</h3><div class="zone">Miami Beach · 334 20th St, a 6 minutos a pie de la playa</div><div class="chips"><span>4 estrellas</span><span>Desayuno incluido</span><span>Piscina en la azotea</span><span>Restaurante</span><span>WiFi gratis</span><span>Recepción 24 horas</span></div><div class="room">Una habitación single para cada uno, con desayuno. Check-in desde las 16:00, check-out hasta las 11:00.</div></div></article>
+
+  <div class="corners"><h3 class="rv">Imperdibles</h3><p class="rv">Para el viernes en Miami Beach, antes de embarcar.</p><div class="pols" id="mustMIA"></div></div>
+
+  <div class="home rv">Sábado 6: desayuno, check-out y embarque en el puerto de Miami. El Zuiderdam zarpa a las <b>16:00</b>.</div>
+ </div>
+</section>
+
+<section class="city" id="crucero2" style="--c:var(--hal)">
+ <div class="band"><div class="wrap"><div class="no">Parada 2 · 7 noches en el mar</div><h2>Crucero</h2><p class="when">6 al 13 de marzo a bordo del Zuiderdam, de Holland America. Ida y vuelta desde Miami.</p></div></div>
+ <div class="post"><svg class="bst slam" id="bst-hal" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <figure class="card rv" style="margin:0"><img src="img/z-barco.jpg" alt="El Zuiderdam navegando" loading="lazy" style="aspect-ratio:3/2"><figcaption class="cap"><span>Saludos desde el Zuiderdam</span><i>6–13 MAR</i></figcaption></figure>
+
+  <div class="cabs"><h3 class="rv">Elijan su cabina</h3><p class="rv">Una cabina para cada uno. Toquen la que prefieran: el precio de abajo se ajusta solo.</p>
+   <div class="cgrid">
+    <button type="button" class="cab rv on" data-k="ext" aria-pressed="true"><span class="sel">Elegida</span><div class="ci"><img src="img/z-cab-ext.jpg" alt="Cabina exterior del Zuiderdam" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 1</span><h4>Cabina exterior</h4><p>Con ventana al mar. Es de categoría con vista parcialmente obstruida.</p><div class="pp"><small>Por persona, todo el viaje</small><b class="js-pe"></b></div></div></button>
+    <button type="button" class="cab rv" data-k="bal" aria-pressed="false"><span class="sel">Elegir</span><div class="ci"><img src="img/z-cab-bal.jpg" alt="Cabina con balcón del Zuiderdam" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div><div class="cb"><span class="tag">Opción 2</span><h4>Cabina con balcón</h4><p>Con balcón privado y puerta de vidrio al mar, para ver llegar cada isla.</p><div class="pp"><small>Por persona, todo el viaje</small><b class="js-pb"></b></div></div></button>
+   </div>
+  </div>
+
+  <article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos del barco" id="galB2"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thB2"></div><div class="sb"><span class="tag">Vida a bordo</span><h3>Siete noches para disfrutar</h3><div class="zone">Holland America · un barco de tamaño mediano y ambiente tranquilo</div><div class="chips"><span>Piscina Lido con techo corredizo</span><span>Música en vivo cada noche</span><span>B.B. King's Blues Club</span><span>World Stage</span><span>Spa Greenhouse</span><span>Restaurante Pinnacle Grill</span></div><div class="room">Incluye las comidas, el entretenimiento a bordo y el paquete todo incluido, con bebidas y wifi.</div></div></article>
+
+  <div class="route"><h3 class="rv">La ruta</h3><p class="rv">Bahamas, República Dominicana y Turks y Caicos, ida y vuelta desde Miami.</p>
+   <figure class="map rv"><img src="img/z-mapa.jpg" alt="Mapa de la ruta del crucero: Miami, Half Moon Cay, Puerto Plata, Grand Turk y Nassau" loading="lazy"></figure>
+   <div class="rt rv">
+    <div><small>Sáb 6</small><b>Miami</b><span>zarpa 16:00</span></div>
+    <a href="#halfmoon" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--hm)"><small>Dom 7</small><b>Half Moon Cay</b><span>09:00 – 17:00</span></div></a>
+    <div><small>Lun 8</small><b>Navegación</b><span>a bordo</span></div>
+    <a href="#puertoplata" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--pp)"><small>Mar 9</small><b>Puerto Plata</b><span>08:00 – 17:00</span></div></a>
+    <a href="#grandturk" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--gt)"><small>Mié 10</small><b>Grand Turk</b><span>08:00 – 17:00</span></div></a>
+    <div><small>Jue 11</small><b>Navegación</b><span>a bordo</span></div>
+    <a href="#nassau" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--na)"><small>Vie 12</small><b>Nassau</b><span>08:00 – 17:00</span></div></a>
+    <div><small>Sáb 13</small><b>Miami</b><span>llega 07:00</span></div>
+   </div>
+  </div>
+
+  <div class="port" id="halfmoon" style="--pc:var(--hm)"><div class="ph rv"><h3>Half Moon Cay</h3><span>Domingo 7 · 09:00 a 17:00</span></div><div class="pols one"><div class="pc rv" style="--r:-1.3deg"><img src="img/z-halfmoon.jpg" alt="El Zuiderdam frente a Half Moon Cay" loading="lazy"><b>La isla de Holland America</b><p>Una isla privada de las Bahamas con una playa en media luna de arena blanca y agua turquesa, solo para los pasajeros.</p></div></div><div class="todo rv"><b>Qué hacer</b><ul><li>Playa y agua turquesa todo el día</li><li>Kayak o snorkel en la laguna</li><li>Almorzar a la sombra de las palmeras</li><li>Pasear en bicicleta por los senderos</li></ul></div></div>
+  <div class="port" id="puertoplata" style="--pc:var(--pp)"><div class="ph rv"><h3>Puerto Plata</h3><span>Martes 9 · 08:00 a 17:00 · Amber Cove</span></div><div class="pols one"><div class="pc rv" style="--r:1.4deg"><img src="img/i-ambercove.jpg" alt="Amber Cove, en Puerto Plata" loading="lazy"><b>Amber Cove</b><p>El puerto de cruceros de Puerto Plata, en la costa norte de República Dominicana, con piscinas y tiendas junto al muelle.</p></div></div><div class="todo rv"><b>Qué hacer</b><ul><li>Subir en teleférico al cerro Isabel de Torres</li><li>La Fortaleza San Felipe y el malecón</li><li>Las calles de colores del centro de Puerto Plata</li><li>Quedarse en las piscinas del terminal de Amber Cove</li></ul></div></div>
+  <div class="port" id="grandturk" style="--pc:var(--gt)"><div class="ph rv"><h3>Grand Turk</h3><span>Miércoles 10 · 08:00 a 17:00</span></div><div class="pols one"><div class="pc rv" style="--r:-1.2deg"><img src="img/i-grandturk.jpg" alt="Playa de Grand Turk" loading="lazy"><b>Agua de piscina</b><p>Una isla chica de Turks y Caicos con una de las aguas más transparentes del Caribe, a pasos del muelle.</p></div></div><div class="todo rv"><b>Qué hacer</b><ul><li>Playa frente al muelle, sin moverse lejos</li><li>Snorkel en el arrecife, a metros de la orilla</li><li>Governor's Beach, más tranquila</li><li>El faro y el pueblito de Cockburn Town</li></ul></div></div>
+  <div class="port" id="nassau" style="--pc:var(--na)"><div class="ph rv"><h3>Nassau</h3><span>Viernes 12 · 08:00 a 17:00</span></div><div class="pols one"><div class="pc rv" style="--r:1.3deg"><img src="img/i-nassau.jpg" alt="Nassau desde el aire" loading="lazy"><b>La capital de las Bahamas</b><p>Casas coloniales de colores, el puerto lleno de barcos y playas a pocos minutos del muelle.</p></div></div><div class="todo rv"><b>Qué hacer</b><ul><li>La escalera de la Reina y el Fuerte Fincastle</li><li>Caminar por Bay Street y el mercado de artesanía</li><li>Junkanoo Beach, a pasos del muelle</li><li>Probar el conch, el plato típico de las islas</li></ul></div></div>
+
+  <div class="home rv">Sábado 13: el barco llega a Miami a las <b>07:00</b>. Tienen el día en Miami y el vuelo directo a Santiago sale a las <b>22:35</b>; aterrizan el domingo 14 a las 09:05.</div>
+ </div>
+</section>
+</main>
+
+<section class="price" id="cuenta2">
+ <div class="wrap">
+  <h2 class="rv">La cuenta, sin sorpresas</h2>
+  <p class="altlab rv">Alternativa 2 · desde Miami</p>
+  <div class="seg rv" role="group" aria-label="Elegir cabina"><button type="button" data-k="ext" class="on" aria-pressed="true">Cabina exterior</button><button type="button" data-k="bal" aria-pressed="false">Cabina con balcón</button></div>
+  <div class="pt rv">
+   <div class="a"><small>Valor por persona · todo el viaje</small><div class="n"><span>USD</span><em class="js-tot" style="font-style:normal"></em></div><p>En base a cabina single y habitación single, con pasajes, traslados, seguro de viaje y paquete todo incluido (wifi y bebidas).</p></div>
+   <div class="b"><span>Ticket del viaje</span><span class="js-dos"></span></div>
+  </div>
+  <div class="inc rv">
+   <div><i>✓</i><span><b>Vuelos Santiago – Miami</b><em>American Airlines directo, ida y vuelta.</em></span></div>
+   <div><i>✓</i><span><b>Traslados en Miami</b><em>Aeropuerto, hotel y puerto.</em></span></div>
+   <div><i>✓</i><span><b>1 noche en Miami Beach</b><em>Iberostar Waves, habitación single para cada uno, con desayuno.</em></span></div>
+   <div><i>✓</i><span><b>Crucero de 7 noches</b><em>Zuiderdam de Holland America, una cabina para cada uno: exterior o con balcón.</em></span></div>
+   <div><i>✓</i><span><b>Paquete todo incluido</b><em>Bebidas a bordo y wifi.</em></span></div>
+   <div><i>✓</i><span><b>Seguro de viaje</b><em>Para los dos, todo el viaje.</em></span></div>
+  </div>
+  <div class="fx rv">
+   <div class="fxh"><small>Tipo de cambio · por persona</small><b>Válido al 28 de noviembre de 2026</b></div>
+   <div class="fxr"><span>Contado</span><strong class="js-fc"></strong><em class="js-pc"></em></div>
+   <div class="fxr"><span>Tarjetas</span><strong class="js-ft"></strong><em class="js-pt"></em></div>
+  </div>
+  <p class="note">Valores en dólares por persona; el equivalente en pesos chilenos es referencial, según el tipo de cambio del día. Valores sujetos a cambio y a disponibilidad.</p>
+ </div>
+</section>
+</div>
 
 <section class="why">
  <div class="wrap">
@@ -709,7 +847,7 @@ html,body{max-width:100%}
  </div>
 </section>
 
-<section class="vid"><div class="wrap"><h2 class="rv">¡Dale play!</h2><div class="vbox rv"><video id="vid" src="img/video-ba-30s.mp4?v=2" poster="img/poster-ba.jpg?v=2" muted playsinline loop preload="metadata" controls></video><b>El viaje en 30 segundos</b><button class="snd" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Con música</button></div></div></section>
+<section class="vid"><div class="wrap"><h2 class="rv">¡Dale play!</h2><div class="vbox rv"><video id="vid" src="img/video-crucero-30s.mp4" poster="img/poster-crucero.jpg" muted playsinline loop preload="metadata" controls></video><b>Las dos alternativas en 30 segundos</b><button class="snd" id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Con música</button></div></div></section>
 
 <section class="end">
  <div class="wrap">
@@ -719,7 +857,7 @@ html,body{max-width:100%}
   <div class="sig" id="sig"><b>Catalina Rozas</b><span>Asesora de viajes a la medida · +56 9 7376 4358</span></div>
  </div>
 </section>
-<footer class="foot">Fotos del hotel: del alojamiento. Fotos y video del barco y las cabinas: MSC Cruceros. Lugares: Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Rio_skyline_and_Cristo_Redentor_from_Sugarloaf_Mountain,_Brazil.jpg">Río al atardecer</a> y <a href="https://commons.wikimedia.org/wiki/File:Sugarloaf_Mountain,_Rio_de_Janeiro,_Brazil.jpg">Pan de Azúcar</a> (Wilfredor, CC0), <a href="https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_-_Cristo_Redentor_01.jpg">Cristo Redentor</a> (Arturdiasr, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Parque_Estadual_de_Ilhabela_-_Arthur_Grangeiro_de_Souza_(46).jpg">Ilhabela</a> (Arthr Souza, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Ilha_Bela_023.jpg">veleros en Ilhabela</a> (Jurema Oliveira, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Praia_Central_e_Barra_Norte_ao_fundo,_Balne%C3%A1rio_Cambori%C3%BA_SC.JPG">Balneário Camboriú</a> (HVL, CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:La_mano_de_Punta_del_Este.JPG">La Mano</a> (María Cecilia, CC0), <a href="https://commons.wikimedia.org/wiki/File:El_caminito2_-_Buenos_Aires_-_Argentina.jpg">Caminito</a> (Diego Delso, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_visto_desde_Avenida_9_de_Julio_y_Lavalle.jpg">Obelisco</a> (Horacio Cambeiro, CC BY-SA 4.0).</footer>
+<footer class="foot">Fotos del hotel: del alojamiento. Fotos y video de los barcos y las cabinas: MSC Cruceros y Holland America. Lugares: Wikimedia Commons, <a href="https://commons.wikimedia.org/wiki/File:Rio_skyline_and_Cristo_Redentor_from_Sugarloaf_Mountain,_Brazil.jpg">Río al atardecer</a> y <a href="https://commons.wikimedia.org/wiki/File:Sugarloaf_Mountain,_Rio_de_Janeiro,_Brazil.jpg">Pan de Azúcar</a> (Wilfredor, CC0), <a href="https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_-_Cristo_Redentor_01.jpg">Cristo Redentor</a> (Arturdiasr, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Parque_Estadual_de_Ilhabela_-_Arthur_Grangeiro_de_Souza_(46).jpg">Ilhabela</a> (Arthr Souza, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Ilha_Bela_023.jpg">veleros en Ilhabela</a> (Jurema Oliveira, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Praia_Central_e_Barra_Norte_ao_fundo,_Balne%C3%A1rio_Cambori%C3%BA_SC.JPG">Balneário Camboriú</a> (HVL, CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:La_mano_de_Punta_del_Este.JPG">La Mano</a> (María Cecilia, CC0), <a href="https://commons.wikimedia.org/wiki/File:El_caminito2_-_Buenos_Aires_-_Argentina.jpg">Caminito</a> (Diego Delso, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Obelisco_de_Buenos_Aires_visto_desde_Avenida_9_de_Julio_y_Lavalle.jpg">Obelisco</a> (Horacio Cambeiro, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Sunray_Beach,_Grand_Turk_-_panoramio.jpg">Grand Turk</a> (socaltraveler, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Amber_Cove,_Dominican_Republic.jpg">Amber Cove</a> (Mustang Joe, CC0), <a href="https://commons.wikimedia.org/wiki/File:Nassau,_Bahamas_aerial_view.jpg">Nassau</a> (Quintin Soloviev, CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Miami_Beach_-_Ocean_Drive_(2023).jpg">Ocean Drive</a> (P. Hughes, CC BY 4.0).</footer>
 
 <script>
 {
@@ -727,29 +865,33 @@ const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 let sid=0;
 const stamp=(top,mid,bot,color,bg)=>{const k='p'+(sid++);return `${bg?`<circle cx="100" cy="100" r="97" fill="${bg}"/>`:''}<circle cx="100" cy="100" r="93" fill="none" stroke="${color}" stroke-width="5"/><circle cx="100" cy="100" r="65" fill="none" stroke="${color}" stroke-width="2"/><circle cx="100" cy="100" r="54" fill="${color}" opacity=".12"/><defs><path id="${k}a" d="M27 100a73 73 0 0 1 146 0"/><path id="${k}b" d="M16 100a84 84 0 0 0 168 0"/></defs><text font-family="DM,sans-serif" font-weight="700" font-size="${top.length>15?13:15}" letter-spacing="${top.length>15?2:3}" fill="${color}" text-anchor="middle"><textPath href="#${k}a" startOffset="50%">${top}</textPath></text><text font-family="DM,sans-serif" font-weight="700" font-size="12" letter-spacing="3" fill="${color}" text-anchor="middle"><textPath href="#${k}b" startOffset="50%">${bot}</textPath></text><text x="100" y="${mid.length>6?107:114}" font-family="AB,sans-serif" font-size="${mid.length>7?21:mid.length>6?24:38}" fill="${color}" text-anchor="middle">${mid}</text>`};
 
-document.getElementById('cst').innerHTML=stamp('CRUCERO MSC SPLENDIDA','2027','★ BRASIL · URUGUAY ★','#ffd84d','rgba(14,30,70,.45)');
+document.getElementById('cst').innerHTML=stamp('CRUCERO MADRE E HIJO','2027','★ 2 ALTERNATIVAS ★','#ffd84d','rgba(14,30,70,.45)');
+document.getElementById('bst-mia').innerHTML=stamp('MIAMI BEACH','5–6 MAR','IBEROSTAR WAVES',col('--mia'),'#fbf6ee');
+document.getElementById('bst-hal').innerHTML=stamp('ZUIDERDAM','7 NOCHES','6–13 MAR',col('--hal'),'#fbf6ee');
 document.getElementById('bst-ba').innerHTML=stamp('BUENOS AIRES','6–7 MAR','RECOLETA',col('--ba'),'#fbf6ee');
 document.getElementById('bst-sea').innerHTML=stamp('MSC SPLENDIDA','8 NOCHES','7–15 MAR',col('--sea'),'#fbf6ee');
 
-const F=[['i-ba-caminito','Buenos Aires'],['i-rio-pan','Río'],['i-ilha-playa','Ilhabela'],['i-pde-mano','Punta del Este']];
+const F=[['i-rio-pan','Río'],['i-pde-mano','Punta del Este'],['i-grandturk','Grand Turk'],['i-nassau','Nassau']];
 document.getElementById('fan').innerHTML=F.map((c,i)=>`<div class="sp" style="--r:${[-6,4,-3,6][i]}deg"><img src="img/${c[0]}.jpg" alt="${c[1]}"><b>${c[1]}</b></div>`).join('');
 
-const S=[['ba','BUENOS AIRES','6–7 MAR','1 NOCHE','--ba','Buenos Aires'],['rio','RÍO DE JANEIRO','10 MAR','MIÉRCOLES','--rio','Río de Janeiro'],['ilhabela','ILHABELA','11 MAR','JUEVES','--ilha','Ilhabela'],['camboriu','CAMBORIÚ','12 MAR','VIERNES','--camb','Camboriú'],['punta','PUNTA DEL ESTE','14 MAR','DOMINGO','--pde','Punta del Este']];
-document.getElementById('stamps').innerHTML=S.map((c,i)=>`<a href="#${c[0]}" style="--r:${[-8,6,-4,9,-6][i]}deg"><svg viewBox="0 0 200 200" aria-hidden="true">${stamp(c[1],c[2],c[3],col(c[4]))}</svg><small>${c[5]}</small></a>`).join('');
-
-const stp=document.getElementById('stamps'),sl=document.getElementById('sl'),sr=document.getElementById('sr'),sw=stp.parentNode;
-const stu=()=>{const m=stp.scrollWidth-stp.clientWidth-4;sl.hidden=stp.scrollLeft<=4;sr.hidden=stp.scrollLeft>=m;sw.classList.toggle('end',stp.scrollLeft>=m)};
-sl.onclick=()=>stp.scrollBy({left:-stp.clientWidth,behavior:'smooth'});
-sr.onclick=()=>stp.scrollBy({left:stp.clientWidth,behavior:'smooth'});
-stp.addEventListener('scroll',stu,{passive:true});addEventListener('resize',stu);stu();
+const mkStamps=(box,S)=>{box.innerHTML=S.map((c,i)=>`<a href="#${c[0]}" style="--r:${[-8,6,-4,9,-6][i]}deg"><svg viewBox="0 0 200 200" aria-hidden="true">${stamp(c[1],c[2],c[3],col(c[4]))}</svg><small>${c[5]}</small></a>`).join('');
+ const w=box.parentNode,sl=w.querySelector('.sa.l'),sr=w.querySelector('.sa.r');
+ const stu=()=>{const m=box.scrollWidth-box.clientWidth-4;sl.hidden=box.scrollLeft<=4;sr.hidden=box.scrollLeft>=m;w.classList.toggle('end',box.scrollLeft>=m)};
+ sl.onclick=()=>box.scrollBy({left:-box.clientWidth,behavior:'smooth'});sr.onclick=()=>box.scrollBy({left:box.clientWidth,behavior:'smooth'});
+ box.addEventListener('scroll',stu,{passive:true});addEventListener('resize',stu);stu();return stu};
+const stus=[mkStamps(document.getElementById('stamps'),[['ba','BUENOS AIRES','6–7 MAR','1 NOCHE','--ba','Buenos Aires'],['rio','RÍO DE JANEIRO','10 MAR','MIÉRCOLES','--rio','Río de Janeiro'],['ilhabela','ILHABELA','11 MAR','JUEVES','--ilha','Ilhabela'],['camboriu','CAMBORIÚ','12 MAR','VIERNES','--camb','Camboriú'],['punta','PUNTA DEL ESTE','14 MAR','DOMINGO','--pde','Punta del Este']]),
+ mkStamps(document.getElementById('stamps2'),[['mia','MIAMI BEACH','5–6 MAR','1 NOCHE','--mia','Miami Beach'],['halfmoon','HALF MOON CAY','7 MAR','DOMINGO','--hm','Half Moon Cay'],['puertoplata','PUERTO PLATA','9 MAR','MARTES','--pp','Puerto Plata'],['grandturk','GRAND TURK','10 MAR','MIÉRCOLES','--gt','Grand Turk'],['nassau','NASSAU','12 MAR','VIERNES','--na','Nassau']])];
 
 const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M9 4l8 8-8 8':'M15 4l-8 8 8 8'}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
 const fill=(g,t,p)=>{g.innerHTML=p.map(x=>`<figure class="gf"><img src="img/${x[0]}.jpg" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');t.innerHTML=p.map((x,i)=>`<button type="button" aria-label="Ver ${x[1]}"${i?'':' class="on"'}><img src="img/${x[0]}.jpg" alt="" loading="lazy"></button>`).join('')};
 fill(document.getElementById('galH'),document.getElementById('thH'),[['h-fachada','Fachada en Recoleta'],['h-habitacion','Habitación'],['h-bano','Baño'],['h-lobby','Recepción'],['h-desayuno','Desayuno buffet'],['h-piscina','Piscina en la azotea'],['h-terraza','Solárium'],['h-vista','Vista a la Recoleta']]);
 fill(document.getElementById('galB'),document.getElementById('thB'),[['b-proa','El MSC Splendida'],['b-cubierta','Cubierta de piscinas'],['b-equatore','Piscina cubierta con techo de vidrio'],['b-playadelsol','Piscina Playa del Sol'],['b-solarium','Solárium en lo alto del barco'],['b-buffet','Buffet Pago Pago'],['b-reggia','Comedor La Reggia'],['b-butchers','Butcher\'s Cut, asador'],['b-teatro','Teatro The Strand'],['b-cine4d','Cine 4D'],['b-casino','Casino Royal Palm'],['b-piazzetta','La Piazzetta, café'],['b-spa','Spa MSC Aurea'],['b-malta','El Splendida en el Mediterráneo']]);
+fill(document.getElementById('galH2'),document.getElementById('thH2'),[['m-fachada','Fachada'],['m-habitacion','Habitación'],['m-bano','Baño'],['m-lobby','Recepción'],['m-restaurante','Restaurante en el patio'],['m-piscina','Piscina en la azotea']]);
+fill(document.getElementById('galB2'),document.getElementById('thB2'),[['z-lido','Piscina Lido'],['z-observacion','Cubierta para tomar sol'],['z-hydro','Piscina de hidroterapia del spa'],['z-spa','Spa Greenhouse'],['z-worldstage','Teatro World Stage'],['z-bbking','B.B. King\'s Blues Club'],['z-crowsnest','Crow\'s Nest, con vista al mar'],['z-pinnacle','Pinnacle Grill'],['z-canaletto','Canaletto, cocina italiana']]);
 document.querySelectorAll('.nb.l').forEach(b=>b.innerHTML=arrow(0));document.querySelectorAll('.nb.r').forEach(b=>b.innerHTML=arrow(1));
 
 const M=[['i-ba-caminito','Caminito, en La Boca','La calle-museo de casas de colores, con artistas, tango en la vereda y el estadio de Boca a pocas cuadras.'],['h-vista','El Cementerio de la Recoleta','A pasos del hotel: mausoleos de mármol, esculturas y la tumba de Evita. Al lado, plazas y cafés para la tarde.']];
+document.getElementById('mustMIA').innerHTML=[['i-miami-oceandrive','Ocean Drive','La avenida frente al mar de South Beach, con sus edificios art déco de colores pastel, cafés y palmeras.'],['m-playa','La playa de Miami Beach','Arena blanca y las casetas de salvavidas de colores, a seis cuadras del hotel.']].map((s,k)=>`<div class="pc rv" style="--r:${[1.4,-1.3][k]}deg"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('');
 document.getElementById('mustBA').innerHTML=M.map((s,k)=>`<div class="pc rv" style="--r:${[1.6,-1.4][k]}deg"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('');
 
 document.querySelectorAll('.gw').forEach(w=>{
@@ -772,39 +914,40 @@ const close=()=>{lb.hidden=true;document.documentElement.style.overflow='';if(ba
 const mv=d=>{k=(k+d+L.length)%L.length;show()};
 const open=(list,i,from)=>{L=list;k=i;back=from;show();lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.lx').focus()};
 document.querySelectorAll('.gal').forEach(g=>{const list=[...g.children].map(f=>({src:f.querySelector('img').src,cap:f.querySelector('figcaption').textContent}));[...g.children].forEach((f,i)=>{f.style.cursor='zoom-in';f.insertAdjacentHTML('beforeend','<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>');f.addEventListener('click',()=>open(list,i,g))})});
-const cabList=[...document.querySelectorAll('.cab')].map(c=>({src:c.querySelector('img').src,cap:c.querySelector('img').alt}));
-document.querySelectorAll('.cab .ci').forEach((ci,i)=>ci.addEventListener('click',e=>{e.stopPropagation();open(cabList,i,ci.closest('.cab'))}));
+document.querySelectorAll('.cgrid').forEach(gr=>{const cl=[...gr.querySelectorAll('.cab')].map(c=>({src:c.querySelector('img').src,cap:c.querySelector('img').alt}));gr.querySelectorAll('.cab .ci').forEach((ci,i)=>ci.addEventListener('click',e=>{e.stopPropagation();open(cl,i,ci.closest('.cab'))}))});
 lb.querySelector('.lx').onclick=close;lb.querySelector('.lp').onclick=e=>{e.stopPropagation();mv(-1)};lb.querySelector('.ln').onclick=e=>{e.stopPropagation();mv(1)};
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
 let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)mv(dx<0?1:-1);x0=null},{passive:true});}
 
 /* precios */
-const P={ext:3567,bal:3765},EXTRA=0,PK=370,FX={c:1023,t:1037};
+const PR={1:{ext:3567,bal:3765},2:{ext:4401,bal:4599}},FX={c:1023,t:1037};
 const fm=n=>n.toLocaleString('es-CL');
-document.getElementById('pe').textContent='USD '+fm(P.ext+EXTRA);
-document.getElementById('pb').textContent='USD '+fm(P.bal+EXTRA);
-const pick=k=>{const tot=P[k]+EXTRA;
- document.getElementById('tot').textContent=fm(tot);
- document.getElementById('dos').textContent='Los dos: USD '+fm(tot*2);
- document.getElementById('fc').textContent='$'+fm(FX.c);document.getElementById('ft').textContent='$'+fm(FX.t);
- document.getElementById('pc').textContent='≈ $'+fm(tot*FX.c);document.getElementById('pt2').textContent='≈ $'+fm(tot*FX.t);
- document.querySelectorAll('[data-k]').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const s=b.querySelector('.sel');if(s)s.textContent=on?'Elegida':'Elegir'});
- cab=k;};
-let cab='ext';
-document.querySelectorAll('.cab').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
-pick('ext');
+const sel={1:'ext',2:'ext'};let alt=1;
+const pick=(a,k)=>{const R=document.getElementById('alt'+a),tot=PR[a][k];sel[a]=k;
+ const q=c=>R.querySelector(c);
+ q('.js-pe').textContent='USD '+fm(PR[a].ext);q('.js-pb').textContent='USD '+fm(PR[a].bal);
+ q('.js-tot').textContent=fm(tot);q('.js-dos').textContent='Los dos: USD '+fm(tot*2);
+ q('.js-fc').textContent='$'+fm(FX.c);q('.js-ft').textContent='$'+fm(FX.t);
+ q('.js-pc').textContent='≈ $'+fm(tot*FX.c);q('.js-pt').textContent='≈ $'+fm(tot*FX.t);
+ R.querySelectorAll('[data-k]').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);const s=b.querySelector('.sel');if(s)s.textContent=on?'Elegida':'Elegir'})};
+[1,2].forEach(a=>{const R=document.getElementById('alt'+a);R.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>pick(a,b.dataset.k)));pick(a,'ext')});
+/* alternativas */
+const altbar=document.getElementById('altbar');
+const setAlt=(a,go)=>{alt=a;[1,2].forEach(n=>{document.getElementById('alt'+n).hidden=n!==a});
+ document.querySelectorAll('[data-alt]').forEach(b=>{const on=+b.dataset.alt===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ stus.forEach(f=>f());document.querySelectorAll('#alt'+a+' .rv,#alt'+a+' .slam').forEach(el=>{el.classList.remove('in');io.observe(el)});
+ if(go)document.getElementById('inicio'+a).scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('[data-alt]').forEach(b=>b.addEventListener('click',()=>setAlt(+b.dataset.alt,true)));
+const ao=new IntersectionObserver(es=>es.forEach(e=>{altbar.hidden=e.isIntersecting||e.boundingClientRect.top>0}),{threshold:0});ao.observe(document.getElementById('alts'));
 
 /* video del barco */
 {const v=document.getElementById('yv'),p=document.getElementById('ypl');p.onclick=()=>{p.hidden=true;v.play().catch(()=>{})};v.addEventListener('play',()=>{p.hidden=true});}
 
-const dd=Math.ceil((new Date(2027,2,6)-new Date())/864e5);
-if(dd>0){document.getElementById('days').textContent=dd;document.getElementById('dl').textContent=dd===1?'día para despegar':'días para despegar'}
-else{document.getElementById('days').textContent='9';document.getElementById('dl').textContent='noches de viaje'}
+[[1,new Date(2027,2,6)],[2,new Date(2027,2,4)]].forEach(([a,d])=>{const R=document.getElementById('alt'+a),dd=Math.ceil((d-new Date())/864e5);const b=R.querySelector('.js-days'),l=R.querySelector('.js-dl');if(dd>0){b.textContent=dd;l.textContent=dd===1?'día para despegar':'días para despegar'}else{b.textContent='9';l.textContent='noches de viaje'}});
 
-document.getElementById('wa').addEventListener('click',e=>{e.currentTarget.href='https://wa.me/56973764358?text='+encodeURIComponent('Hola Catalina, vi la propuesta del crucero madre e hijo en el MSC Splendida (cabina '+(cab==='ext'?'externa':'con balcón')+') y nos gustaría reservar.')});
-document.getElementById('wa').href='https://wa.me/56973764358?text='+encodeURIComponent('Hola Catalina, vi la propuesta del crucero madre e hijo en el MSC Splendida y nos gustaría reservar.');
+document.getElementById('wa').addEventListener('click',e=>{const k=sel[alt];e.currentTarget.href='https://wa.me/56973764358?text='+encodeURIComponent('Hola Catalina, vi la propuesta del crucero madre e hijo. Nos gusta la alternativa '+alt+(alt===1?' (desde Buenos Aires, MSC Splendida':' (desde Miami, Zuiderdam')+', cabina '+(k==='ext'?(alt===1?'externa':'exterior'):'con balcón')+') y nos gustaría reservar.')});
+document.getElementById('wa').href='https://wa.me/56973764358?text='+encodeURIComponent('Hola Catalina, vi la propuesta del crucero madre e hijo y nos gustaría reservar.');
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('.rv,.slam').forEach(el=>io.observe(el));
