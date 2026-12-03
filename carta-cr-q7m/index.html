@@ -82,7 +82,7 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.05;margin:0;text-wra
 .pick:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .sub{display:none;border-top:1px dashed var(--pap2);padding-top:8px}
 .it.on .sub{display:block}
-.sub>b{font-size:14px}.sub textarea{width:100%;font:16px var(--t);border:2px solid var(--pap2);border-radius:10px;padding:8px 10px;margin-top:6px}
+.sub>b{font-size:14px}
 .sub label{display:flex;gap:9px;align-items:center;min-height:38px;font-size:15px;cursor:pointer}
 .sub input{width:20px;height:20px;accent-color:var(--grn);flex:none}
 .alt{background:var(--pap2)}
@@ -115,17 +115,17 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.05;margin:0;text-wra
   <div>
    <span class="kick">Para Catalina</span>
    <h1>La app del viaje, a la carta</h1>
-   <p>Aquí está todo lo que le podemos poner a la app de un cliente, sacado de las apps que ya hemos hecho. Cada sección trae un ejemplo, sacado de un viaje real a Los Ángeles con crucero por México.</p>
+   <p>Aquí está todo lo que le podemos poner a la app de un cliente, sacado de las apps que ya hemos hecho. Esta vez es para <strong>la familia Andonie Saez</strong>: Los Ángeles y el crucero a México. Cada sección trae un ejemplo de su viaje.</p>
    <ul class="how">
-    <li><b>1</b><span>Escribe el nombre del cliente. Lo de <strong>«Va siempre»</strong> viene en todas las apps.</span></li>
-    <li><b>2</b><span>Marca lo que le sirve a ese viaje. Si tienes dudas, lo conversamos.</span></li>
-    <li><b>3</b><span>Al final, mándame el pedido por WhatsApp. Para otro cliente, aprietas «Empezar otro cliente».</span></li>
+    <li><b>1</b><span>Marca lo que quieres. Lo de <strong>«Va siempre»</strong> viene en todas las apps.</span></li>
+    <li><b>2</b><span>Lo de <strong>«Lo recomiendo»</strong> ya va marcado para este viaje: sácalo si no te convence.</span></li>
+    <li><b>3</b><span>Al final, mándame el resumen por WhatsApp y lo conversamos.</span></li>
    </ul>
   </div>
   <div class="phone" aria-label="Vista de la app con lo elegido">
    <div class="scr">
-    <div class="ph-top"><h4 id="phName">Su viaje</h4><small>La app de su viaje</small>
-     <div class="ph-cnt"><span>30</span><em>días para el viaje</em></div></div>
+    <div class="ph-top"><h4>¡A zarpar!</h4><small id="phName">Familia Andonie Saez</small>
+     <div class="ph-cnt"><span id="phDays">64</span><em>días para zarpar</em></div></div>
     <div class="tiles" id="tiles"></div>
     <div class="ph-nav"><span>Hoy</span><span>Plan</span><span>Mapa</span><span>Útil</span></div>
    </div>
@@ -140,15 +140,16 @@ h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.05;margin:0;text-wra
    <div class="list" id="list"></div>
    <div>
     <label class="f" for="cli">Cliente</label>
-    <input type="text" id="cli" placeholder="Por ejemplo: Familia Pérez" autocomplete="off">
+    <input type="text" id="cli" value="Familia Andonie Saez">
     <label class="f" for="nota" style="margin-top:16px">Algo más que quieras contarme</label>
-    <textarea id="nota" placeholder="Por ejemplo: destino y fechas, si viajan en tour o por su cuenta, o que el plan vaya tal cual mi correo."></textarea>
+    <textarea id="nota" placeholder="Por ejemplo: que el plan del domingo vaya tal cual mi correo, o qué quieres grabar del Getty."></textarea>
     <div class="acts">
      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Mandar por WhatsApp</a>
      <button class="btn" id="copy" type="button">Copiar resumen</button>
     </div>
     <div class="acts">
-     <button class="btn ghost" id="none" type="button">Empezar otro cliente</button>
+     <button class="btn ghost" id="reco" type="button">Volver a lo recomendado</button>
+     <button class="btn ghost" id="none" type="button">Dejar solo lo básico</button>
     </div>
     <p class="note">Lo que marcas queda guardado en este celular aunque cierres la página.</p>
    </div>
@@ -163,60 +164,64 @@ const IMG={"car": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBw
 const WA="56994383572";
 const G=[
  {id:"base",t:"Lo que va siempre",p:"La base de todas las apps. Con esto el cliente ya tiene su viaje entero en el celular.",alt:0},
- {id:"rec",t:"Según el viaje",p:"Depende de cómo viaja el cliente: en auto, en crucero, con comida especial, con lugares para contar.",alt:1},
+ {id:"rec",t:"Para este viaje",p:"Lo que yo le pondría a la app de los Andonie Saez: auto en Los Ángeles, comida sin gluten y un crucero con tres puertos.",alt:1},
  {id:"ext",t:"Extras para elegir",p:"Cosas que ya probamos en otras apps. Suman, pero no son necesarias en todos los viajes.",alt:0}
 ];
 const F=[
  ["base","sin","Funciona sin internet","Se instala en el celular como cualquier app y se abre sin señal ni roaming.","En alta mar, sin pagar el internet del barco, abren el plan del día.","Sin internet","#2d5bb5"],
- ["base","por","Portada con cuenta atrás","El nombre del viaje, sus fotos y los días que faltan para salir.","El nombre que elijas para el viaje, una foto y los días que faltan.","Portada","#d9412f"],
+ ["base","por","Portada con cuenta atrás","El nombre del viaje, sus fotos y los días que faltan para salir.","«¡A zarpar!» con la foto del barco y los días que faltan para zarpar.","Portada","#d9412f"],
  ["base","hoy","«Hoy»: qué toca ahora","Al abrirla, la app dice qué viene ahora y qué viene después, sin buscar.","Domingo 7, 12:50: «Ahora: Beverly Hills y almuerzo. Después: Hollywood Boulevard, 15:00».","Hoy","#eaa922"],
- ["base","plan","Plan día a día","Tu itinerario tal cual lo escribes, con horarios, direcciones y consejos que se despliegan.","Tu itinerario del correo, palabra por palabra.","Plan","#2c8a68"],
+ ["base","plan","Plan día a día","Tu itinerario tal cual lo escribes, con horarios, direcciones y consejos que se despliegan.","Tu correo del sábado 6 al lunes 8, palabra por palabra.","Plan","#2c8a68"],
  ["base","map","Mapa sin conexión","Los lugares numerados en un mapa de calles, el botón «Dónde estoy» y un toque para abrir Google Maps.","Getty, Rodeo Drive, el Civic Center y el hotel en el mapa de Los Ángeles.","Mapa","#2d5bb5"],
  ["base","vue","Vuelos y reservas","Horarios, códigos de reserva y check-in. El cliente marca lo que ya tiene.","LATAM Santiago → Los Ángeles, viernes 5 a las 23:55. Entrada al Getty con reserva.","Vuelos","#8b2f62"],
  ["base","eme","Emergencias y seguro","Números de emergencia, qué hacer con el seguro paso a paso y tu WhatsApp siempre a mano.","Interassist, el 911 y «Escríbele a Catalina».","Emergencias","#d9412f"],
  ["base","ant","Antes de salir","Las tareas con fecha para que no se les pase nada.","Tramitar la ESTA, reservar la entrada al Getty, avisar a la naviera de la comida sin gluten.","Antes de salir","#5f5a6e"],
- ["rec","auto","Auto arrendado","Dónde estacionar en cada parada, con precio, y un botón para guardar con el GPS dónde quedó la camioneta.","Civic Center a USD 5, Ovation Hollywood, el subterráneo del Disney Hall por 2nd St.","Auto","#5f5a6e","car"],
- ["rec","glu","Comida especial","Para quien come sin gluten, vegetariano u otra dieta: restaurantes por zona y qué pedir.","Sin gluten en Los Ángeles: Erin McKenna's Bakery y True Food Kitchen, a pasos del hotel.","Comida","#2c8a68"],
- ["rec","aud","Audioguías con tu voz","Grabas con tu celular uno o dos minutos por lugar, con lo que tú contarías. Yo le pongo fotos y música suave.","El Getty Center: cómo llegar y estacionar, la arquitectura y la colección.","Audioguías","#d9412f","getty"],
+ ["rec","auto","El auto en Los Ángeles","Dónde estacionar en cada parada, con precio, y un botón para guardar con el GPS dónde quedó la camioneta.","Civic Center a USD 5, Ovation Hollywood, el subterráneo del Disney Hall por 2nd St.","Auto","#5f5a6e","car"],
+ ["rec","glu","Comer sin gluten","Restaurantes por zona: los 100 % sin gluten y los que tienen carta marcada, con qué pedir.","Erin McKenna's Bakery en Montana Ave y True Food Kitchen, a pasos del hotel.","Sin gluten","#2c8a68"],
+ ["rec","aud","Audioguías con tu voz","Grabas con tu celular uno o dos minutos por lugar, con lo que tú contarías. Yo le pongo fotos y música suave.","El Getty: cómo llegar y estacionar, la arquitectura y la colección, con lo que me mandaste.","Audioguías","#d9412f","getty"],
  ["rec","gui","Guías para leer en el lugar","Un texto corto con lo que hay que mirar, como la guía del Disney Hall del brochure.","Getty: el tranvía, el Central Garden, el jardín de cactus y los Van Gogh.","Guías","#eaa922","wdch"],
- ["rec","pue","Crucero: puertos con hora de volver","Cada puerto con su horario, qué hacer cerca del muelle y un aviso para volver a tiempo al barco.","Cabo San Lucas, 12:30 a 20:00: lancha al Arco y «a las 19:00, vuelta al barco».","Puertos","#2d5bb5","cabo"],
- ["rec","bor","Crucero: vida a bordo","Para los días de navegación: qué hay en el barco, shows y comedores.","Martes 9 en alta mar: patinaje, muro de escalada, minigolf y el show de la noche.","A bordo","#8b2f62","barco"],
- ["rec","rel","Dos relojes","La hora del lugar y la de Santiago, que cambian solas al moverse.","«Los Ángeles 10:15 · Santiago 15:15».","Relojes","#5f5a6e"],
+ ["rec","pue","Puertos con hora de volver","Cada puerto con su horario, qué hacer cerca del muelle y un aviso para volver a tiempo al barco.","Cabo San Lucas, 12:30 a 20:00: lancha al Arco y «a las 19:00, vuelta al barco».","Puertos","#2d5bb5","cabo"],
+ ["rec","bor","Vida a bordo","Para los días de navegación: qué hay en el barco, shows y comedores.","Martes 9 en alta mar: patinaje, muro de escalada, minigolf y el show de la noche.","A bordo","#8b2f62","barco"],
+ ["rec","rel","Dos relojes","La hora del lugar y la de Santiago, que cambian solas al moverse.","«Los Ángeles 10:15 · Santiago 15:15». En Mazatlán se ajusta sola.","Relojes","#5f5a6e"],
  ["rec","tie","Tiempo y qué ponerse","El pronóstico de cada ciudad con la ropa que conviene.","Febrero en Los Ángeles: amanece a 12 °C y al mediodía sube a unos 20 °C.","Tiempo","#eaa922"],
- ["rec","esp","Un día especial","Un cumpleaños o un aniversario: ese día la app amanece con un saludo en la portada.","«¡Feliz cumpleaños!» el día que toca, aunque estén en alta mar.","Día especial","#d9412f"],
+ ["rec","esp","Un día especial","Ese día la app amanece con un saludo en la portada.","Domingo 14 en alta mar: «¡Feliz cumple, Laura!».","Día especial","#d9412f"],
  ["ext","mal","La maleta","Una lista que van marcando al empacar.","Muda en el bolso de mano, traje de baño y adaptador de enchufe tipo A/B.","Maleta","#2c8a68"],
  ["ext","gas","Gastos y conversor","Anotan lo que gastan y convierten dólares y pesos mexicanos a pesos chilenos.","USD 25 del estacionamiento del Getty ≈ $25.575.","Gastos","#eaa922"],
  ["ext","cos","Costos aproximados del día","Lo que se paga ese día aparte del paquete: entradas, estacionamientos, propinas.","Domingo 7: estacionamiento del Getty USD 25, Disney Hall USD 10 y Beverly Hills 2 horas gratis.","Costos","#5f5a6e"],
  ["ext","cer","Cerca de mí","Farmacia, baño, cajero o café más cercano, con metros y minutos a pie. Necesita internet.","En Mazatlán: «Farmacia a 180 m, 3 min a pie».","Cerca de mí","#d9412f"],
- ["ext","fot","Fotos y video del viaje","Suben sus fotos y la app arma un video de 30 a 60 s con música, para compartir.","Un video del viaje para mandar al grupo de la familia.","Fotos","#2d5bb5","prom"],
+ ["ext","fot","Fotos y video del viaje","Suben sus fotos y la app arma un video de 30 a 60 s con música, para compartir.","Un video del crucero para mandar al grupo de la familia.","Fotos","#2d5bb5","prom"],
  ["ext","sec","Lugares secretos","Un rincón sorpresa que se abre solo el día que toca. Es un valor añadido: solo si el cliente lo quiere.","El día de Santa Mónica se abre un mirador poco conocido.","Secretos","#8b2f62","sm"],
  ["ext","llu","Plan B si llueve","Una alternativa bajo techo para cada día.","Si llueve el domingo: más tiempo dentro del Getty y menos en Hollywood.","Si llueve","#2d5bb5"],
  ["ext","viv","Vuelo en vivo","Retraso y puerta del vuelo el día que vuelan. Necesita internet.","Lunes 15: «Vuelo a Santiago: a la hora, puerta 148» (ejemplo).","Vuelo en vivo","#8b2f62"],
- ["ext","fra","Frases en el idioma local","Seis frases básicas con cómo se dicen.","En inglés: «The check, please» y «Where is…?».","Frases","#2c8a68"],
- ["ext","let","Letra más grande","Textos más grandes y claros para quien ve poco, sin que se vea infantil.","Útil para clientes mayores.","Letra grande","#1f1d36"],
+ ["ext","fra","Frases útiles en inglés","Seis frases básicas con cómo se dicen.","«The check, please» y «Where is…?».","Frases","#2c8a68"],
+ ["ext","let","Letra más grande","Textos más grandes y claros para quien ve poco, sin que se vea infantil.","Útil para tus clientes mayores.","Letra grande","#1f1d36"],
  ["ext","enc","«¿Cómo te fue?» al volver","Al terminar el viaje, una encuesta corta que te llega por WhatsApp. Sirve como testimonio.","«Nota 7. Lo que más usamos: el plan y el mapa».","Opinión","#eaa922"]
 ].map(a=>({g:a[0],id:a[1],t:a[2],d:a[3],e:a[4],s:a[5],c:a[6],img:a[7]}));
-const KEY="cata-carta-v2";
+const AUD=["Getty Center","Walt Disney Concert Hall","Beverly Hills y Rodeo Drive","Hollywood Boulevard","Muelle de Santa Mónica","Cabo San Lucas: El Arco","Mazatlán: centro histórico","Puerto Vallarta: el malecón"];
+const AUD_REC=["Getty Center","Walt Disney Concert Hall","Beverly Hills y Rodeo Drive"];
+const KEY="cata-carta-andonie-v1";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const reco=()=>({sel:F.filter(f=>f.g=="base").map(f=>f.id),aud:""});
+const reco=()=>({sel:F.filter(f=>f.g!="ext").map(f=>f.id),aud:[...AUD_REC]});
 let st=reco();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.sel))st=s}catch(e){}
 F.filter(f=>f.g=="base").forEach(f=>{if(!st.sel.includes(f.id))st.sel.push(f.id)});
-if(typeof st.aud!="string")st.aud="";
+if(!Array.isArray(st.aud))st.aud=[...AUD_REC];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({...st,cli:cli.value,nota:nota.value}))}catch(e){}};
 const card=f=>{
  const base=f.g=="base",rec=f.g=="rec";
- const tg=base?'<span class="tag base">Va siempre</span>':'';
- const sub=f.id=="aud"?`<div class="sub"><label class="f" for="audtx"><b>¿Qué lugares grabarías?</b></label><textarea id="audtx" rows="2" placeholder="Por ejemplo: Getty Center, Disney Hall">${esc(st.aud)}</textarea></div>`:"";
- return `<article class="it" id="it-${f.id}">${f.img?`<img src="${IMG[f.img]}" alt="" loading="lazy">`:""}<div class="bd">${tg?`<div class="tags">${tg}</div>`:""}<h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><div class="ej"><b>Ejemplo</b>${esc(f.e)}</div>${sub}${base?"":`<button class="pick" type="button" data-id="${f.id}" aria-pressed="false"><span class="bx"></span><span class="lb"></span></button>`}</div></article>`;
+ const tg=(base?'<span class="tag base">Va siempre</span>':'')+(rec?'<span class="tag rec">Lo recomiendo</span>':'');
+ const sub=f.id=="aud"?`<div class="sub"><b>¿Qué lugares grabarías?</b>${AUD.map(a=>`<label><input type="checkbox" data-aud="${esc(a)}"${st.aud.includes(a)?" checked":""}>${esc(a)}</label>`).join("")}</div>`:"";
+ return `<article class="it" id="it-${f.id}">${f.img?`<img src="${IMG[f.img]}" alt="" loading="lazy">`:""}<div class="bd">${tg?`<div class="tags">${tg}</div>`:""}<h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><div class="ej"><b>En el viaje de los Andonie Saez</b>${esc(f.e)}</div>${sub}${base?"":`<button class="pick" type="button" data-id="${f.id}" aria-pressed="false"><span class="bx"></span><span class="lb"></span></button>`}</div></article>`;
 };
 document.getElementById("carta").innerHTML=G.map(g=>`<section class="band sec${g.alt?" alt":""}"><div class="wrap"><h2>${g.t}</h2><p>${g.p}</p><div class="grid">${F.filter(f=>f.g==g.id).map(card).join("")}</div></div></section>`).join("");
 const cli=document.getElementById("cli"),nota=document.getElementById("nota");
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){if(s.cli)cli.value=s.cli;if(s.nota)nota.value=s.nota}}catch(e){}
 const text=()=>{
- const name=cli.value.trim()||"(falta el nombre del cliente)";
+ const name=cli.value.trim()||"cliente";
  let t=`App para ${name}\n`;
- G.forEach(g=>{const l=F.filter(f=>f.g==g.id&&st.sel.includes(f.id));if(!l.length)return;t+=`\n${g.t}:\n`;l.forEach(f=>{t+=`- ${f.t}`;if(f.id=="aud")t+=st.aud.trim()?` (${st.aud.trim()})`:" (falta decir qué lugares)";t+="\n"})});
+ G.forEach(g=>{const l=F.filter(f=>f.g==g.id&&st.sel.includes(f.id));if(!l.length)return;t+=`\n${g.t}:\n`;l.forEach(f=>{t+=`- ${f.t}`;if(f.id=="aud")t+=st.aud.length?` (${st.aud.join(", ")})`:" (falta elegir lugares)";t+="\n"})});
+ const no=F.filter(f=>f.g=="rec"&&!st.sel.includes(f.id));
+ if(no.length)t+=`\nSin: ${no.map(f=>f.t).join(", ")}\n`;
  if(nota.value.trim())t+=`\nNota: ${nota.value.trim()}\n`;
  return t;
 };
@@ -226,20 +231,26 @@ const render=()=>{
  document.getElementById("n").textContent=sel.length;
  const max=matchMedia("(max-width:760px)").matches?11:14,tl=document.getElementById("tiles"),prev=new Set([...tl.querySelectorAll("[data-t]")].map(x=>x.dataset.t));
  tl.innerHTML=sel.slice(0,max).map(f=>`<div class="tile" data-t="${f.id}" style="--c:${f.c}${prev.has(f.id)?";animation:none":""}"><i></i>${esc(f.s)}</div>`).join("")+(sel.length>max?`<div class="tile more" style="animation:none">+${sel.length-max} más</div>`:"");
- document.getElementById("phName").textContent=cli.value.trim()||"Su viaje";
+ document.getElementById("phName").textContent=cli.value.trim()||"Familia";
  const l=document.getElementById("list");
- l.innerHTML=G.map(g=>{const s=F.filter(f=>f.g==g.id&&st.sel.includes(f.id));return s.length?`<h3>${g.t} (${s.length})</h3><ul>${s.map(f=>`<li>${esc(f.t)}${f.id=="aud"?`<br><small>${st.aud.trim()?esc(st.aud.trim()):"Falta decir qué lugares"}</small>`:""}</li>`).join("")}</ul>`:""}).join("");
+ l.innerHTML=G.map(g=>{const s=F.filter(f=>f.g==g.id&&st.sel.includes(f.id));return s.length?`<h3>${g.t} (${s.length})</h3><ul>${s.map(f=>`<li>${esc(f.t)}${f.id=="aud"?`<br><small>${st.aud.length?esc(st.aud.join(" · ")):"Falta elegir los lugares"}</small>`:""}</li>`).join("")}</ul>`:""}).join("");
  document.getElementById("wa").href=`https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
  save();
 };
+const d=Math.ceil((new Date(2027,1,8)-new Date())/864e5);
+document.getElementById("phDays").textContent=d>0?d:"0";
 const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("show"),1800)};
 document.getElementById("carta").addEventListener("click",e=>{
  const b=e.target.closest(".pick");if(!b||b.disabled)return;
  const id=b.dataset.id;st.sel=st.sel.includes(id)?st.sel.filter(x=>x!=id):[...st.sel,id];render();
 });
-document.getElementById("carta").addEventListener("input",e=>{if(e.target.id!="audtx")return;st.aud=e.target.value;render()});
+document.getElementById("carta").addEventListener("change",e=>{
+ const a=e.target.dataset.aud;if(!a)return;
+ st.aud=e.target.checked?[...st.aud,a]:st.aud.filter(x=>x!=a);st.aud=AUD.filter(x=>st.aud.includes(x));render();
+});
 cli.addEventListener("input",render);nota.addEventListener("input",render);
-let armed=0;document.getElementById("none").addEventListener("click",e=>{if(!armed){armed=1;e.target.textContent="Toca de nuevo para borrar todo";setTimeout(()=>{armed=0;e.target.textContent="Empezar otro cliente"},3000);return}armed=0;e.target.textContent="Empezar otro cliente";st=reco();cli.value="";nota.value="";const a=document.getElementById("audtx");if(a)a.value="";render();toast("Listo para otro cliente");scrollTo(0,0)});
+document.getElementById("reco").addEventListener("click",()=>{st=reco();render();toast("Volvió a lo recomendado")});
+document.getElementById("none").addEventListener("click",()=>{st={sel:F.filter(f=>f.g=="base").map(f=>f.id),aud:st.aud};render();toast("Quedó solo lo básico")});
 document.getElementById("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(text());toast("Resumen copiado")}
  catch(e){const ta=document.createElement("textarea");ta.value=text();document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();toast(ok?"Resumen copiado":"No se pudo copiar")}
