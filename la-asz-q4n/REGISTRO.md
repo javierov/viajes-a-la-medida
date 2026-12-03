@@ -2,6 +2,9 @@
 
 App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base) con el diseño «Álbum de viaje» y los colores «Mar Mediterráneo».
 
+## 3 dic 2026, 20:35
+- Fotos de Secretos para la capilla del barco, los clavadistas de Mazatlán y la isla del río Cuale hechas con Google Flow (Javier: «hazlas con flow»); créditos actualizados. sw asz-app-v11.
+
 ## 3 dic 2026, 20:20
 - Pestaña «Secretos» como en Viaje a Europa (Javier eligió la opción 1, «ármalo y súbelo aquí»): reemplaza a «Video» en el menú; el video del recuerdo pasa al final de «Fotos» (#video lleva a Fotos). 10 tarjetas con foto borrosa y candado, fecha, «Abrir» desde el día que toca, «x de 10 descubiertos», filtro por ciudad, «Ver en el mapa» y créditos. En el Plan, «Lugar secreto del día» lleva a la pestaña. Fotos: ya estaban en la app o son del brochure (barco Royal Caribbean); la capilla, los clavadistas y la isla del Cuale usan fotos cercanas (barco, Mazatlán, malecón) porque el Chrome de Javier no respondió para sacarlas de Wikimedia: se pueden cambiar. Menú con letra un poco más chica para que quepa «Secretos». sw asz-app-v10.
 

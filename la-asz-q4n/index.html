@@ -1630,7 +1630,7 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
   <div class="ptl"><h1>Lugares secretos</h1><p>Un rincón especial para cada día del viaje. Cada uno se abre recién el día que toca: antes no se puede espiar.</p></div>
   <div class="pad"><div class="sbarw"><i id="sbar"></i></div><p class="note" id="scount"></p><div class="vchips schips" id="schips"></div></div>
   <div class="pad" style="margin-top:12px"><div class="sgrid" id="secrets"></div>
-    <details class="scred"><summary>Créditos de las fotos</summary><p class="note">Barco, capilla, pista de hielo y comedor: Royal Caribbean. Lugares: Wikimedia Commons, El Arco (Comisión Mexicana de Filmaciones, CC BY-SA 2.0), Mazatlán (Dennis Sylvester Hurd, dominio público), Los Arcos (Mtmontenegro, CC BY-SA 4.0), Bahía de Banderas (Another Believer, CC BY-SA 4.0). Fotos referenciales.</p></details>
+    <details class="scred"><summary>Créditos de las fotos</summary><p class="note">Barco, pista de hielo y comedor: Royal Caribbean. Capilla, clavadistas e isla del Cuale: imágenes creadas con IA (Google Flow), referenciales. Lugares: Wikimedia Commons, El Arco (Comisión Mexicana de Filmaciones, CC BY-SA 2.0), Bahía de Banderas (Another Believer, CC BY-SA 4.0). Fotos referenciales.</p></details>
   </div>
 </section>
 <section id="s-comer" hidden>
@@ -2255,7 +2255,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
    const c=LS("coche");d.innerHTML=`<b>¿Dónde quedó la SUV?</b>`+(c&&c.la?`<p class="note" style="margin:0 0 8px">Marcada a las ${carCuando()}.</p><div class="acts" style="margin:0"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${c.la},${c.lo}" target="_blank" rel="noopener">Volver a la SUV</a><button class="btn ghost" type="button" data-aparcar>📍 Marcar de nuevo</button></div>`:`<p class="note" style="margin:0 0 8px">Al estacionar, tóquenlo: el GPS guarda el lugar y después los lleva caminando de vuelta.</p><div class="acts" style="margin:0"><button class="btn" type="button" data-aparcar>📍 Estacioné aquí</button></div>`)}
 
  /* --- pestaña «Secretos»: un lugar por día, con foto borrosa y candado hasta su fecha --- */
- const SFOTO={"2027-02-06":"sec-mirador","2027-02-07":"hollywood","2027-02-08":"sec-cubierta","2027-02-09":"sec-capilla","2027-02-10":"cabo","2027-02-11":"mazatlan","2027-02-12":"vallarta","2027-02-13":"sec-hielo","2027-02-14":"sec-comedor","2027-02-15":"bahia"};
+ const SFOTO={"2027-02-06":"sec-mirador","2027-02-07":"hollywood","2027-02-08":"sec-cubierta","2027-02-09":"sec-capilla","2027-02-10":"cabo","2027-02-11":"sec-clavadistas","2027-02-12":"sec-cuale","2027-02-13":"sec-hielo","2027-02-14":"sec-comedor","2027-02-15":"bahia"};
  const SDIAS=DIAS.filter(x=>(X.SECRETOS||{})[x.f]);let sAb=new Set(LS("secab")||[]),sF="";
  const sCi=x=>{const c=ciOf(x.c);return c.corto||c.n};
  const sPuede=x=>hoyK()>=x.f;
