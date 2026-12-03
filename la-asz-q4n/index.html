@@ -1498,9 +1498,13 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
 @media (max-width:350px){.alb-band{padding:14px 14px 42px}.alb-k{padding-right:84px}.alb-sello{width:74px;height:74px;font-size:10px}.alb-pase{margin:-28px 12px 0}}
 /* ===== funciones del pedido de Catalina (3 dic) ===== */
 .alb-k{white-space:nowrap;font-size:clamp(9.5px,2.9vw,11.5px);letter-spacing:.08em}
-.alb-rel{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:600;color:rgb(255 255 255/.86);padding-right:84px}
-.alb-rel span{display:inline-flex;align-items:center;gap:6px}.alb-rel svg{width:14px;height:14px;color:var(--alAcc)}
-.alb-rel b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.alb-rel{margin:16px 0 0;display:flex;gap:18px;align-items:flex-start}
+.rl{display:flex;flex-direction:column;align-items:center;min-width:84px}
+.rl svg{width:72px;height:72px;display:block;filter:drop-shadow(0 3px 6px rgb(0 0 0/.3))}
+.rl-f{fill:#fbf8f1;stroke:var(--alAcc);stroke-width:3}.rl-t line{stroke:#0f2a3f;stroke-linecap:round}
+.rl-h{stroke:#0f2a3f;stroke-width:5.5;stroke-linecap:round}.rl-m{stroke:#0f2a3f;stroke-width:3.4;stroke-linecap:round}.rl-c{fill:var(--alAcc);stroke:#0f2a3f;stroke-width:1.6}
+.rl b{margin-top:7px;font:400 19px/1 AB,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.rl small{margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255/.78);text-align:center;white-space:nowrap}
 .alb-esp{margin:16px 0 4px;position:relative;z-index:2;display:flex;align-items:center;gap:12px;background:var(--alAcc);color:var(--alBand);border-radius:14px;padding:12px 14px}
 .alb-esp svg{width:30px;height:30px;flex:none}.alb-esp b{display:block;font:400 20px/1.1 AB,sans-serif}.alb-esp small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
 .alb-live{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:8px;margin:8px 0 0;padding:11px 12px;border-radius:12px;background:var(--fill);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14.5px;text-decoration:none}
@@ -2130,11 +2134,14 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
  /* --- dos relojes: la hora del lugar y la de Santiago --- */
  const hora=tz=>{try{return new Intl.DateTimeFormat("es-CL",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date())}catch(e){return null}};
  const horaLocal=()=>{const n=new Date();return `${pad(n.getHours())}:${pad(n.getMinutes())}`};
+ const hm=tz=>{try{const p=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());return [+p.find(x=>x.type==="hour").value,+p.find(x=>x.type==="minute").value]}catch(e){return null}};
+ const reloj=(nom,h,m)=>{const a=(h%12+m/60)*30,b=m*6,t=[...Array(12)].map((_,k)=>{const r=k*30*Math.PI/180,x1=50+Math.sin(r)*(k%3?40:36),y1=50-Math.cos(r)*(k%3?40:36),x2=50+Math.sin(r)*44,y2=50-Math.cos(r)*44;return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="${k%3?2:3.4}"/>`}).join("");
+   return `<div class="rl"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" class="rl-f"/><g class="rl-t">${t}</g><line x1="50" y1="50" x2="${(50+Math.sin(a*Math.PI/180)*24).toFixed(1)}" y2="${(50-Math.cos(a*Math.PI/180)*24).toFixed(1)}" class="rl-h"/><line x1="50" y1="50" x2="${(50+Math.sin(b*Math.PI/180)*35).toFixed(1)}" y2="${(50-Math.cos(b*Math.PI/180)*35).toFixed(1)}" class="rl-m"/><circle cx="50" cy="50" r="4.2" class="rl-c"/></svg><b>${pad(h)}:${pad(m)}</b><small>${esc(nom)}</small></div>`};
  function relojes(){const el=$("albrel");if(!el||!X.RELOJ)return;const f=phase();let c=f.p==="day"||f.p==="gap"?ciOf(f.x.c):ciOf(DIAS[0].c);
    if(f.p==="before"||f.p==="after")c=CI.find(z=>z.tz)||c;
-   const aq=c&&c.tz?[c.corto||c.n,hora(c.tz)]:[c?c.n:"Aquí",horaLocal()],ca=[X.RELOJ.casa,hora(X.RELOJ.tzCasa)];
+   const n=new Date(),aq=c&&c.tz?[c.corto||c.n,hm(c.tz)]:[c?c.n:"Aquí",[n.getHours(),n.getMinutes()]],ca=[X.RELOJ.casa,hm(X.RELOJ.tzCasa)];
    if(!aq[1]||!ca[1]){el.hidden=true;return}el.hidden=false;
-   el.innerHTML=`<span>${ico("clock",2.2)}${esc(aq[0])} <b>${aq[1]}</b></span><span>${esc(ca[0])} <b>${ca[1]}</b></span>`}
+   el.innerHTML=reloj(aq[0],aq[1][0],aq[1][1])+reloj(ca[0],ca[1][0],ca[1][1]);el.setAttribute("aria-label",`${aq[0]} ${pad(aq[1][0])}:${pad(aq[1][1])}, ${ca[0]} ${pad(ca[1][0])}:${pad(ca[1][1])}`)}
  /* --- un día especial: saludo en la portada --- */
  function especial(){const b=document.querySelector(".alb-band");if(!b)return;let e=$("albesp");const d=(X.ESPECIAL||[]).find(z=>z.f===hoyK());
    if(!d){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="albesp";e.className="alb-esp";const r=$("albrel"),po=b.querySelector(".alb-polas");if(po)b.insertBefore(e,po);else (r||b.lastChild).after(e)}
@@ -2145,7 +2152,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
    a.href="https://www.flightaware.com/live/flight/"+encodeURIComponent(v.live);
    a.innerHTML=`${ico("plane",2)}<span>Vuelo ${esc(v.num)} en vivo: retraso y puerta<small style="display:block">Necesita internet</small></span>`}
  if(ALB){const t=document.querySelector(".alb-t");if(t&&!$("albrel")){const p=document.createElement("p");p.id="albrel";p.className="alb-rel";t.after(p)}}
- const pinta=()=>{if(!ALB)return;relojes();especial();vueloVivo()};pinta();setInterval(relojes,30000);
+ const pinta=()=>{if(!ALB)return;relojes();especial();vueloVivo()};pinta();setInterval(relojes,20000);
 
  /* --- antes de salir (con fecha) y la maleta; antes del viaje van arriba, junto a la portada --- */
  function tareas(){const done=LS("tareas")||{};$("tareas").innerHTML=(TAREAS||[]).map(([k2,tx,cu])=>`<label class="chk"><input type="checkbox" data-t="${k2}"${done[k2]?" checked":""}><span>${esc(tx)}${cu?`<span class="tk-c">${esc(cu)}</span>`:""}</span></label>`).join("")}
