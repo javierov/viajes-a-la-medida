@@ -5,7 +5,7 @@
 const PFX="asz-";
 const VIAJE=(()=>{
 const APP="¡A zarpar!";
-const STATS="Andonie Saez (LA + crucero)";
+const STATS="A zarpar";   /* nombre corto para el panel de estadísticas (palabra del título)*/
 const DISENO="album";
 const ESTILO="mar";
 const PORTADA={kicker:"Familia Andonie Saez · Feb 2027",titulo:"¡A|zarpar!",sello:["Los","Ángeles","2027"],

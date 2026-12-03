@@ -2,6 +2,9 @@
 
 App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base) con el diseño «Álbum de viaje» y los colores «Mar Mediterráneo».
 
+## 3 dic 2026, 19:55
+- Contador de estadísticas (GoatCounter, sin cookies ni datos personales), por pedido de Javier: «ley» para todas las apps nuevas, para saber qué se usa y mejorar las próximas. Cuenta en pages.dev; nombre en el panel «A zarpar» (STATS). Cuenta pestañas, paradas, «cómo llegar», llamadas y lo nuevo (secretos, Cerca de mí, audioguía, maleta, trámites, vuelo en vivo, opinión, cambio de día). No cuenta con ?yo ni con #prueba. _headers en la raíz del sitio: el panel puede leer el menú de esta app. sw asz-app-v9.
+
 ## 3 dic 2026, 19:35
 - Relojes de la portada rehechos (Javier: «no se ven nada»): dos esferas con manecillas (crema, borde amarillo, manecillas azul marino) y debajo la hora digital y la ciudad; el del lugar y el de Santiago. sw asz-app-v8. Aprobado por Javier tras ver capturas.
 
