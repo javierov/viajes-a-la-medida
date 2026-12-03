@@ -2,6 +2,9 @@
 
 App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base) con el diseño «Álbum de viaje» y los colores «Mar Mediterráneo».
 
+## 3 dic 2026, 20:20
+- Pestaña «Secretos» como en Viaje a Europa (Javier eligió la opción 1, «ármalo y súbelo aquí»): reemplaza a «Video» en el menú; el video del recuerdo pasa al final de «Fotos» (#video lleva a Fotos). 10 tarjetas con foto borrosa y candado, fecha, «Abrir» desde el día que toca, «x de 10 descubiertos», filtro por ciudad, «Ver en el mapa» y créditos. En el Plan, «Lugar secreto del día» lleva a la pestaña. Fotos: ya estaban en la app o son del brochure (barco Royal Caribbean); la capilla, los clavadistas y la isla del Cuale usan fotos cercanas (barco, Mazatlán, malecón) porque el Chrome de Javier no respondió para sacarlas de Wikimedia: se pueden cambiar. Menú con letra un poco más chica para que quepa «Secretos». sw asz-app-v10.
+
 ## 3 dic 2026, 19:55
 - Contador de estadísticas (GoatCounter, sin cookies ni datos personales), por pedido de Javier: «ley» para todas las apps nuevas, para saber qué se usa y mejorar las próximas. Cuenta en pages.dev; nombre en el panel «A zarpar» (STATS). Cuenta pestañas, paradas, «cómo llegar», llamadas y lo nuevo (secretos, Cerca de mí, audioguía, maleta, trámites, vuelo en vivo, opinión, cambio de día). No cuenta con ?yo ni con #prueba. _headers en la raíz del sitio: el panel puede leer el menú de esta app. sw asz-app-v9.
 
