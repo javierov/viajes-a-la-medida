@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Voces para la audioguía</title>
+<meta property="og:title" content="Voces para la audioguía">
+<meta property="og:description" content="Seis voces leyendo el mismo texto del Getty Center. Escúchalas y elige.">
+<meta property="og:image" content="https://viajes-a-la-medida.pages.dev/voces-gt-m4r/og.jpg">
+<meta property="og:url" content="https://viajes-a-la-medida.pages.dev/voces-gt-m4r/">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:AB;src:url(ab.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM;src:url(dm4.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM;font-weight:700;src:url(dm7.woff2) format("woff2");font-display:swap}
+:root{--paper:#fbf6ee;--ink:#1f1d36;--soft:#5d5b6e;--line:#e7e0d2;--red:#e8341e;--blue:#1f5fd6;--sun:#f2b33d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 DM,system-ui,sans-serif}
+.hd{position:relative;background:#1f1d36 url(bg.jpg) center/cover;color:var(--paper);padding:46px 20px 34px}
+.hd::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,29,54,.55),rgba(31,29,54,.92))}
+.hd>*{position:relative;max-width:680px;margin-left:auto;margin-right:auto}
+.k{font-weight:700;font-size:13px;letter-spacing:.08em;opacity:.9}
+h1{font:400 clamp(34px,9vw,50px)/1.03 AB,sans-serif;margin:8px auto 10px}
+h1 em{font-style:normal;color:var(--sun)}
+.hd p{margin:0 auto;color:#e2dfea;max-width:560px}
+main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+h2{font:400 20px/1.2 AB,sans-serif;margin:26px 0 10px}
+.v{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.v.on{border:2px solid var(--blue)}
+.pl{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer}
+.pl.m{background:var(--blue)}
+.pl svg{width:24px;height:24px}
+.i{flex:1;min-width:0}
+.i b{display:block;font-size:17px}
+.i small{color:var(--soft);font-size:14px}
+.tr{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.tr i{display:block;height:100%;width:0;background:var(--sun)}
+.tx{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:12px;padding:14px 16px;color:var(--soft);font-style:italic}
+.own{background:#fdf3dc;border:1px solid #f2d58b;border-radius:16px;padding:16px;margin-top:22px}
+.own b{display:block;font-size:17px;margin-bottom:4px}
+.own p{margin:0}
+.ft{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="k">AUDIOGUÍA DEL GETTY CENTER</div>
+  <h1>Voces para <em>la audioguía</em></h1>
+  <p>Seis voces leyendo el mismo texto. Escúchalas con calma y elige la que más te guste para tus clientes.</p>
+</header>
+<main>
+  <h2>Voces de mujer</h2>
+  <div id="f"></div>
+  <h2>Voces de hombre</h2>
+  <div id="m"></div>
+  <h2>El texto que leen</h2>
+  <div class="tx">«Bienvenidos al Getty Center. Estamos en lo alto de una colina, sobre Los Ángeles, y desde aquí se ve toda la ciudad hasta el mar. Antes de entrar a las salas, caminen hasta el Jardín Central: es un laberinto de flores que cambia con cada estación. Y no se pierdan los lirios de Van Gogh, en el pabellón oeste.»</div>
+  <div class="own"><b>¿Y con tu voz?</b><p>Sería lo más personal para tus clientes. Graba un minuto con tu celular contando lo que tú les contarías del Getty y compáralo con estas.</p></div>
+  <p class="ft">Toca ▶ para escuchar. Cada voz dura unos 20 segundos.</p>
+</main>
+<audio id="au" preload="none"></audio>
+<script>
+{
+const V=[["f","trinidad","Trinidad","Chile"],["f","dalia","Dalia","México"],["m","ignacio","Ignacio","Chile"],["m","renato","Renato","Bolivia"],["m","jorge","Jorge","Paraguay"],["m","toma","Toma","Argentina"]];
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+for(const g of ["f","m"])document.getElementById(g).innerHTML=V.filter(v=>v[0]===g).map(v=>`<div class="v" data-k="${v[1]}"><button type="button" class="pl${g==="m"?" m":""}" aria-label="Escuchar a ${v[2]}">${PLAY}</button><div class="i"><b>${v[2]}</b><small>${v[3]}</small><div class="tr"><i></i></div></div></div>`).join("");
+const au=document.getElementById("au");let cur=null;
+function reset(){if(!cur)return;cur.classList.remove("on");cur.querySelector(".pl").innerHTML=PLAY}
+document.addEventListener("click",e=>{const b=e.target.closest(".pl");if(!b)return;const card=b.closest(".v");
+ if(cur===card&&!au.paused){au.pause();b.innerHTML=PLAY;return}
+ if(cur!==card){reset();cur=card;au.src="a/"+card.dataset.k+".mp3"}
+ card.classList.add("on");b.innerHTML=PAUSE;au.play().catch(()=>{b.innerHTML=PLAY})});
+au.addEventListener("timeupdate",()=>{if(cur&&au.duration)cur.querySelector(".tr i").style.width=(au.currentTime/au.duration*100)+"%"});
+au.addEventListener("ended",()=>{if(cur){cur.querySelector(".pl").innerHTML=PLAY;cur.querySelector(".tr i").style.width="0"}});
+}
+</script>
+</body>
+</html>
