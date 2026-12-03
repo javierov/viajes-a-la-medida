@@ -2,6 +2,14 @@
 
 App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base) con el diseño «Álbum de viaje» y los colores «Mar Mediterráneo».
 
+## 3 dic 2026, 19:20 — revisión completa contra el pedido de la Cata (aprobado por Javier tras ver capturas)
+- Dos relojes (lugar y Santiago) bajo el título. Día especial: «¡Feliz cumple, Laura!» en la portada el dom 14.
+- «Antes de salir» = trámites con fecha (ESTA, reserva Getty, sin gluten a la naviera, check-in crucero y LATAM, WhatsApp del seguro, pasaportes, licencia, abrir la app con internet); antes del viaje va arriba. «La maleta» como lista propia con contador.
+- Puertos: parada «Vuelta al barco» (Cabo 19:00, Mazatlán y Vallarta 17:00) y «todos a bordo» aprox. 30 min antes de zarpar.
+- Vuelo en vivo (FlightAware LAN602/LAN603) el día del vuelo y en Trayectos.
+- Por día: «Lo que se paga este día» (USD aprox.), «Lugar secreto del día» (se abre ese día) y plan B si llueve propio.
+- Útil: Cerca de mí (OpenStreetMap, farmacia/baño/cajero/café), Audioguías (espacio listo, falta la grabación), «¿Cómo les fue?» (desde el 15 a las 12:00, por WhatsApp a la Cata). «¿Dónde quedó la SUV?» con GPS en el auto. Portada: kicker en una línea. sw asz-app-v6.
+
 ## 3 dic 2026, 18:45
 - Arreglo: al instalar salía el icono viejo (castillo) porque el teléfono lo tenía guardado en la copia sin conexión. Iconos y manifest con nombre nuevo (-v2) y sw.js pide manifest e iconos primero a la red. sw asz-app-v5.
 

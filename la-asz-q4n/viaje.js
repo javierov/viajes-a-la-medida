@@ -14,7 +14,7 @@ const T={
   lugar:"Los Ángeles", origen:"Santiago", origenIni:"S",
   sub:"Del 5 al 16 de febrero de 2027", sub2:"Los Ángeles y crucero por México",
   antes:"sale el vuelo a Los Ángeles: LA 602 a las 23:55.",
-  antesLista:[["plane","Vuelo LA 602 desde Santiago a las 23:55. Llegan a Los Ángeles el sábado a las 06:15."],["case","En el bolso de mano: muda de ropa, traje de baño y snacks sin gluten (ver «Antes de salir»)."]],
+  antesLista:[["plane","Vuelo LA 602 desde Santiago a las 23:55. Llegan a Los Ángeles el sábado a las 06:15."],["case","En el bolso de mano: muda de ropa, traje de baño y snacks sin gluten (ver «La maleta»)."]],
   hoyAntes:"¡Hoy vuelan a Los Ángeles! El LA 602 sale a las 23:55.",
   hoyLista:[["case","Pasaportes, el bolso de mano con la muda de ropa y los cargadores."],["ticket","La hora para llegar al aeropuerto sale en la tarjeta de embarque."]],
   despues:"Ojalá el viaje haya estado inolvidable.",
@@ -34,11 +34,11 @@ const bx=(la,lo)=>[[la+.007,lo-.009],[la-.007,lo+.009]];
 const CAJA=[bx(34.0076,-118.4896),bx(34.0130,-118.4950),bx(34.0780,-118.4741),bx(34.0700,-118.4020),bx(34.1020,-118.3400),bx(34.0553,-118.2498),bx(33.7676,-118.1901),bx(33.7465,-118.2782)];
 /* ciudades: nombre, sigla del timbre, foto, coordenadas, color, tiempo normal de febrero [máx, mín] */
 const CIUDADES=[
- {n:"Los Ángeles",s:"LA",f:"la",ll:[34.0195,-118.4912],pais:"Estados Unidos",noches:2,col:"#d9822b",norm:[20,9]},
+ {n:"Los Ángeles",s:"LA",tz:"America/Los_Angeles",corto:"Los Ángeles",f:"la",ll:[34.0195,-118.4912],pais:"Estados Unidos",noches:2,col:"#d9822b",norm:[20,9]},
  {n:"A bordo",s:"Mar",f:"barco",ll:[27.2,-114.8],pais:"Voyager of the Seas",noches:7,col:"#0b5ea8",norm:[22,15],caja:false},
- {n:"Cabo San Lucas",s:"Cabo",f:"cabo",ll:[22.8820,-109.9100],pais:"México",col:"#c9971c",norm:[26,15]},
- {n:"Mazatlán",s:"Maz",f:"mazatlan",ll:[23.1990,-106.4220],pais:"México",col:"#1f8a6c",norm:[25,16]},
- {n:"Puerto Vallarta",s:"PV",f:"vallarta",ll:[20.6106,-105.2335],pais:"México",col:"#8a1d6b",norm:[28,17]}];
+ {n:"Cabo San Lucas",s:"Cabo",tz:"America/Mazatlan",corto:"Cabo",f:"cabo",ll:[22.8820,-109.9100],pais:"México",col:"#c9971c",norm:[26,15]},
+ {n:"Mazatlán",s:"Maz",tz:"America/Mazatlan",corto:"Mazatlán",f:"mazatlan",ll:[23.1990,-106.4220],pais:"México",col:"#1f8a6c",norm:[25,16]},
+ {n:"Puerto Vallarta",s:"PV",tz:"America/Mexico_City",corto:"Vallarta",f:"vallarta",ll:[20.6106,-105.2335],pais:"México",col:"#8a1d6b",norm:[28,17]}];
 const AVIS_LB="Avis Downtown Long Beach, 249 E Ocean Blvd, Long Beach",TERM="Los Angeles World Cruise Center, 100 Swinford St, San Pedro";
 const DIAS=[
  {f:"2027-02-05",c:"Los Ángeles",t:"Vuelo a Los Ángeles",w:"Vuelo nocturno directo desde Santiago",st:[
@@ -91,25 +91,31 @@ const DIAS=[
   {h:"09:00",m:540,n:"Día de navegación",ic:"boat",la:null,lo:null,q:"",img:"promenade",go:"util",gt:"Vida a bordo",
    t:"Un barco de 15 cubiertas con un paseo de tiendas y cafés adentro: pista de patinaje sobre hielo, muro de escalada, toboganes de agua, cancha de básquetbol, minigolf y teatro con shows cada noche.",
    tip:"Casi todo viene incluido en el crucero. Los restaurantes de especialidad se pagan aparte.",dur:"Todo el día"}]},
- {f:"2027-02-10",c:"Cabo San Lucas",t:"Cabo San Lucas",w:"En puerto de 12:30 a 20:00",st:[
+ {f:"2027-02-10",c:"Cabo San Lucas",t:"Cabo San Lucas",w:"En puerto de 12:30 a 20:00 · todos a bordo hacia las 19:30",st:[
   {h:"12:30",m:750,n:"Llegada a Cabo San Lucas",ic:"boat",la:22.8820,lo:-109.9100,q:"Marina Cabo San Lucas",
-   t:"El barco llega a las 12:30 y zarpa a las 20:00.",tip:"Hora para volver a bordo: la indica el programa diario del barco. Revísenla antes de bajar.",dur:""},
+   t:"El barco llega a las 12:30 y zarpa a las 20:00.",tip:"Todos a bordo hacia las 19:30 (normalmente 30 minutos antes de zarpar). La hora exacta sale en el programa diario del barco: revísenla antes de bajar. En Cabo se baja y se vuelve en lancha (tender), así que dejen margen.",dur:""},
   {h:"13:00",m:780,n:"El Arco",ic:"walk",la:22.8747,lo:-109.8913,q:"El Arco Cabo San Lucas",img:"cabo",
    t:"La roca donde se juntan el mar de Cortés y el Pacífico, en la punta de la península. Se ve de cerca en un paseo corto en lancha desde la marina.",dur:"1 h 30 min"},
+  {h:"19:00",m:1140,n:"Vuelta al barco",ic:"sos",la:22.8820,lo:-109.9100,q:"Marina Cabo San Lucas",vuelta:1,
+   t:"A las 19:00, vuelta al barco: tomen la lancha de regreso con tiempo. Todos a bordo hacia las 19:30; la hora exacta sale en el programa diario.",dur:""},
   {h:"20:00",m:1200,n:"El barco zarpa",ic:"boat",la:null,lo:null,q:"",t:"El Voyager of the Seas sale de Cabo San Lucas a las 20:00 rumbo a Mazatlán.",dur:""}]},
- {f:"2027-02-11",c:"Mazatlán",t:"Mazatlán",w:"En puerto de 08:00 a 18:00",st:[
+ {f:"2027-02-11",c:"Mazatlán",t:"Mazatlán",w:"En puerto de 08:00 a 18:00 · todos a bordo hacia las 17:30",st:[
   {h:"08:00",m:480,n:"Llegada a Mazatlán",ic:"boat",la:23.1800,lo:-106.4200,q:"Terminal de cruceros Mazatlán",
-   t:"El barco llega a las 08:00 y zarpa a las 18:00.",tip:"Hora para volver a bordo: la indica el programa diario del barco. Revísenla antes de bajar.",dur:""},
+   t:"El barco llega a las 08:00 y zarpa a las 18:00.",tip:"Todos a bordo hacia las 17:30 (normalmente 30 minutos antes de zarpar). La hora exacta sale en el programa diario del barco: revísenla antes de bajar.",dur:""},
   {h:"09:30",m:570,n:"El centro histórico",ic:"walk",la:23.1990,lo:-106.4220,q:"Centro Histórico Mazatlán",img:"mazatlan",
    t:"Casonas de colores, balcones con flores y plazas para caminar. Después, el malecón frente al mar.",dur:"2 h"},
   {h:"11:30",m:690,n:"La Catedral",ic:"church",la:23.1987,lo:-106.4234,q:"Catedral Basílica de la Inmaculada Concepción Mazatlán",
    t:"Por fuera, dos torres amarillas; por dentro, columnas, lámparas y un altar que brilla.",dur:"30 min"},
+  {h:"17:00",m:1020,n:"Vuelta al barco",ic:"sos",la:23.1800,lo:-106.4200,q:"Terminal de cruceros Mazatlán",vuelta:1,
+   t:"A las 17:00, vuelta al barco. Todos a bordo hacia las 17:30; la hora exacta sale en el programa diario.",dur:""},
   {h:"18:00",m:1080,n:"El barco zarpa",ic:"boat",la:null,lo:null,q:"",t:"El Voyager of the Seas sale de Mazatlán a las 18:00 rumbo a Puerto Vallarta.",dur:""}]},
- {f:"2027-02-12",c:"Puerto Vallarta",t:"Puerto Vallarta",w:"En puerto de 08:00 a 18:00",st:[
+ {f:"2027-02-12",c:"Puerto Vallarta",t:"Puerto Vallarta",w:"En puerto de 08:00 a 18:00 · todos a bordo hacia las 17:30",st:[
   {h:"08:00",m:480,n:"Llegada a Puerto Vallarta",ic:"boat",la:20.6530,lo:-105.2440,q:"Terminal Marítima Puerto Vallarta",
-   t:"El barco llega a las 08:00 y zarpa a las 18:00.",tip:"Hora para volver a bordo: la indica el programa diario del barco. Revísenla antes de bajar.",dur:""},
+   t:"El barco llega a las 08:00 y zarpa a las 18:00.",tip:"Todos a bordo hacia las 17:30 (normalmente 30 minutos antes de zarpar). La hora exacta sale en el programa diario del barco: revísenla antes de bajar.",dur:""},
   {h:"10:00",m:600,n:"Los Arcos del Malecón",ic:"walk",la:20.6106,lo:-105.2335,q:"Los Arcos del Malecón Puerto Vallarta",img:"vallarta",
    t:"El símbolo de Vallarta, en un malecón lleno de esculturas frente a la bahía de Banderas.",dur:"2 h"},
+  {h:"17:00",m:1020,n:"Vuelta al barco",ic:"sos",la:20.6530,lo:-105.2440,q:"Terminal Marítima Puerto Vallarta",vuelta:1,
+   t:"A las 17:00, vuelta al barco. Todos a bordo hacia las 17:30; la hora exacta sale en el programa diario. El barco zarpa a las 18:00.",dur:""},
   {h:"17:30",m:1050,n:"La bahía de Banderas",ic:"boat",la:20.6500,lo:-105.2600,q:"Bahía de Banderas",img:"bahia",
    t:"Una de las bahías más grandes de México. Para despedirse desde la cubierta del barco.",dur:"30 min"}]},
  {f:"2027-02-13",c:"A bordo",t:"Navegación",w:"De vuelta hacia California",st:[
@@ -146,18 +152,44 @@ const R=[
  ["Kreation Organic Kafe","sg","$$","9609 S Santa Monica Blvd, Beverly Hills. Muy cerca de Rodeo Drive; casi toda su carta (omelettes, wraps sin gluten, bowls y jugos) es apta y tienen protocolos claros para celíacos.","Kreation Organic 9609 S Santa Monica Blvd Beverly Hills","Beverly Hills",34.0688,-118.4053,"Los Ángeles"],
  ["Urth Caffé Beverly Hills","sg","$$","267 S Beverly Dr. Muy popular para almorzar; ofrece pan sin gluten, ensaladas, platos calientes y postres sin gluten (hay que especificar alergia celíaca al ordenar en caja).","Urth Caffé 267 S Beverly Dr Beverly Hills","Beverly Hills",34.0632,-118.3984,"Los Ángeles"]];
 const PLATOS=[["food","En Los Ángeles hay muy buena cultura sin gluten, pero conviene distinguir entre locales <b>100% libres de gluten</b> (cero contaminación cruzada) y restaurantes con <b>protocolos estrictos</b>.","Los Ángeles"]];
-const TAREAS=[["pasaporte","Pasaportes de los cinco"],["licencia","Licencia de conducir y tarjeta de crédito de quien maneje la SUV"],["muda","Bolso de mano: muda completa de ropa fresca y ligera (polera, pantalón cómodo o short, ropa interior y calcetines)"],["bano","Traje de baño y sandalias/chalas para la piscina y el sauna al llegar"],["aseo","Kit de aseo tamaño viaje (líquidos de máx. 100 ml en bolsa transparente)"],["snacks","Snacks seguros sin gluten para el vuelo y la espera"],["cargador","Cargadores y adaptador de corriente tipo A/B de EE. UU."],["abrigo","Algo abrigado: en febrero las mañanas en Los Ángeles son frescas (12–15 °C)"]];
+const TAREAS=[
+ ["esta","Tramitar la ESTA de los cinco (el permiso para entrar a EE. UU.) en esta.cbp.dhs.gov. Quien tenga visa de EE. UU. vigente no la necesita.","Cuanto antes · mínimo 72 h antes del vuelo"],
+ ["getty","Reservar la entrada gratis al Getty Center para el domingo 7 a las 10:00, en getty.edu.","Unas semanas antes"],
+ ["sg","Avisar a Royal Caribbean que viajan con comida sin gluten (en el check-in en línea del crucero o con su asesora).","Antes del embarque, lun 8"],
+ ["rcl","Check-in en línea del crucero en la app Royal Caribbean. Ahí también se elige la hora de llegada al terminal.","Antes del embarque, lun 8"],
+ ["latam","Check-in en línea de LATAM y tarjetas de embarque en el celular.","Se abre 48 h antes · desde el miércoles 3"],
+ ["seguro","Guardar en el celular el WhatsApp de Interassist: +54 9 11 6540-9429.","Antes de salir"],
+ ["pasaporte","Pasaportes de los cinco, vigentes.","Antes de salir"],
+ ["licencia","Licencia de conducir y tarjeta de crédito de quien maneje la SUV.","Antes de salir"],
+ ["app","Abrir esta app una vez con internet para que quede todo guardado.","Antes de salir"]];
+/* la maleta: lista para ir marcando al empacar (la del bolso de mano es de Catalina) */
+const MALETA=[
+ ["En el bolso de mano",[
+  ["muda","Muda completa de ropa fresca y ligera (polera, pantalón cómodo o short, ropa interior y calcetines)"],
+  ["bano","Traje de baño y sandalias/chalas para la piscina y el sauna al llegar"],
+  ["aseo","Kit de aseo tamaño viaje (líquidos de máx. 100 ml en bolsa transparente)"],
+  ["snacks","Snacks seguros sin gluten para el vuelo y la espera"],
+  ["cargador","Cargadores y adaptador de corriente tipo A/B (sirve en EE. UU., México y el barco)"],
+  ["abrigo","Algo abrigado: en febrero las mañanas en Los Ángeles son frescas (12–15 °C)"],
+  ["remedios","Remedios de cada uno"]]],
+ ["En la maleta",[
+  ["capas","Ropa en capas para Los Ángeles (mañanas de 12–15 °C, mediodía de 18–21 °C)"],
+  ["verano","Ropa de verano para México y la cubierta del barco (unos 25–28 °C)"],
+  ["sol","Protector solar, gorro y lentes de sol"],
+  ["elegante","Una tenida más elegante para las noches especiales a bordo"],
+  ["zapatillas","Zapatillas cómodas para caminar en los puertos"],
+  ["snacks2","Snacks sin gluten para los días de puerto"]]]];
 const TREN=[["car","<b>SUV Premium</b>: Ford Expedition Max o similar. 7 asientos, 4 puertas, 3 maletas grandes y 4 chicas, automática, aire acondicionado y cámara de retroceso."],["pin","<b>Retiro</b>: Avis del aeropuerto LAX, el sábado 6 al llegar."],["pin","<b>Entrega</b>: Avis Downtown Long Beach (249 E Ocean Blvd), el lunes 8 por la mañana."],["ticket","<b>En Santa Mónica</b>: Civic Center Parking Structure (333 Civic Center Dr, a 3 min a pie del hotel). USD 5 por día sábado y domingo, USD 14 el lunes. Solo tarjeta; dejar la SUV sin bolsos ni maletas a la vista."],["info","<b>Estacionamientos del domingo</b>: Getty USD 25 · Beverly Hills, 241 N. Cañon Dr, 2 horas gratis · Hollywood, Ovation Hollywood · Disney Hall, subsuelo por 2nd St, USD 10."]];
 /* ---- módulos de vacaciones ---- */
 const TRAYECTOS=[
- {f:"2027-02-05",de:"Santiago",a:"Los Ángeles",cod:["SCL","LAX"],tipo:"avion",sale:"23:55",llega:"06:15 (sáb 6)",num:"LA 602",emp:"LATAM",dur:"11 h 20 min",tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). El pasaje de Carlos va en otra reserva. Tarifa Economy Light."},
+ {f:"2027-02-05",de:"Santiago",a:"Los Ángeles",cod:["SCL","LAX"],tipo:"avion",sale:"23:55",llega:"06:15 (sáb 6)",num:"LA 602",live:"LAN602",emp:"LATAM",dur:"11 h 20 min",tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). El pasaje de Carlos va en otra reserva. Tarifa Economy Light."},
  {f:"2027-02-06",de:"LAX",a:"Santa Mónica",tipo:"coche",sale:"08:30",emp:"SUV de Avis",dur:"unos 30 min"},
  {f:"2027-02-08",de:"Santa Mónica",a:"Long Beach",tipo:"coche",sale:"09:30",est:"I-405 Sur hasta Avis Downtown Long Beach",dur:"1 h"},
  {f:"2027-02-08",de:"Long Beach",a:"Terminal de cruceros",tipo:"coche",sale:"10:30",emp:"UberXL / Lyft XL",dur:"20–25 min",tip:"Por el rodeo del puente Vincent Thomas, hasta el Los Angeles World Cruise Center (100 Swinford St, San Pedro)."},
  {f:"2027-02-08",de:"Los Ángeles",a:"Crucero por México",tipo:"barco",sale:"16:00",num:"Voyager of the Seas",emp:"Royal Caribbean",dur:"7 noches",tip:"Hora de embarque: por confirmar con la naviera."},
  {f:"2027-02-15",de:"Crucero",a:"Los Ángeles",tipo:"barco",llega:"07:00",emp:"Royal Caribbean"},
  {f:"2027-02-15",de:"Terminal de cruceros",a:"Aeropuerto LAX",tipo:"coche",emp:"Traslado privado",tip:"Del terminal de cruceros directo al aeropuerto."},
- {f:"2027-02-15",de:"Los Ángeles",a:"Santiago",cod:["LAX","SCL"],tipo:"avion",sale:"13:55",llega:"05:35 (mar 16)",num:"LA 603",emp:"LATAM",dur:"10 h 40 min",tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). El pasaje de Carlos va en otra reserva."}];
+ {f:"2027-02-15",de:"Los Ángeles",a:"Santiago",cod:["LAX","SCL"],tipo:"avion",sale:"13:55",llega:"05:35 (mar 16)",num:"LA 603",live:"LAN603",emp:"LATAM",dur:"10 h 40 min",tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). El pasaje de Carlos va en otra reserva."}];
 const RESERVAS={grupos:{vuelo:["Vuelos","plane"],aloj:["Hotel y crucero","bed"],auto:["Auto","car"],ent:["Entradas","ticket"]},lista:[
  ["vu-ida","vuelo","LA 602 Santiago → Los Ángeles · vie 5","Reserva IPNVJX",""],
  ["vu-vue","vuelo","LA 603 Los Ángeles → Santiago · lun 15","Reserva IPNVJX",""],
@@ -206,5 +238,45 @@ const UTIL_EXTRA=[
   <li>{{ic:list}}<span><b>Audioguías.</b> La app gratuita GettyGuide (con Wi-Fi gratis en todo el recinto) tiene recorridos cortos, como «Demonios, ángeles y monstruos».</span></li>
   <li>{{ic:cart}}<span><b>La tienda.</b> The Getty Museum Store: libros de arte gráfico, pósteres, ropa y objetos de diseño.</span></li></ul>`],
  ["u-cred","Créditos de las fotos","info",`<p class="note">Hotel: del alojamiento. Barco: Royal Caribbean. Lugares: Wikimedia Commons, Getty Center (Robert F. Tobler, CC BY-SA 4.0), Voyager of the Seas (0-0t, CC BY-SA 3.0), El Arco (Comisión Mexicana de Filmaciones, CC BY-SA 2.0), Mazatlán (Dennis Sylvester Hurd, dominio público), Los Arcos (Mtmontenegro, CC BY-SA 4.0), Bahía de Banderas (Another Believer, CC BY-SA 4.0).</p>`]];
-return {APP,STATS,DISENO,ESTILO,PORTADA,T,TRANSPORTE,ANF,CAJA,NOMBRE,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TREN,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS,EMERG_NOTA,UTIL_EXTRA};
+/* ---- funciones del pedido de Catalina (3 dic) ---- */
+/* un día especial: ese día la portada amanece con un saludo */
+const ESPECIAL=[{f:"2027-02-14",t:"¡Feliz cumple, Laura!",s:"Un cumpleaños en alta mar"}];
+/* dos relojes: la hora del lugar y la de Santiago */
+const RELOJ={casa:"Santiago",tzCasa:"America/Santiago"};
+/* lo que se paga ese día aparte del paquete (USD aprox.; sin contar comidas ni compras) */
+const COSTOS={
+ "2027-02-06":[["Estacionamiento Civic Center (sábado)",5]],
+ "2027-02-07":[["Estacionamiento del Getty Center",25],["Estacionamiento en Beverly Hills (241 N. Cañon Dr, las primeras 2 horas)",0],["Estacionamiento en Ovation Hollywood","según la tarifa del lugar"],["Estacionamiento del Disney Hall (subsuelo por 2nd St)",10],["Estacionamiento Civic Center (domingo)",5]],
+ "2027-02-08":[["Estacionamiento Civic Center (lunes)",14],["UberXL / Lyft XL de Long Beach al terminal","el precio sale en la app al pedirlo"]],
+ "2027-02-10":[["Lancha al Arco desde la marina","se paga allá"]]};
+/* lugares secretos: un rincón sorpresa que se abre solo el día que toca */
+const SECRETOS={
+ "2027-02-06":["Inspiration Point, en Palisades Park","Un mirador sobre el acantilado, al final de Montana Ave y a pasos de Erin McKenna's: se ve toda la bahía de Santa Mónica. Al atardecer, el sol cae al mar.",34.0306,-118.5025,"Inspiration Point Palisades Park Santa Monica"],
+ "2027-02-07":["El letrero de Hollywood desde Ovation","Suban a las terrazas de Ovation Hollywood, donde estacionan: desde el gran arco se ve el letrero de Hollywood en el cerro.",34.1017,-118.3389,"Ovation Hollywood Babylon Court"],
+ "2027-02-08":["La despedida desde la cubierta más alta","Al zarpar, a las 16:00, suban a la cubierta de arriba: se ve todo el puerto de Los Ángeles quedando atrás.",null,null,""],
+ "2027-02-09":["La capilla del cielo","Arriba de todo, en la cubierta 15, está la Skylight Chapel: una capilla con ventanales al mar. Casi nadie sube.",null,null,""],
+ "2027-02-10":["Playa del Amor y Playa del Divorcio","Junto al Arco hay dos playas espalda con espalda: una mira al mar de Cortés, tranquilo, y la otra al Pacífico, bravo. Pídanle al lanchero que se acerque.",22.8778,-109.8934,"Playa del Amor Cabo San Lucas"],
+ "2027-02-11":["Los clavadistas de Olas Altas","En el Paseo Olas Altas, junto al malecón, unos clavadistas se lanzan al mar desde una roca alta. Se acostumbra dejarles una propina.",23.1996,-106.4290,"El Clavadista Mazatlán"],
+ "2027-02-12":["La isla del río Cuale","Una isla en medio del río, a pasos del malecón: puentes colgantes, árboles grandes y puestos de artesanía.",20.6057,-105.2353,"Isla Río Cuale Puerto Vallarta"],
+ "2027-02-13":["El show sobre hielo","En Studio B, la pista de patinaje del barco, hay un espectáculo sobre hielo. Resérvenlo en la app del barco: se llena.",null,null,""],
+ "2027-02-14":["Una sorpresa en el comedor","Avisen en el comedor que es el cumpleaños de Laura: suelen traer un postre con vela y cantarle. Pidan que sea sin gluten si hace falta.",null,null,""],
+ "2027-02-15":["La llegada al amanecer","El barco entra al puerto de Los Ángeles hacia las 07:00: salgan a cubierta un rato antes para ver la llegada.",null,null,""]};
+/* plan B si llueve: una alternativa bajo techo para cada día */
+const LLUVIA_DIA={
+ "2027-02-05":"Es el día del vuelo nocturno: no cambia nada.",
+ "2027-02-06":"Santa Monica Place, el centro comercial techado junto al muelle (ahí está True Food Kitchen), en vez del paseo largo por la playa.",
+ "2027-02-07":"Más tiempo dentro del Getty, en las salas, y menos en Hollywood Boulevard. El Gran Vestíbulo del Disney Hall y la LA Phil Store son bajo techo.",
+ "2027-02-08":"El día es en auto y en el terminal: no cambia nada.",
+ "2027-02-09":"A bordo todo sigue: el paseo de tiendas y cafés, el teatro y Studio B son bajo techo.",
+ "2027-02-10":"Puerto Paraíso, el centro comercial junto a la marina, en vez de la lancha al Arco.",
+ "2027-02-11":"El Teatro Ángela Peralta y el Museo Arqueológico de Mazatlán, en el centro histórico.",
+ "2027-02-12":"El mercado del río Cuale, techado, y la Parroquia de Nuestra Señora de Guadalupe.",
+ "2027-02-13":"A bordo todo sigue: el paseo de tiendas y cafés, el teatro y Studio B son bajo techo.",
+ "2027-02-14":"A bordo todo sigue: el paseo de tiendas y cafés, el teatro y Studio B son bajo techo.",
+ "2027-02-15":"Traslado y vuelo: no cambia nada."};
+/* audioguías con la voz de Catalina: cuando llegue la grabación, se pone el archivo y ok:true */
+const AUDIOS=[{id:"getty",n:"Getty Center",src:"audio/aud-getty.mp3",ok:false,stop:"The Getty Center"},{id:"wdch",n:"Walt Disney Concert Hall",src:"audio/aud-wdch.mp3",ok:false,stop:"Walt Disney Concert Hall"}];
+/* «¿Cómo les fue?»: aparece el último día desde las 12:00 y después del viaje; se manda por WhatsApp a Catalina */
+const OPINION={desde:"2027-02-15",hora:720,wa:"56973764358",quien:"Catalina",usos:["El plan día a día","«Hoy»","El mapa","Comer sin gluten","Las guías","El auto","Vida a bordo","Los puertos","Gastos y conversor","Fotos y video"]};
+return {ESPECIAL,RELOJ,COSTOS,SECRETOS,LLUVIA_DIA,AUDIOS,OPINION,MALETA,APP,STATS,DISENO,ESTILO,PORTADA,T,TRANSPORTE,ANF,CAJA,NOMBRE,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TREN,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS,EMERG_NOTA,UTIL_EXTRA};
 })();

@@ -1496,6 +1496,34 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
 .alb-sellos p{flex-basis:100%;margin:0;text-align:center;font-size:12px;color:var(--soft)}
 .gd{border-top:1px solid var(--line);padding:8px 0}.gd summary{cursor:pointer;list-style:none;font-size:15px}.gd summary::-webkit-details-marker{display:none}.gd summary::after{content:" +";color:var(--steel)}.gd[open] summary::after{content:" –"}.gd p{margin:8px 0 0;font-size:15px;line-height:1.55}
 @media (max-width:350px){.alb-band{padding:14px 14px 42px}.alb-k{padding-right:84px}.alb-sello{width:74px;height:74px;font-size:10px}.alb-pase{margin:-28px 12px 0}}
+/* ===== funciones del pedido de Catalina (3 dic) ===== */
+.alb-k{white-space:nowrap;font-size:clamp(9.5px,2.9vw,11.5px);letter-spacing:.08em}
+.alb-rel{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:600;color:rgb(255 255 255/.86);padding-right:84px}
+.alb-rel span{display:inline-flex;align-items:center;gap:6px}.alb-rel svg{width:14px;height:14px;color:var(--alAcc)}
+.alb-rel b{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.alb-esp{margin:16px 0 4px;position:relative;z-index:2;display:flex;align-items:center;gap:12px;background:var(--alAcc);color:var(--alBand);border-radius:14px;padding:12px 14px}
+.alb-esp svg{width:30px;height:30px;flex:none}.alb-esp b{display:block;font:400 20px/1.1 AB,sans-serif}.alb-esp small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
+.alb-live{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:8px;margin:8px 0 0;padding:11px 12px;border-radius:12px;background:var(--fill);border:1px solid var(--line);color:var(--ink);font-weight:700;font-size:14.5px;text-decoration:none}
+.alb-live svg{width:18px;height:18px;color:var(--alEdge)}.alb-live small{font-weight:500;color:var(--mute);font-size:12px}
+.tk-c{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;font-weight:600}
+.mlg{margin:12px 0 2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.mlg:first-child{margin-top:0}.mlcnt{font-size:13px;color:var(--mute);margin:0 0 6px}
+.cst{list-style:none;margin:0;padding:0}.cst li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.cst li b{white-space:nowrap;font-variant-numeric:tabular-nums}.cst li.tot{border-bottom:0;font-weight:700}.cst li span{min-width:0;flex:1}.cst li b{flex:none}.cst li span small{display:block;color:var(--mute);font-size:12.5px;font-weight:500;margin-top:2px}
+.sec-l{display:flex;gap:12px;align-items:center}.sec-l .lk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--fill2);flex:none}
+.sec-l .lk svg{width:22px;height:22px}.sec-o b{display:block;font-size:16px;margin-bottom:4px}
+.vb-stp .dh .t b{color:#c0392b}
+.aud{margin:10px 0 0;padding:12px;border-radius:12px;background:var(--fill2)}.aud b{display:block;margin-bottom:6px}.aud audio{width:100%}
+.cer-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.cer-b button{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--fill);color:var(--ink);font:600 15px DM,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.cer-b button svg{width:18px;height:18px}.cer-b button[aria-pressed="true"]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.cer-r{list-style:none;margin:10px 0 0;padding:0}.cer-r li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cer-r li small{display:block;color:var(--mute);font-size:12.5px}
+.op-n{display:flex;gap:6px;margin:8px 0 4px}.op-n button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--fill);color:var(--ink);font:700 17px DM,system-ui,sans-serif;cursor:pointer}
+.op-n button[aria-pressed="true"]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.op-l{margin:14px 0 4px;font-weight:700;font-size:14.5px}
+.op textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line2);padding:10px;font:15px DM,system-ui,sans-serif;background:var(--fill);color:var(--ink);box-sizing:border-box}
+.op-yn{display:flex;gap:8px}.op-yn button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--fill);color:var(--ink);font:600 15px DM,system-ui,sans-serif;cursor:pointer}
+.op-yn button[aria-pressed="true"]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
 </style>
 </head>
 <body>
@@ -1531,10 +1559,13 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
     <p class="note" style="margin:-4px 0 12px;font-size:13.5px" id="plannota"></p>
     <div id="route"></div>
     <div class="dnav" id="dnav" hidden></div>
+    <div class="box blk" id="secbox" hidden></div>
+    <div class="box blk" id="costbox" hidden></div>
     <h2 id="rinh"><span>Rincones que vale la pena</span><button type="button" data-mk2="n">Ver en el mapa</button></h2>
     <div class="box" id="rinbox"><ul class="res" id="rincones"></ul></div>
     <div class="box blk" id="lluvia"><h3 class="bh"><img class="bic" src="fotos/ic-paraguas.webp" alt="">Si llueve</h3><ul class="list" id="lluv"></ul></div>
     <div class="box blk" id="antes"><h3 class="bh"><img class="bic" src="fotos/ic-mochila.webp" alt="">Antes de salir</h3><div id="tareas"></div></div>
+    <div class="box blk" id="maleta"><h3 class="bh"><img class="bic" src="fotos/ic-mochila.webp" alt="">La maleta</h3><div id="malist"></div></div>
     <div class="box blk" id="viajebox"><h3 class="bh"><img class="bic" id="viajeico" src="fotos/ic-auto.webp" alt=""><span id="viajetit"></span></h3><ul class="list" id="tren"></ul></div>
   </div>
 </section>
@@ -1818,7 +1849,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-aparcar]")
 if(!navigator.geolocation){alert("Este teléfono no permite usar el GPS aquí.");return}
 b.disabled=true;b.textContent="📍 Buscando el GPS…";
 navigator.geolocation.getCurrentPosition(p=>{SS("coche",{la:+p.coords.latitude.toFixed(6),lo:+p.coords.longitude.toFixed(6),t:Date.now()});carSet();const id=b.closest(".stp")?.id;renderHome();try{drawMap()}catch(_){};const st=id&&document.getElementById(id);if(st){st.classList.add("open");st.querySelector(".dh")?.setAttribute("aria-expanded","true")}},
-()=>{b.disabled=false;b.textContent="📍 Aparqué aquí";alert("No pude leer el GPS. Revisa que la ubicación esté activada y con permiso.")},{enableHighAccuracy:true,timeout:20000,maximumAge:0})});
+()=>{b.disabled=false;b.textContent="📍 Estacioné aquí";alert("No pude leer el GPS. Revisa que la ubicación esté activada y con permiso.")},{enableHighAccuracy:true,timeout:20000,maximumAge:0})});
 
 function stopHTML(s,i,open,now){const fq=s.anf?anfQ():"",nd=DIAS[s.di].st.length;
   const ln=[s.pr&&`<li><span class="ic">${ico("ticket")}</span><span>${esc(s.pr)}</span></li>`,s.hr&&`<li><span class="ic">${ico("cal")}</span><span>${esc(s.hr)}</span></li>`,s.tip&&`<li><span class="ic">${ico("heart")}</span><span>${esc(s.tip)}</span></li>`].filter(Boolean).join("");
@@ -1959,7 +1990,7 @@ const UTIL=HAY.tray||HAY.res||HAY.mon||HAY.sos||!!(V.UTIL_EXTRA&&V.UTIL_EXTRA.le
 function renderTray(){const f=phase(),hk=f.p==="day"?f.x.k:f.p==="after"?1e9:0;
   return TRAY.map(t=>{const x=DIAS.find(d=>d.f===t.f),[y,mo,d]=t.f.split("-").map(Number),k=y*10000+(mo-1)*100+d,dd={y,mo:mo-1,d},col=ciOf(t.a).col;
     return `<div class="leg${k===hk?" now":""}${k<hk?" past":""}" style="--c:${CI.some(c=>c.n===t.a)?col:CI.some(c=>c.n===t.de)?ciOf(t.de).col:"var(--steel2)"}"><div class="lh"><span class="ld"><b>${d}</b><small>${wd(dd)} ${MSC[mo-1]}</small></span><span><b>${esc(t.de)} → ${esc(t.a)}</b>${t.est?`<small>${esc(t.est)}</small>`:""}</span>${t.dur?`<span class="du">${ico(TIC[t.tipo]||"train",2)}${esc(t.dur)}</span>`:`<span class="du">${ico(TIC[t.tipo]||"train",2)}</span>`}</div>
-    ${t.sale||t.llega?`<p class="op">${t.sale?"Sale "+esc(t.sale):""}${t.sale&&t.llega?" · ":""}${t.llega?"llega "+esc(t.llega):""}</p>`:""}${t.num||t.emp?`<p class="op">${[t.emp,t.num].filter(Boolean).map(esc).join(" · ")}</p>`:""}${t.tip?`<p class="note">${esc(t.tip)}</p>`:""}${t.tipo==="avion"&&t.num?`<p class="note"><a class="lkb" href="https://www.google.com/search?q=${encodeURIComponent("vuelo "+t.num)}" target="_blank" rel="noopener">Estado del vuelo ↗</a></p>`:""}</div>`}).join("")}
+    ${t.sale||t.llega?`<p class="op">${t.sale?"Sale "+esc(t.sale):""}${t.sale&&t.llega?" · ":""}${t.llega?"llega "+esc(t.llega):""}</p>`:""}${t.num||t.emp?`<p class="op">${[t.emp,t.num].filter(Boolean).map(esc).join(" · ")}</p>`:""}${t.tip?`<p class="note">${esc(t.tip)}</p>`:""}${t.tipo==="avion"&&t.num?`<p class="note"><a class="lkb" href="${t.live?"https://www.flightaware.com/live/flight/"+encodeURIComponent(t.live):"https://www.google.com/search?q="+encodeURIComponent("vuelo "+t.num)}" target="_blank" rel="noopener">Vuelo en vivo: retraso y puerta ↗</a></p>`:""}</div>`}).join("")}
 /* mis reservas: se marcan y se apuntan en el teléfono */
 let RS=LS("res")||{},rsel=null;
 function renderRes(){const L0=RESV.lista,tot=L0.length,ok=L0.filter(r=>(RS[r[0]]||{}).ok).length;
@@ -2091,6 +2122,115 @@ function preTiles(){try{const VER=7;if(LS("tiles")===VER)return;const t=(la,lo,z
   let i=0,ok=0;const next=()=>{if(i>=u.length){if(ok>u.length*.9)SS("tiles",VER);return}fetch(u[i++],{mode:"cors"}).then(r=>{if(r.ok)ok++}).catch(()=>{}).finally(()=>setTimeout(next,150))};next()}catch(e){}}
 /* sin conexión: solo en la web publicada */
 if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostname)){try{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{if(navigator.onLine)setTimeout(preTiles,4000)}).catch(()=>{})}catch(e){}}
+/* ===================== funciones del pedido de Catalina (3 dic) ===================== */
+{const X=V,hoyK=()=>{const t=NOW();return `${t.y}-${pad(t.mo+1)}-${pad(t.d)}`};
+ const usd=n=>"USD "+n.toLocaleString("es-CL");
+ Object.assign(P,{clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',cake:'<path d="M4 21h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 1 4 1 5.3 0s2.7-1 4 0 3.3 1 4.7 0 2-1 2-1M12 12V8M12 5.5c.7-.8.7-1.7 0-2.5-.7.8-.7 1.7 0 2.5z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',cross:'<path d="M12 5v14M5 12h14"/>',atm:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 9v.01M17 15v.01"/>',wc:'<circle cx="8" cy="4.5" r="1.6"/><circle cx="16" cy="4.5" r="1.6"/><path d="M6 21v-6H5l1-6h4l1 6h-1v6M16 21v-6M14 9h4l1 6h-2"/>',coffee:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',head:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',star:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'});
+
+ /* --- dos relojes: la hora del lugar y la de Santiago --- */
+ const hora=tz=>{try{return new Intl.DateTimeFormat("es-CL",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date())}catch(e){return null}};
+ const horaLocal=()=>{const n=new Date();return `${pad(n.getHours())}:${pad(n.getMinutes())}`};
+ function relojes(){const el=$("albrel");if(!el||!X.RELOJ)return;const f=phase();let c=f.p==="day"||f.p==="gap"?ciOf(f.x.c):ciOf(DIAS[0].c);
+   if(f.p==="before"||f.p==="after")c=CI.find(z=>z.tz)||c;
+   const aq=c&&c.tz?[c.corto||c.n,hora(c.tz)]:[c?c.n:"Aquí",horaLocal()],ca=[X.RELOJ.casa,hora(X.RELOJ.tzCasa)];
+   if(!aq[1]||!ca[1]){el.hidden=true;return}el.hidden=false;
+   el.innerHTML=`<span>${ico("clock",2.2)}${esc(aq[0])} <b>${aq[1]}</b></span><span>${esc(ca[0])} <b>${ca[1]}</b></span>`}
+ /* --- un día especial: saludo en la portada --- */
+ function especial(){const b=document.querySelector(".alb-band");if(!b)return;let e=$("albesp");const d=(X.ESPECIAL||[]).find(z=>z.f===hoyK());
+   if(!d){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="albesp";e.className="alb-esp";const r=$("albrel"),po=b.querySelector(".alb-polas");if(po)b.insertBefore(e,po);else (r||b.lastChild).after(e)}
+   e.innerHTML=`${ico("cake",1.8)}<span><b>${esc(d.t)}</b>${d.s?`<small>${esc(d.s)}</small>`:""}</span>`}
+ /* --- vuelo en vivo: el día del vuelo y el anterior, retraso y puerta (necesita internet) --- */
+ function vueloVivo(){const w=document.querySelector(".alb-pase");if(!w)return;let a=$("alblive");const k=hoyK(),v=VUE.find(z=>{if(!z.live)return false;const d=dOf(fx(z.f)),t=NOW(),hoy=new Date(t.y,t.mo,t.d),dd=Math.round((d-hoy)/864e5);return dd===0});
+   if(!v){if(a)a.remove();return}if(!a){a=document.createElement("a");a.id="alblive";a.className="alb-live";a.target="_blank";a.rel="noopener";w.appendChild(a)}
+   a.href="https://www.flightaware.com/live/flight/"+encodeURIComponent(v.live);
+   a.innerHTML=`${ico("plane",2)}<span>Vuelo ${esc(v.num)} en vivo: retraso y puerta<small style="display:block">Necesita internet</small></span>`}
+ if(ALB){const t=document.querySelector(".alb-t");if(t&&!$("albrel")){const p=document.createElement("p");p.id="albrel";p.className="alb-rel";t.after(p)}}
+ const pinta=()=>{if(!ALB)return;relojes();especial();vueloVivo()};pinta();setInterval(relojes,30000);
+
+ /* --- antes de salir (con fecha) y la maleta; antes del viaje van arriba, junto a la portada --- */
+ function tareas(){const done=LS("tareas")||{};$("tareas").innerHTML=(TAREAS||[]).map(([k2,tx,cu])=>`<label class="chk"><input type="checkbox" data-t="${k2}"${done[k2]?" checked":""}><span>${esc(tx)}${cu?`<span class="tk-c">${esc(cu)}</span>`:""}</span></label>`).join("")}
+ function maleta(){const box=$("maleta");if(!box)return;const M2=X.MALETA||[];if(!M2.length){box.hidden=true;return}
+   const done=LS("maleta")||{},tot=M2.reduce((a,g)=>a+g[1].length,0),ok=M2.reduce((a,g)=>a+g[1].filter(i=>done[i[0]]).length,0);
+   $("malist").innerHTML=`<p class="mlcnt">${ok} de ${tot} listos</p>`+M2.map(([g,it])=>`<p class="mlg">${esc(g)}</p>`+it.map(([k2,tx])=>`<label class="chk"><input type="checkbox" data-m="${k2}"${done[k2]?" checked":""}><span>${esc(tx)}</span></label>`).join("")).join("")}
+ $("malist").addEventListener("change",e=>{const c=e.target.closest("[data-m]");if(!c)return;const d=LS("maleta")||{};d[c.dataset.m]=c.checked;SS("maleta",d);maleta()});
+ function ordenAntes(){const f=phase(),pad2=$("wxbox").parentNode,a=$("antes"),m=$("maleta");if(f.p==="before"){pad2.insertBefore(m,$("wxbox"));pad2.insertBefore(a,m)}else{const vb=$("viajebox");vb.after(a);a.after(m)}}
+
+ /* --- costos aproximados del día --- */
+ function costos(x){const el=$("costbox");if(!el)return;const L=(X.COSTOS||{})[x.f];
+   if(!X.COSTOS){el.hidden=true;return}el.hidden=false;
+   if(!L||!L.length){el.innerHTML=`<h3 class="bh"><span class="bi">${ico("euro",2)}</span>Lo que se paga este día</h3><p class="note">Este día no hay pagos aparte en el plan (sin contar comidas ni compras).</p>`;return}
+   const n=L.filter(i=>typeof i[1]==="number"),tot=n.reduce((a,i)=>a+i[1],0),otros=L.length-n.length;
+   el.innerHTML=`<h3 class="bh"><span class="bi">${ico("euro",2)}</span>Lo que se paga este día</h3><ul class="cst">${L.map(([t,v])=>`<li><span>${esc(t)}${typeof v==="number"?"":`<small>${esc(v)}</small>`}</span>${typeof v==="number"?`<b>${v?usd(v):"gratis"}</b>`:""}</li>`).join("")}
+   ${tot?`<li class="tot"><span>Total aproximado${otros?"<small>más lo que se paga allá</small>":""}</span><b>${usd(tot)}</b></li>`:""}</ul><p class="note" style="margin-top:6px">Aparte del paquete, sin contar comidas ni compras. Precios aproximados.</p>`}
+ /* --- lugar secreto: se abre solo el día que toca --- */
+ function secreto(x){const el=$("secbox");if(!el)return;const s=(X.SECRETOS||{})[x.f];if(!s){el.hidden=true;return}el.hidden=false;
+   const abierto=hoyK()>=x.f;
+   el.innerHTML=`<h3 class="bh"><span class="bi">${ico(abierto?"key":"lock",2)}</span>Lugar secreto del día</h3>`+(abierto?
+    `<div class="sec-o"><b>${esc(s[0])}</b><p class="stx" style="margin:0">${esc(s[1])}</p>${s[4]?`<div class="acts" style="margin-top:10px"><a class="btn ghost" style="display:inline-grid;place-items:center;text-decoration:none" href="${map(s[4])}" target="_blank" rel="noopener">Ver en Google Maps</a></div>`:""}</div>`:
+    `<div class="sec-l"><span class="lk">${ico("lock",2)}</span><p class="note" style="margin:0">Es una sorpresa: se abre el ${esc(wdl(x))} ${x.d} de ${MSL[x.mo]}.</p></div>`)}
+ /* --- plan B si llueve: primero el de este día --- */
+ function lluvia(x){const t=(X.LLUVIA_DIA||{})[x.f];if(!t)return;$("lluv").innerHTML=`<li><span class="ic">${ico("rain")}</span><span><b>Si llueve el ${esc(wdl(x))} ${x.d}:</b> ${esc(t)}</span></li>`}
+ /* --- audioguías: botón en la parada --- */
+ function audStops(){(X.AUDIOS||[]).forEach(a=>{const s=ST.findIndex(z=>z.n===a.stop);const el=s>=0&&$("st"+s);if(!el)return;const acts=el.querySelector(".acts");if(!acts||acts.querySelector("[data-aud]"))return;
+   const b=document.createElement("button");b.type="button";b.className="btn ghost";b.dataset.aud=a.id;b.textContent="▶ Audioguía";acts.prepend(b)})}
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-aud]");if(!b)return;location.hash="util";setTimeout(()=>{const t=$("u-aud");if(t)goTo(t)},120)});
+ /* --- «¿Cómo les fue?»: desde el último día a mediodía --- */
+ const opVisible=()=>{const O=X.OPINION;if(!O)return false;const t=NOW(),k=hoyK();return k>O.desde||(k===O.desde&&t.m>=(O.hora||0))};
+ function opCard(){const O=X.OPINION,w=$("nowbox");let c=$("opcard");if(!opVisible()||LS("op-ok")){if(c)c.remove();return}
+   if(!c){c=document.createElement("div");c.id="opcard";w.after(c)}
+   c.className="pad";c.innerHTML=`<div class="box blk"><h3 class="bh"><span class="bi">${ico("star",2)}</span>¿Cómo les fue?</h3><p class="note">Cuéntenle a ${esc(O.quien)} cómo estuvo el viaje: son cuatro preguntas cortas.</p><div class="acts"><button class="btn" type="button" data-go="util" data-ujump="u-op">Responder</button></div></div>`}
+
+
+ /* --- Útil: audioguías, cerca de mí y «¿Cómo les fue?» --- */
+ function boxH(id,t,ic,h){return `<div class="box blk" id="${id}"><h3 class="bh"><span class="bi">${ico(ic,2)}</span>${t}</h3>${h}</div>`}
+ function audHTML(){return (X.AUDIOS||[]).map(a=>`<div class="aud"><b>${esc(a.n)}</b>${a.ok?`<audio controls preload="none" src="${esc(a.src)}"></audio>`:`<p class="note" style="margin:0">${esc(X.OPINION?X.OPINION.quien:"Su asesora")} está grabando esta audioguía con su voz. Aparece aquí en cuanto llegue y se escucha sin internet.</p>`}</div>`).join("")+`<p class="note" style="margin-top:10px">Con audífonos, mientras recorren el lugar.</p>`}
+ const CER=[["pharmacy","Farmacia","cross"],["toilets","Baño","wc"],["atm","Cajero","atm"],["cafe","Café","coffee"]];
+ function cerHTML(){return `<p class="note">Lo más cercano a donde están, con metros y minutos a pie. Necesita internet y el GPS.</p><div class="cer-b">${CER.map(([k,t,i])=>`<button type="button" data-cer="${k}" aria-pressed="false">${ico(i,2)}${t}</button>`).join("")}</div><div id="cerres" aria-live="polite"></div>`}
+ function opHTML(){const O=X.OPINION;return `<div class="op"><p class="note">Cuéntenle a ${esc(O.quien)} cómo estuvo: le llega por WhatsApp.</p>
+  <p class="op-l">Nota para el viaje (1 a 7)</p><div class="op-n">${[1,2,3,4,5,6,7].map(n=>`<button type="button" data-opn="${n}" aria-pressed="false">${n}</button>`).join("")}</div>
+  <p class="op-l">¿Qué usaron más de la app?</p>${O.usos.map((u,i)=>`<label class="chk"><input type="checkbox" data-opu="${i}"><span>${esc(u)}</span></label>`).join("")}
+  <p class="op-l">¿Qué les faltó?</p><textarea id="opfal" placeholder="Opcional"></textarea>
+  <p class="op-l">¿Recomendarían a ${esc(O.quien)}?</p><div class="op-yn"><button type="button" data-opr="Sí" aria-pressed="false">Sí</button><button type="button" data-opr="No" aria-pressed="false">No</button></div>
+  <div class="acts" style="margin-top:14px"><button class="btn" type="button" id="opsend">Mandar por WhatsApp</button></div><p class="note" id="opmsg" style="margin-top:6px"></p></div>`}
+ const _ru=renderUtil;renderUtil=function(){_ru();const ub=$("utilbox"),sos=$("u-sos"),add=[];
+   add.push(["u-cer","Cerca de mí","pin",cerHTML()]);if((X.AUDIOS||[]).length)add.push(["u-aud","Audioguías","head",audHTML()]);if(X.OPINION&&opVisible())add.push(["u-op","¿Cómo les fue?","star",opHTML()]);
+   add.forEach(([id,t,ic,h])=>{const d=document.createElement("div");d.innerHTML=boxH(id,t,ic,h);const n=d.firstChild;if(id==="u-op")ub.prepend(n);else if(sos)ub.insertBefore(n,sos);else ub.appendChild(n)});
+   const ch=$("uchips");ch.hidden=false;ch.innerHTML=[...ub.children].map(b=>`<button type="button" data-uj="${b.id}">${esc(b.querySelector(".bh").textContent)}</button>`).join("")};
+ renderUtil();
+ /* cerca de mí: OpenStreetMap (Overpass) alrededor del GPS */
+ const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-cer]");if(!b)return;const k=b.dataset.cer,lab=CER.find(c=>c[0]===k)[1],out=$("cerres");
+   document.querySelectorAll("[data-cer]").forEach(z=>z.setAttribute("aria-pressed",z===b));
+   if(!navigator.onLine){out.innerHTML=`<p class="note">Sin internet no se puede buscar. Prueben con wifi o datos.</p>`;return}
+   if(!navigator.geolocation){out.innerHTML=`<p class="note">Este teléfono no permite usar el GPS aquí.</p>`;return}
+   out.innerHTML=`<p class="note">Buscando ${lab.toLowerCase()} cerca…</p>`;
+   navigator.geolocation.getCurrentPosition(async p=>{const la=p.coords.latitude,lo=p.coords.longitude;
+     const q=`[out:json][timeout:20];(nwr["amenity"="${k}"](around:1500,${la},${lo}););out center 40;`;
+     try{const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"}});if(!r.ok)throw 0;const j=await r.json();
+       const L=(j.elements||[]).map(z=>{const y=z.lat??z.center?.lat,x=z.lon??z.center?.lon;return y==null?null:{n:(z.tags&&(z.tags.name||z.tags.brand))||lab,y,x,d:dist(la,lo,y,x)}}).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,4);
+       out.innerHTML=L.length?`<ul class="cer-r">${L.map(z=>`<li><span><b>${esc(z.n)}</b><small>${z.d<1000?Math.round(z.d/10)*10+" m":(z.d/1000).toFixed(1).replace(".",",")+" km"} · ${Math.max(1,Math.round(z.d/80))} min a pie</small></span><a class="btn ghost" style="display:inline-grid;place-items:center;text-decoration:none;min-width:0;padding:0 14px" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${z.y},${z.x}" target="_blank" rel="noopener">Ir</a></li>`).join("")}</ul>`:`<p class="note">No encontré ${lab.toLowerCase()} a menos de 1,5 km.</p>`}
+     catch(_){out.innerHTML=`<p class="note">No se pudo buscar ahora. Revisen la conexión e intenten de nuevo.</p>`}},
+     ()=>{out.innerHTML=`<p class="note">No pude leer el GPS. Revisen que la ubicación esté activada y con permiso.</p>`},{enableHighAccuracy:true,timeout:20000,maximumAge:60000})});
+ /* opinión: se arma el mensaje y se abre WhatsApp */
+ let OPN=0,OPR="";
+ document.addEventListener("click",e=>{const n=e.target.closest("[data-opn]"),r=e.target.closest("[data-opr]");
+   if(n){OPN=+n.dataset.opn;document.querySelectorAll("[data-opn]").forEach(z=>z.setAttribute("aria-pressed",z===n));return}
+   if(r){OPR=r.dataset.opr;document.querySelectorAll("[data-opr]").forEach(z=>z.setAttribute("aria-pressed",z===r));return}
+   if(e.target.closest("#opsend")){const O=X.OPINION,u=[...document.querySelectorAll("[data-opu]:checked")].map(c=>O.usos[+c.dataset.opu]),fal=($("opfal").value||"").trim();
+     if(!OPN){$("opmsg").textContent="Falta la nota (de 1 a 7).";return}
+     const tx=`¿Cómo nos fue? · ${APP}\nNota: ${OPN}\nLo que más usamos: ${u.length?u.join(", "):"—"}\nNos faltó: ${fal||"—"}\n¿Te recomendaríamos? ${OPR||"—"}`;
+     SS("op-ok",1);$("opmsg").textContent="¡Gracias! Se abre WhatsApp con el mensaje listo para enviar.";const c=$("opcard");if(c)c.remove();
+     window.open("https://wa.me/"+O.wa+"?text="+encodeURIComponent(tx),"_blank")}});
+ /* --- el auto: guardar con el GPS dónde quedó estacionada la SUV --- */
+ function carPanel(){const vb=$("viajebox");if(!vb||vb.hidden)return;let d=$("carpanel");if(!d){d=document.createElement("div");d.id="carpanel";d.className="aud";vb.appendChild(d)}
+   const c=LS("coche");d.innerHTML=`<b>¿Dónde quedó la SUV?</b>`+(c&&c.la?`<p class="note" style="margin:0 0 8px">Marcada a las ${carCuando()}.</p><div class="acts" style="margin:0"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${c.la},${c.lo}" target="_blank" rel="noopener">Volver a la SUV</a><button class="btn ghost" type="button" data-aparcar>📍 Marcar de nuevo</button></div>`:`<p class="note" style="margin:0 0 8px">Al estacionar, tóquenlo: el GPS guarda el lugar y después los lleva caminando de vuelta.</p><div class="acts" style="margin:0"><button class="btn" type="button" data-aparcar>📍 Estacioné aquí</button></div>`)}
+ /* engancha todo al dibujar la portada y cada día */
+ const _rd=renderDay;renderDay=function(k){_rd(k);const x=DIAS[DSEL];costos(x);secreto(x);lluvia(x);audStops();
+   document.querySelectorAll("#route .stp").forEach(a=>{const i=+a.id.slice(2);if(ST[i]&&ST[i].vuelta)a.classList.add("vb-stp")})};
+ const _rh=renderHome;renderHome=function(){_rh();tareas();maleta();ordenAntes();opCard();pinta();lluvia(DIAS[DSEL]);carPanel()};
+ renderHome();setInterval(()=>{if(!$("s-viaje").hidden){pinta();opCard()}},60000);
+}
+
 }
 </script>
 <script>
