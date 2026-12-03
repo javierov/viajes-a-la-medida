@@ -2,6 +2,9 @@
 
 App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base) con el diseño «Álbum de viaje» y los colores «Mar Mediterráneo».
 
+## 3 dic 2026, 19:30
+- La Cata anula los seguros de viaje y hace otros la próxima semana (mensaje del 3 dic 19:24). Se quitaron los vouchers, el plan, las coberturas y los teléfonos de Interassist (Seguro de viaje, Emergencias y Antes de salir). Queda «se están emitiendo de nuevo; los vouchers nuevos quedan aquí la próxima semana». sw asz-app-v7. Aprobado por Javier.
+
 ## 3 dic 2026, 19:20 — revisión completa contra el pedido de la Cata (aprobado por Javier tras ver capturas)
 - Dos relojes (lugar y Santiago) bajo el título. Día especial: «¡Feliz cumple, Laura!» en la portada el dom 14.
 - «Antes de salir» = trámites con fecha (ESTA, reserva Getty, sin gluten a la naviera, check-in crucero y LATAM, WhatsApp del seguro, pasaportes, licencia, abrir la app con internet); antes del viaje va arriba. «La maleta» como lista propia con contador.

@@ -158,7 +158,7 @@ const TAREAS=[
  ["sg","Avisar a Royal Caribbean que viajan con comida sin gluten (en el check-in en línea del crucero o con su asesora).","Antes del embarque, lun 8"],
  ["rcl","Check-in en línea del crucero en la app Royal Caribbean. Ahí también se elige la hora de llegada al terminal.","Antes del embarque, lun 8"],
  ["latam","Check-in en línea de LATAM y tarjetas de embarque en el celular.","Se abre 48 h antes · desde el miércoles 3"],
- ["seguro","Guardar en el celular el WhatsApp de Interassist: +54 9 11 6540-9429.","Antes de salir"],
+ ["seguro","Guardar en el celular el voucher y el WhatsApp del seguro de viaje (llegan la próxima semana).","Antes de salir"],
  ["pasaporte","Pasaportes de los cinco, vigentes.","Antes de salir"],
  ["licencia","Licencia de conducir y tarjeta de crédito de quien maneje la SUV.","Antes de salir"],
  ["app","Abrir esta app una vez con internet para que quede todo guardado.","Antes de salir"]];
@@ -201,18 +201,13 @@ const GASTOS={presupuesto:0,moneda:"USD",nota:"Lo que gastan aparte del paquete:
 const MONEDAS={lista:[["USD","Dólar"],["CLP","Peso chileno"],["MXN","Peso mexicano"]],tasas:{USD:1,CLP:1023,MXN:17.5},rapidos:[5,10,25,50,100]};
 const EMERGENCIAS=[
  ["911","Emergencias en EE. UU. y México","Policía, ambulancia y bomberos."],
- ["1-866-867-7037","Seguro Interassist desde EE. UU.","Avisar dentro de las 24 horas. Tengan a mano el número de voucher."],
- ["0-1800-283-3042","Seguro Interassist desde México",""],
- ["+54 9 11 6540-9429","Seguro Interassist por WhatsApp","","+5491165409429"],
  ["+56 9 7376 4358","Catalina Rozas","Su asesora de viaje","+56973764358"]];
-const EMERG_NOTA="Si no hay señal para llamar gratis, Interassist también atiende por cobrar: +54 11 5352-9130 o +54 11 5352-9131.";
+const EMERG_NOTA="Los teléfonos del seguro de viaje se suman aquí cuando lleguen los vouchers nuevos.";
 /* cajas propias de «Útil» */
 const UTIL_EXTRA=[
  ["u-inst","Instalar la app","phone",`<p class="note" style="margin-bottom:10px">Instalada en la pantalla de inicio se abre como una app y funciona sin internet.</p><div class="acts"><button class="btn" type="button" onclick="aszInst()">Ver cómo instalarla</button></div>`],
- ["u-seg","Seguro de viaje","sos",`<p class="note" style="margin-bottom:8px"><b>Interassist · INTER 60 Premium</b>, del 5 al 16 de febrero. Cobertura médica hasta USD 60.000.</p>
-  <ul class="list"><li>{{ic:sos}}<span>Vouchers: <b>Carlos 683501</b> · <b>Clemente 683502</b> · <b>Carla 683503</b> · <b>Amelia 683504</b> · <b>Laura 683505</b></span></li>
-  <li>{{ic:phone}}<span>Avisar <b>dentro de las 24 horas</b> de pasado algo: EE. UU. 1-866-867-7037 · México 0-1800-283-3042 · WhatsApp +54 9 11 6540-9429.</span></li>
-  <li>{{ic:euro}}<span>Medicamentos USD 2.000 · dental de urgencia USD 500 · demora de equipaje USD 400 · pérdida de equipaje USD 1.200 · vuelo demorado USD 200.</span></li></ul>`],
+ ["u-seg","Seguro de viaje","sos",`<p class="note" style="margin-bottom:8px"><b>Los seguros de viaje se están emitiendo de nuevo.</b> Los vouchers nuevos, con sus números y teléfonos, quedan aquí la próxima semana.</p>
+  <ul class="list"><li>{{ic:info}}<span>Mientras tanto, cualquier duda se la pueden hacer a Catalina por WhatsApp.</span></li></ul>`],
  ["u-bordo","Vida a bordo","boat",`<img src="fotos/promenade.jpg" alt="" style="width:100%;border-radius:6px;margin-bottom:10px" onerror="this.remove()">
   <p class="note" style="margin-bottom:8px"><b>Voyager of the Seas</b>, Royal Caribbean · «7 Night Cabo, Vallarta & Mazatlan» · del 8 al 15 de febrero.</p>
   <ul class="list"><li>{{ic:boat}}<span>Un barco de 15 cubiertas con un paseo de tiendas y cafés adentro: pista de patinaje sobre hielo, muro de escalada, toboganes de agua, cancha de básquetbol, minigolf y teatro con shows cada noche.</span></li>
