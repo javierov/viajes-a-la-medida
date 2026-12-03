@@ -6,6 +6,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0f2a3f">
 <title>¡A zarpar!</title>
+<meta name="description" content="La app del viaje de la familia Andonie Saez: Los Ángeles y crucero por México, febrero 2027. Plan, mapa y guías sin internet.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡A zarpar! · Su app de viaje">
+<meta property="og:description" content="Familia Andonie Saez · Los Ángeles y crucero por México, febrero 2027. Plan, mapa y guías sin internet. Toque para instalarla.">
+<meta property="og:url" content="https://viajes-a-la-medida.pages.dev/la-asz-q4n/">
+<meta property="og:image" content="https://viajes-a-la-medida.pages.dev/la-asz-q4n/fotos/app-wa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2268,5 +2278,92 @@ $("vfmt").textContent=ext==="webm"?"Este teléfono lo guarda en formato WebM: al
 vgo&&(vgo.onclick=crear);
 tx("v","readonly",s=>s.get("ultimo")).then(o=>{if(o&&o.blob)show(o)}).catch(()=>{});
 load()})();
+</script>
+<!-- Cómo instalar la app (Android / iPhone) -->
+<style>
+#inst{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center;background:rgb(8 20 32/.55);-webkit-tap-highlight-color:transparent}
+#inst[hidden]{display:none}
+#inst .ib{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fbf8f1;color:#0f2a3f;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgb(0 0 0/.3);font-family:DM,system-ui,sans-serif;padding-bottom:calc(16px + env(safe-area-inset-bottom));animation:instUp .28s ease-out}
+@keyframes instUp{from{transform:translateY(40px);opacity:0}}
+#inst .ih{position:relative;background:#0f2a3f;color:#fff;border-radius:22px 22px 0 0;padding:20px 56px 18px 20px;display:flex;gap:14px;align-items:center}
+#inst .ih img{width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 2px 8px rgb(0 0 0/.35)}
+#inst .ih small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:700}
+#inst .ih b{display:block;font-family:AB,"Archivo Black",sans-serif;font-weight:400;font-size:22px;line-height:1.1;margin-top:3px}
+#inst .ih b span{color:#f2b33d}
+#inst .ix{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgb(255 255 255/.14);color:#fff;display:grid;place-items:center;cursor:pointer}
+#inst .it{display:flex;gap:6px;margin:16px 18px 4px;background:#ece5d6;border-radius:999px;padding:4px}
+#inst .it button{flex:1;border:0;border-radius:999px;padding:10px 8px;font:700 15px DM,system-ui,sans-serif;background:transparent;color:#0f2a3f;cursor:pointer}
+#inst .it button[aria-selected="true"]{background:#0f2a3f;color:#fff}
+#inst .ip{padding:6px 18px 0}
+#inst .ip[hidden]{display:none}
+#inst .go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 6px;border:0;border-radius:14px;padding:15px;background:#f2b33d;color:#0f2a3f;font:700 17px DM,system-ui,sans-serif;cursor:pointer}
+#inst .go[hidden]{display:none}
+#inst ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:p}
+#inst li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed rgb(15 42 63/.18);font-size:15.5px;line-height:1.45}
+#inst li:last-child{border-bottom:0}
+#inst li:before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:#0b5ea8;color:#fff;font:400 15px AB,"Archivo Black",sans-serif;display:grid;place-items:center;margin-top:1px}
+#inst .k{display:inline-grid;place-items:center;vertical-align:-6px;min-width:26px;height:26px;padding:0 5px;border-radius:7px;background:#fff;border:1px solid rgb(15 42 63/.22);color:#0b5ea8;margin:0 2px}
+#inst .nb{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:#e7f0f8;color:#123a5a;font-size:14px;line-height:1.45}
+#inst .nb b{color:#0f2a3f}
+#inst .ok{margin:14px 18px 0;padding:12px 14px;border-radius:12px;background:#0f2a3f;color:#fff;font-size:14.5px;line-height:1.45;display:flex;gap:10px}
+#inst .ok svg{flex:none;color:#f2b33d;margin-top:2px}
+#inst .ia{display:flex;gap:10px;margin:14px 18px 0}
+#inst .ia button{flex:1;border-radius:12px;padding:13px 8px;font:700 15px DM,system-ui,sans-serif;cursor:pointer;border:1.5px solid #0f2a3f;background:transparent;color:#0f2a3f}
+#inst .ia button.p{background:#0b5ea8;border-color:#0b5ea8;color:#fff}
+#inst .done{padding:22px 18px 4px;text-align:center;font-size:16px;line-height:1.5}
+#inst .done[hidden]{display:none}
+</style>
+<div id="inst" hidden role="dialog" aria-modal="true" aria-labelledby="instT">
+ <div class="ib">
+  <div class="ih"><img src="icono-192.png" alt=""><div><small>Su app de viaje</small><b id="instT">Instale <span>¡A zarpar!</span> en su teléfono</b></div>
+   <button type="button" class="ix" id="instX" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="done" id="instDone" hidden><b>¡Listo! La app ya está instalada.</b><br>Búsquela en la pantalla de inicio con el icono de <b>¡A zarpar!</b></div>
+  <div id="instBody">
+  <div class="it" role="tablist"><button type="button" role="tab" id="itA" aria-selected="true">Android</button><button type="button" role="tab" id="itI" aria-selected="false">iPhone</button></div>
+  <div class="ip" id="ipA">
+   <button type="button" class="go" id="instGo" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar ahora</button>
+   <ol id="instStA">
+    <li><span>Abra este enlace en <b>Chrome</b>.</span></li>
+    <li><span>Toque el menú <span class="k"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> arriba a la derecha.</span></li>
+    <li><span>Elija <b>«Instalar aplicación»</b> o <b>«Agregar a la pantalla principal»</b>.</span></li>
+    <li><span>Confirme con <b>«Instalar»</b>. El icono de <b>¡A zarpar!</b> aparece en su pantalla de inicio.</span></li>
+   </ol>
+   <p class="nb"><b>¿Se abrió dentro de WhatsApp?</b> Toque <span class="k"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> y elija «Abrir en Chrome».<br><b>¿Usa Samsung Internet?</b> Toque <span class="k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span> abajo › «Añadir página a» › «Pantalla de inicio».</p>
+  </div>
+  <div class="ip" id="ipI" hidden>
+   <ol>
+    <li><span>Abra este enlace en <b>Safari</b>, el navegador del iPhone.</span></li>
+    <li><span>Toque <b>Compartir</b> <span class="k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg></span> en la barra de abajo. Si no lo ve, toque primero <span class="k"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></span>.</span></li>
+    <li><span>Baje en la lista y toque <b>«Agregar a inicio»</b> <span class="k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>.</span></li>
+    <li><span>Toque <b>«Agregar»</b> arriba a la derecha. El icono de <b>¡A zarpar!</b> aparece en su pantalla de inicio.</span></li>
+   </ol>
+   <p class="nb"><b>¿Se abrió dentro de WhatsApp?</b> Toque <span class="k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span> (abrir en Safari) y siga los pasos.</p>
+  </div>
+  <div class="ok"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg><span>Ábrala una vez con internet para que se guarde todo. Después funciona <b>sin conexión</b>, también en el barco y en modo avión.</span></div>
+  </div>
+  <div class="ia"><button type="button" id="instNo">Ahora no</button><button type="button" class="p" id="instYa">Ya la instalé</button></div>
+ </div>
+</div>
+<script>
+(function(){
+ const K="asz-inst",el=document.getElementById("inst"),q=id=>document.getElementById(id);
+ const ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),movil=ios||/Android|Mobile/i.test(ua);
+ const inst=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ let pr=null;
+ function tab(i){q("itA").setAttribute("aria-selected",!i);q("itI").setAttribute("aria-selected",!!i);q("ipA").hidden=!!i;q("ipI").hidden=!i}
+ function open(){const y=inst();q("instDone").hidden=!y;q("instBody").hidden=y;q("instNo").hidden=y;q("instYa").textContent=y?"Cerrar":"Ya la instalé";tab(ios?1:0);el.hidden=false}
+ function close(){el.hidden=true}
+ window.aszInst=open;
+ q("itA").onclick=()=>tab(0);q("itI").onclick=()=>tab(1);
+ q("instX").onclick=close;el.addEventListener("click",e=>{if(e.target===el)close()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!el.hidden)close()});
+ q("instNo").onclick=()=>{try{sessionStorage.setItem(K,"1")}catch(e){}close()};
+ q("instYa").onclick=()=>{try{localStorage.setItem(K,"1")}catch(e){}close()};
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();pr=e;q("instGo").hidden=false});
+ q("instGo").onclick=async()=>{if(!pr)return;pr.prompt();try{const r=await pr.userChoice;if(r&&r.outcome==="accepted"){try{localStorage.setItem(K,"1")}catch(e){}close()}}catch(e){}pr=null;q("instGo").hidden=true};
+ window.addEventListener("appinstalled",()=>{try{localStorage.setItem(K,"1")}catch(e){}close()});
+ let visto=false;try{visto=localStorage.getItem(K)||sessionStorage.getItem(K)}catch(e){}
+ if(/[?&#]instalar/.test(location.href)||(movil&&!inst()&&!visto))setTimeout(open,1200);
+})();
 </script>
 </body></html>

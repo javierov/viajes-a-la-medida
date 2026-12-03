@@ -2,6 +2,10 @@
 
 App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base) con el diseño «Álbum de viaje» y los colores «Mar Mediterráneo».
 
+## 3 dic 2026, 18:20
+- Vista previa del enlace para WhatsApp (fotos/app-wa.jpg: crucero, «¡A zarpar!», teléfono con la app y «Toca para instalarla»).
+- Instrucciones de instalación: salen solas al abrir el enlace en el teléfono (Android o iPhone según el equipo; en Chrome, botón «Instalar ahora»; ayuda si se abrió dentro de WhatsApp y para Samsung Internet). «Ahora no» / «Ya la instalé» / ✕. Caja «Instalar la app» en Útil. Con ?instalar en el enlace se abre siempre. sw asz-app-v3. Aprobado por Javier tras ver capturas.
+
 ## 3 dic 2026
 - Primera versión: portada con polaroids (Los Ángeles, Cabo, Vallarta), pase de abordar con cuenta atrás y timbres de las ciudades.
 - 11 días: vuelo del 5, Los Ángeles del 6 al 8, crucero (Cabo, Mazatlán, Puerto Vallarta, navegación y el cumpleaños del 14) y vuelta el 15.

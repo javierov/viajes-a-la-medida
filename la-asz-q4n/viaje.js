@@ -176,6 +176,7 @@ const EMERGENCIAS=[
 const EMERG_NOTA="Si no hay señal para llamar gratis, Interassist también atiende por cobrar: +54 11 5352-9130 o +54 11 5352-9131.";
 /* cajas propias de «Útil» */
 const UTIL_EXTRA=[
+ ["u-inst","Instalar la app","phone",`<p class="note" style="margin-bottom:10px">Instalada en la pantalla de inicio se abre como una app y funciona sin internet.</p><div class="acts"><button class="btn" type="button" onclick="aszInst()">Ver cómo instalarla</button></div>`],
  ["u-seg","Seguro de viaje","sos",`<p class="note" style="margin-bottom:8px"><b>Interassist · INTER 60 Premium</b>, del 5 al 16 de febrero. Cobertura médica hasta USD 60.000.</p>
   <ul class="list"><li>{{ic:sos}}<span>Vouchers: <b>Carlos 683501</b> · <b>Clemente 683502</b> · <b>Carla 683503</b> · <b>Amelia 683504</b> · <b>Laura 683505</b></span></li>
   <li>{{ic:phone}}<span>Avisar <b>dentro de las 24 horas</b> de pasado algo: EE. UU. 1-866-867-7037 · México 0-1800-283-3042 · WhatsApp +54 9 11 6540-9429.</span></li>
