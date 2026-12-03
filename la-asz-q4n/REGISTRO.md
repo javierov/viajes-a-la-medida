@@ -2,6 +2,9 @@
 
 App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base) con el diseño «Álbum de viaje» y los colores «Mar Mediterráneo».
 
+## 3 dic 2026, 18:45
+- Arreglo: al instalar salía el icono viejo (castillo) porque el teléfono lo tenía guardado en la copia sin conexión. Iconos y manifest con nombre nuevo (-v2) y sw.js pide manifest e iconos primero a la red. sw asz-app-v5.
+
 ## 3 dic 2026, 18:30
 - Icono propio: crucero frente al Arco de Cabo (Higgsfield, GPT Image 2.6, opción 1 elegida por Javier entre 4). icono.png, icono-192, apple-touch-icon y favicon-32. sw asz-app-v4.
 
