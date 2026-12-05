@@ -1516,7 +1516,7 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
 .gd{border-top:1px solid var(--line);padding:8px 0}.gd summary{cursor:pointer;list-style:none;font-size:15px}.gd summary::-webkit-details-marker{display:none}.gd summary::after{content:" +";color:var(--steel)}.gd[open] summary::after{content:" –"}.gd p{margin:8px 0 0;font-size:15px;line-height:1.55}
 /* ===== Portada con video del crucero (prueba, 6 dic) ===== */
 .alb-vid{position:absolute;left:0;right:0;top:0;height:var(--vidH,420px);overflow:hidden;pointer-events:none;z-index:0;background:#0f2a3f}
-.alb-vid .m{position:absolute;left:1%;top:calc(var(--vidH,420px)*-.13);width:150%;max-width:none;height:auto;aspect-ratio:1/1;object-fit:cover;transition:opacity .9s ease}
+.alb-vid .m{position:absolute;left:1%;top:calc(var(--vidH,420px)*-.13);width:150%;max-width:none;height:auto;aspect-ratio:1/1;object-fit:cover;transition:opacity 2.5s ease-in-out}
 .alb-vid .m.fuera{opacity:0}
 .alb-vid .pm{transition:none}
 .alb-vid::after{content:"";position:absolute;inset:0;background:
@@ -2642,7 +2642,7 @@ load()})();
   const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const im=document.createElement("img");im.className="m pm";im.alt="";im.src="fotos/portada.jpg";w.appendChild(im);
   if(!quieto){const v=document.createElement("video");v.className="m";v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.poster="fotos/portada.jpg";v.src="video/portada.mp4";
-   let fund=false;v.addEventListener("timeupdate",()=>{if(!fund&&v.duration&&v.currentTime>v.duration-1){fund=true;v.classList.add("fuera")}});
+   let fund=false;v.addEventListener("timeupdate",()=>{if(!fund&&v.duration&&v.currentTime>v.duration-2.6){fund=true;v.classList.add("fuera")}});
    v.addEventListener("ended",()=>{v.currentTime=0;v.play().catch(()=>{});requestAnimationFrame(()=>{v.style.transition="none";v.classList.remove("fuera");requestAnimationFrame(()=>{v.style.transition="";fund=false})})});
    v.addEventListener("error",()=>v.remove());w.appendChild(v);
    document.addEventListener("visibilitychange",()=>{if(document.hidden)v.pause();else v.play().catch(()=>{})});
