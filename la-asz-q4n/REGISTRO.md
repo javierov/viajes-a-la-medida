@@ -41,3 +41,7 @@ App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base)
 - Comer: lugares sin gluten del correo de la Cata. Útil: trayectos, reservas, gastos, conversor, seguro, vida a bordo, hotel, guía del Disney Hall, el Getty con adolescentes, emergencias y créditos.
 - Por confirmar: hora de embarque del lunes 8 y la reserva de vuelo de Carlos.
 - Falta: icono propio, audioguías con la voz de la Cata, dos relojes, costos del día, cerca de mí, lugares secretos, «¿Cómo te fue?».
+
+## 6 dic 2026, 00:45 — Portada con video del crucero (aprobada por Javier en la prueba la-asz-p5w)
+- Video detrás del título y los relojes (video/portada.mp4, 12,5 s, 1,6 MB; fotos/portada.jpg como imagen fija). Hecho con Grok Imagine Video 1.5 en VidoGrid (gratis), más azul y ralentizado 0,8×. Al terminar se funde con su primera imagen. «Reducir movimiento» o sin internet: imagen quieta.
+- CSS «Portada con video del crucero» antes del @media 350px y script al final del body. Polaroids 58 px más abajo. sw asz-app-v12 (+ fotos/portada.jpg).

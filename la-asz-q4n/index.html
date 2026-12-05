@@ -1513,6 +1513,20 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
 .alb-sellos button:active{transform:scale(1.08)}
 .alb-sellos p{flex-basis:100%;margin:0;text-align:center;font-size:12px;color:var(--soft)}
 .gd{border-top:1px solid var(--line);padding:8px 0}.gd summary{cursor:pointer;list-style:none;font-size:15px}.gd summary::-webkit-details-marker{display:none}.gd summary::after{content:" +";color:var(--steel)}.gd[open] summary::after{content:" –"}.gd p{margin:8px 0 0;font-size:15px;line-height:1.55}
+/* ===== Portada con video del crucero (prueba, 6 dic) ===== */
+.alb-vid{position:absolute;left:0;right:0;top:0;height:var(--vidH,420px);overflow:hidden;pointer-events:none;z-index:0;background:#0f2a3f}
+.alb-vid .m{position:absolute;left:1%;top:calc(var(--vidH,420px)*-.13);width:150%;max-width:none;height:auto;aspect-ratio:1/1;object-fit:cover;transition:opacity .9s ease}
+.alb-vid .m.fuera{opacity:0}
+.alb-vid .pm{transition:none}
+.alb-vid::after{content:"";position:absolute;inset:0;background:
+ linear-gradient(180deg,rgb(15 42 63/.6) 0%,rgb(15 42 63/.18) 24%,rgb(15 42 63/0) 42%,rgb(15 42 63/0) 70%,var(--alBand) 100%),
+ linear-gradient(90deg,rgb(15 42 63/.9) 0%,rgb(15 42 63/.5) 3%,rgb(15 42 63/.2) 45%,rgb(15 42 63/0) 62%)}
+.alb-band.convid>*:not(.alb-vid){position:relative;z-index:1}
+.alb-band.convid>.alb-sello{position:absolute;background:rgb(15 42 63/.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.alb-band.convid .alb-polas{margin-top:58px}
+.alb-band.convid .alb-k{text-shadow:0 1px 6px rgb(0 0 0/.45)}
+.alb-band.convid .alb-t{text-shadow:0 2px 14px rgb(5 20 35/.55)}
+.alb-band.convid #albrel,.alb-band.convid .alb-esp{text-shadow:0 1px 6px rgb(0 0 0/.55)}
 @media (max-width:350px){.alb-band{padding:14px 14px 42px}.alb-k{padding-right:84px}.alb-sello{width:74px;height:74px;font-size:10px}.alb-pase{margin:-28px 12px 0}}
 /* ===== funciones del pedido de Catalina (3 dic) ===== */
 .alb-k{white-space:nowrap;font-size:clamp(9.5px,2.9vw,11.5px);letter-spacing:.08em}
@@ -2616,6 +2630,27 @@ load()})();
   /* tiempo de uso (solo con la app en pantalla) */
   const MARKS=[1,5,15,30,60];let sec=0;
   setInterval(()=>{if(document.visibilityState!=="visible")return;sec+=5;const m=sec/60;if(MARKS.includes(m))ev("usó "+m+" min")},5000);
+})();
+</script>
+<script>
+/* Portada con video del crucero (prueba): video sutil detrás del título y los relojes; en el loop funde el final con la primera imagen */
+(function(){
+ function montar(){const b=document.querySelector(".alb-band");if(!b)return false;if(b.querySelector(".alb-vid"))return true;
+  const w=document.createElement("div");w.className="alb-vid";w.setAttribute("aria-hidden","true");
+  const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const im=document.createElement("img");im.className="m pm";im.alt="";im.src="fotos/portada.jpg";w.appendChild(im);
+  if(!quieto){const v=document.createElement("video");v.className="m";v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.poster="fotos/portada.jpg";v.src="video/portada.mp4";
+   let fund=false;v.addEventListener("timeupdate",()=>{if(!fund&&v.duration&&v.currentTime>v.duration-1){fund=true;v.classList.add("fuera")}});
+   v.addEventListener("ended",()=>{v.currentTime=0;v.play().catch(()=>{});requestAnimationFrame(()=>{v.style.transition="none";v.classList.remove("fuera");requestAnimationFrame(()=>{v.style.transition="";fund=false})})});
+   v.addEventListener("error",()=>v.remove());w.appendChild(v);
+   document.addEventListener("visibilitychange",()=>{if(document.hidden)v.pause();else v.play().catch(()=>{})});
+   v.play&&v.play().catch(()=>{})}
+  b.prepend(w);b.classList.add("convid");alto();return true}
+ function alto(){const b=document.querySelector(".alb-band.convid");if(!b)return;const po=b.querySelector(".alb-polas");
+  const h=po?po.offsetTop+Math.min(po.offsetHeight*.55,140):b.offsetHeight;b.style.setProperty("--vidH",Math.round(h)+"px")}
+ if(!montar()){const t=setInterval(()=>{if(montar())clearInterval(t)},150);setTimeout(()=>clearInterval(t),8000)}
+ addEventListener("resize",alto);addEventListener("load",alto);setTimeout(alto,600);setTimeout(alto,2000);
+ new MutationObserver(()=>{montar();alto()}).observe(document.getElementById("alb")||document.body,{childList:true,subtree:false});
 })();
 </script>
 </body></html>
