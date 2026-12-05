@@ -44,5 +44,5 @@ App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base)
 
 ## 6 dic 2026 — VERSIÓN DE PRUEBA (la-asz-p5w), solo para Javier
 - Copia de la-asz-q4n con portada de video: crucero en mar calmo (Grok Imagine Video 1.5 en VidoGrid, gratis), ralentizado a 0,8× (12,5 s, 1008 px, 1,6 MB), detrás del título y los relojes, con degradado azul marino para que se lea el texto. Al final del loop el video se funde con su primera imagen.
-- Sin estadísticas, noindex, caché propia «aszp-». Si «reducir movimiento» está activo: imagen quieta.
+- Sin estadísticas, noindex, caché propia «aszp-». 6 dic 00:30: cielo y mar más azules (eq + colorbalance), barco más arriba y a la derecha, polaroids 58 px más abajo. Si «reducir movimiento» está activo: imagen quieta.
 - Si Javier lo aprueba: llevar a la-asz-q4n (CSS «Portada con video», script al final, video/portada.mp4, fotos/portada.jpg y la línea en sw.js).
