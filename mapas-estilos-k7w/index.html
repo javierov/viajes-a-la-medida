@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Estilos de mapa para las apps</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0f2a44;--borde:#dfe6ee;--txt:#1d2b3a;--suave:#5d6b7a;--acento:#0b5fa8}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:#f3f6f9;color:var(--txt)}
+header{background:var(--azul);color:#fff;padding:22px 18px 18px}
+header h1{margin:0 0 6px;font-size:22px}
+header p{margin:0;opacity:.85;font-size:14px;line-height:1.45}
+.bar{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--borde);padding:10px 14px;display:flex;gap:8px;overflow-x:auto}
+.bar button{flex:none;border:1.5px solid var(--borde);background:#fff;border-radius:999px;padding:8px 14px;font:600 14px "DM Sans",sans-serif;color:var(--txt);cursor:pointer}
+.bar button.on{background:var(--acento);border-color:var(--acento);color:#fff}
+main{max-width:1200px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden}
+.card .m{height:300px}
+.card .t{padding:12px 14px 14px}
+.card h2{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--azul);color:#fff;font-size:13px}
+.card p{margin:0;color:var(--suave);font-size:13.5px;line-height:1.45}
+.tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#e8f4ea;color:#23683a}
+.tag.ojo{background:#fff4e0;color:#8a5a00}
+.pin{width:30px;height:30px;border-radius:50%;background:#8e1f6e;color:#fff;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center;font:700 13px "DM Sans",sans-serif}
+.pin.v{background:#1f7a52}
+.leaflet-container{font-family:"DM Sans",sans-serif}
+footer{text-align:center;color:var(--suave);font-size:12.5px;padding:8px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Elige el estilo del mapa</h1>
+  <p>El mismo lugar en cada estilo, con puntos como los de la app. Cambia de ciudad arriba. Cada mapa se mueve y se acerca con los dedos.</p>
+</header>
+<div class="bar" id="bar">
+  <button class="on" data-c="cabo">Cabo San Lucas</button>
+  <button data-c="pv">Puerto Vallarta</button>
+  <button data-c="la">Los Ángeles</button>
+  <button data-c="sm">Santa Mónica</button>
+</div>
+<main id="grid"></main>
+<footer>Mapas: © OpenStreetMap · © CARTO · Esri, Maxar, Earthstar Geographics, GEBCO · OpenTopoMap</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const K="cb1_5lus_1_77b479e0eed11222aa6451f6";
+const E="https://server.arcgisonline.com/ArcGIS/rest/services/";
+const esri=s=>E+s+"/MapServer/tile/{z}/{y}/{x}";
+const carto=s=>`https://basemaps.cartocdn.com/rastertiles/${s}/{z}/{x}/{y}@2x.png?key=${K}`;
+const ESTILOS=[
+ {t:"Satélite con nombres",d:"Foto real desde el aire: el mar turquesa, las playas y los cerros, con calles y nombres encima. Es el más vistoso para un crucero; en ciudad se leen menos las calles.",tag:"Gratis (Esri)",
+  L:[[esri("World_Imagery"),19],[esri("Reference/World_Transportation"),19],[esri("Reference/World_Boundaries_and_Places"),19]]},
+ {t:"Océano",d:"Pensado para mar: el océano azul con el relieve del fondo marino y la tierra en tonos suaves. Muy de viaje en barco; en ciudad tiene poco detalle de calles.",tag:"Gratis (Esri)",
+  L:[[esri("Ocean/World_Ocean_Base"),16],[esri("Ocean/World_Ocean_Reference"),16]]},
+ {t:"Clásico verde (OpenStreetMap)",d:"El mapa colaborativo más conocido: parques verdes, mar azul, calles de colores y mucho detalle (tiendas, hoteles). Algo más recargado.",tag:"Gratis con poco tráfico",ojo:1,
+  L:[["https://tile.openstreetmap.org/{z}/{x}/{y}.png",19]]},
+ {t:"Topográfico",d:"Colores naturales: verde en los cerros, relieve con sombras y mar azul. Elegante y con buena lectura de calles.",tag:"Gratis (Esri)",
+  L:[[esri("World_Topo_Map"),19]]},
+ {t:"Relieve de montaña",d:"Estilo de mapa de excursión, con curvas de nivel y relieve marcado. Bonito para naturaleza, menos para ciudad.",tag:"Gratis con poco tráfico",ojo:1,
+  L:[["https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",17]]},
+ {t:"Claro limpio",d:"Casi blanco y gris muy suave: los puntos de la app resaltan muchísimo. Sobrio y moderno, pero sin colores de paisaje.",tag:"Gratis (CARTO, tu clave)",
+  L:[[carto("light_all"),18]]},
+ {t:"Oscuro",d:"Fondo gris carbón con calles finas. Moderno y elegante, combina con el azul marino de la app; los puntos brillan. De día al sol se ve algo más oscuro.",tag:"Gratis (CARTO, tu clave)",
+  L:[[carto("dark_all"),18]]},
+ {t:"Satélite sin nombres",d:"Solo la foto aérea, limpia, sin letreros. Precioso para ver playas y el barco en el puerto; los nombres los dan los puntos de la app.",tag:"Gratis (Esri)",
+  L:[[esri("World_Imagery"),19]]},
+];
+const CIU={cabo:[[22.885,-109.905],14],pv:[[20.62,-105.235],14],la:[[34.06,-118.33],11],sm:[[34.012,-118.495],14]};
+const PUNTOS={cabo:[[22.8805,-109.9115,"3"],[22.8775,-109.8925,"2"],[22.889,-109.908,"★",1]],
+ pv:[[20.653,-105.243,"1"],[20.609,-105.235,"2"],[20.6145,-105.231,"★",1]],
+ la:[[34.0780,-118.4741,"★",1],[34.0696,-118.4004,"2"],[34.0553,-118.2498,"★",1],[34.0101,-118.4962,"3"]],
+ sm:[[34.0101,-118.4962,"1"],[34.0195,-118.4912,"2"],[34.0160,-118.4980,"★",1]]};
+const grid=document.getElementById("grid"),mapas=[];
+ESTILOS.forEach((e,i)=>{
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML=`<div class="m" id="m${i}"></div><div class="t"><h2><span class="n">${i+1}</span>${e.t}</h2><p>${e.d}</p><span class="tag${e.ojo?" ojo":""}">${e.tag}</span></div>`;
+  grid.appendChild(c);
+  const m=L.map("m"+i,{zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,attributionControl:false});
+  e.L.forEach(([u,mz])=>L.tileLayer(u,{maxZoom:19,maxNativeZoom:mz,subdomains:"abc",crossOrigin:true}).addTo(m));
+  m.capa=L.layerGroup().addTo(m);mapas.push(m);
+});
+function ir(k){
+  mapas.forEach(m=>{m.setView(CIU[k][0],CIU[k][1],{animate:false});m.capa.clearLayers();
+    PUNTOS[k].forEach(([a,b,t,v])=>L.marker([a,b],{icon:L.divIcon({className:"",html:`<div class="pin${v?" v":""}">${t}</div>`,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(m.capa));});
+  document.querySelectorAll("#bar button").forEach(b=>b.classList.toggle("on",b.dataset.c===k));
+}
+document.getElementById("bar").onclick=e=>{const b=e.target.closest("button");if(b)ir(b.dataset.c)};
+ir("cabo");
+</script>
+</body>
+</html>
