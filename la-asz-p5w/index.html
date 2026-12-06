@@ -1939,11 +1939,12 @@ function renderR(){const cs=MCITY?CI.filter(c=>R.some(r=>rCity(r)===c.n)).map(c=
   $("rlist").innerHTML=Object.entries(RT||{}).map(([k,[l,ic,im]])=>{const its=R.map((r,i)=>[r,i]).filter(([r])=>r[1]===k&&(!cs.length||rCity(r)===rcity));return its.length?`<div class="box blk"><h3 class="bh bhg" style="--g:url(fotos/${im})"><img class="bim${im.startsWith("ic-")?" bimi":""}" src="fotos/${im}" alt="">${esc(l)}</h3><ul class="res">${its.map(([[n,,pr,nt,q,zo],i])=>`<li><div class="rw2"><span><b>${esc(n)}</b><span class="ln"><span class="pr">${pr}</span><span>${esc(zo)}</span></span><small>${esc(nt)}</small>${R[i][6]!=null?`<span class="ln" style="margin-top:4px"><button type="button" class="lkb" data-pt="c${i}">Ver en el mapa</button></span>`:""}</span><a class="go" href="${map(q)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(n)} en Google Maps">${ico("pin",2)}</a></div></li>`).join("")}</ul></div>`:""}).join("")}
 $("rchips").onclick=e=>{const b=e.target.closest("[data-rc]");if(!b)return;rcity=b.dataset.rc;renderR()};
 
-/* ---------- mapa (Leaflet + Esri) ---------- */
+/* ---------- mapa (Leaflet + CARTO Voyager, 6 dic: el de Esri «parecía desierto») ---------- */
+const CKEY="cb1_5lus_1_77b479e0eed11222aa6451f6";const TILE=(z,x,y)=>`https://basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}@2x.png`+(CKEY?"?key="+CKEY:"");
 let LM=null,LG=null,mk="all",tilesOk=false,MK={};
 function initMap(){if(LM||!window.L)return;
   LM=L.map("mapw",{zoomControl:true,scrollWheelZoom:false,tap:true,dragging:!L.Browser.mobile,touchZoom:true});LM.attributionControl.setPrefix(false);
-  const tl=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:18,crossOrigin:true,attribution:"Esri · HERE · © OpenStreetMap"}).addTo(LM);
+  const tl=L.tileLayer(TILE("{z}","{x}","{y}"),{maxZoom:20,maxNativeZoom:18,crossOrigin:true,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(LM);
   tl.on("tileload",()=>{const o=$("mapoff");if(o)o.hidden=true;if(!tilesOk){tilesOk=true;$("mapw").classList.add("tiles")}});
   let popOpen=false;const offShow=()=>{const o=$("mapoff");if(!tilesOk&&o&&!popOpen)o.hidden=false};setTimeout(offShow,5000);
   LM.on("popupclose",()=>{popOpen=false;offShow()});LM.on("popupopen",()=>{popOpen=true;const o=$("mapoff");if(o)o.hidden=true});
@@ -2155,10 +2156,10 @@ setInterval(()=>{if(!$("s-viaje").hidden&&!SIM&&phase().p==="day")$("nowbox").in
 setInterval(()=>loadWx(),1800e3);
 
 /* calles guardadas de antemano para que el mapa sirva sin señal: CAJA (zoom 13 a 17) y el centro de cada ciudad (zoom 13 a 16) */
-function preTiles(){try{const VER=7;if(LS("tiles")===VER)return;const t=(la,lo,z)=>{const n=2**z,r=la*Math.PI/180;return[Math.floor((lo+180)/360*n),Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)]};
+function preTiles(){try{const VER=8;if(LS("tiles")===VER)return;const t=(la,lo,z)=>{const n=2**z,r=la*Math.PI/180;return[Math.floor((lo+180)/360*n),Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n)]};
   const box=[];if(CAJA&&CAJA.length){(Array.isArray(CAJA[0][0])?CAJA:[CAJA]).forEach(b=>box.push([b,17]))}
   if(MCITY)CI.forEach(c=>{if(c.ll&&!(c.caja===false))box.push([c.caja||[[c.ll[0]+.012,c.ll[1]-.018],[c.ll[0]-.012,c.ll[1]+.018]],16])});
-  const u=[],seen={};box.forEach(([b,zx])=>{for(let z=13;z<=zx;z++){const[a,bb]=t(b[0][0],b[0][1],z),[c,d]=t(b[1][0],b[1][1],z);for(let x=a;x<=c;x++)for(let y=bb;y<=d;y++){const s=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`;if(!seen[s]){seen[s]=1;u.push(s)}}}});
+  const u=[],seen={};box.forEach(([b,zx])=>{for(let z=13;z<=zx;z++){const[a,bb]=t(b[0][0],b[0][1],z),[c,d]=t(b[1][0],b[1][1],z);for(let x=a;x<=c;x++)for(let y=bb;y<=d;y++){const s=TILE(z,x,y);if(!seen[s]){seen[s]=1;u.push(s)}}}});
   let i=0,ok=0;const next=()=>{if(i>=u.length){if(ok>u.length*.9)SS("tiles",VER);return}fetch(u[i++],{mode:"cors"}).then(r=>{if(r.ok)ok++}).catch(()=>{}).finally(()=>setTimeout(next,150))};next()}catch(e){}}
 /* sin conexión: solo en la web publicada */
 if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostname)){try{navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{if(navigator.onLine)setTimeout(preTiles,4000)}).catch(()=>{})}catch(e){}}
