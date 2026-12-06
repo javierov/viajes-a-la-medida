@@ -49,3 +49,7 @@ App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base)
 - 00:50: sello «Los Ángeles 2027» en amarillo claro (#ffd970) sobre fondo azul más oscuro, para leerlo en pantallas menos brillantes.
 - 01:05: Javier eligió el LOOP SIN CORTE: video/portada-loop.mp4 (cámara que acompaña al barco, 7,5 s, 0,5 MB, v.loop=true, sin fundido) + fotos/portada-loop.jpg; video left −15 %. Se borró el video anterior. sw asz-app-v13.
 - 01:25: el loop empezaba justo antes del fundido interno (se veía al abrir la app). Reordenado para que empiece al principio del tramo y el fundido quede al final. sw asz-app-v14.
+
+## 6 dic 2026 — Mapa Mapbox Outdoors
+- Javier encontró el mapa de Esri «con cara de desierto». Del muestrario de estilos (mapas-estilos-k7w) eligió **Mapbox Outdoors**: mar azul, cerros verdes con relieve, parques y nombres claros. Probado primero en la-asz-p5w (Cabo y Los Ángeles) y aprobado por Javier.
+- Leaflet con Static Tiles API de Mapbox (outdoors-v12, 512 @2x, zoomOffset −1), clave «Apps de viaje» restringida a viajes-a-la-medida.pages.dev y javierov.github.io. Atribución © Mapbox · © OpenStreetMap. Mapas sin señal: preTiles VER=9 (zoom 12–16 de 512). sw asz-app-v15, caché de mapa «asz-mapa2» (borra la de Esri).
