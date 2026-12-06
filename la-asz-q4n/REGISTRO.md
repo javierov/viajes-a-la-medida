@@ -48,3 +48,4 @@ App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base)
 - 00:50: fundido del loop más lento y suave (2,5 s, empieza 2,6 s antes del final).
 - 00:50: sello «Los Ángeles 2027» en amarillo claro (#ffd970) sobre fondo azul más oscuro, para leerlo en pantallas menos brillantes.
 - 01:05: Javier eligió el LOOP SIN CORTE: video/portada-loop.mp4 (cámara que acompaña al barco, 7,5 s, 0,5 MB, v.loop=true, sin fundido) + fotos/portada-loop.jpg; video left −15 %. Se borró el video anterior. sw asz-app-v13.
+- 01:25: el loop empezaba justo antes del fundido interno (se veía al abrir la app). Reordenado para que empiece al principio del tramo y el fundido quede al final. sw asz-app-v14.
