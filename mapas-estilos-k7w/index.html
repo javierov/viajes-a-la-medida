@@ -45,7 +45,7 @@ footer{text-align:center;color:var(--suave);font-size:12.5px;padding:8px 16px 30
   <button data-c="sm">Santa Mónica</button>
 </div>
 <main id="grid"></main>
-<footer>Mapas: © OpenStreetMap · © CARTO · Esri, Maxar, Earthstar Geographics, GEBCO · OpenTopoMap</footer>
+<footer>Mapas: © OpenStreetMap · © CARTO · Esri, Maxar, Earthstar Geographics, GEBCO</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -57,13 +57,11 @@ const ESTILOS=[
  {t:"Satélite con nombres",d:"Foto real desde el aire: el mar turquesa, las playas y los cerros, con calles y nombres encima. Es el más vistoso para un crucero; en ciudad se leen menos las calles.",tag:"Gratis (Esri)",
   L:[[esri("World_Imagery"),19],[esri("Reference/World_Transportation"),19],[esri("Reference/World_Boundaries_and_Places"),19]]},
  {t:"Océano",d:"Pensado para mar: el océano azul con el relieve del fondo marino y la tierra en tonos suaves. Muy de viaje en barco; en ciudad tiene poco detalle de calles.",tag:"Gratis (Esri)",
-  L:[[esri("Ocean/World_Ocean_Base"),16],[esri("Ocean/World_Ocean_Reference"),16]]},
+  L:[[esri("Ocean/World_Ocean_Base"),13],[esri("Ocean/World_Ocean_Reference"),13]]},
  {t:"Clásico verde (OpenStreetMap)",d:"El mapa colaborativo más conocido: parques verdes, mar azul, calles de colores y mucho detalle (tiendas, hoteles). Algo más recargado.",tag:"Gratis con poco tráfico",ojo:1,
   L:[["https://tile.openstreetmap.org/{z}/{x}/{y}.png",19]]},
  {t:"Topográfico",d:"Colores naturales: verde en los cerros, relieve con sombras y mar azul. Elegante y con buena lectura de calles.",tag:"Gratis (Esri)",
   L:[[esri("World_Topo_Map"),19]]},
- {t:"Relieve de montaña",d:"Estilo de mapa de excursión, con curvas de nivel y relieve marcado. Bonito para naturaleza, menos para ciudad.",tag:"Gratis con poco tráfico",ojo:1,
-  L:[["https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",17]]},
  {t:"Claro limpio",d:"Casi blanco y gris muy suave: los puntos de la app resaltan muchísimo. Sobrio y moderno, pero sin colores de paisaje.",tag:"Gratis (CARTO, tu clave)",
   L:[[carto("light_all"),18]]},
  {t:"Oscuro",d:"Fondo gris carbón con calles finas. Moderno y elegante, combina con el azul marino de la app; los puntos brillan. De día al sol se ve algo más oscuro.",tag:"Gratis (CARTO, tu clave)",
