@@ -1621,6 +1621,12 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
 <section id="s-fotos" hidden>
   <div class="ptl"><h1>Mis fotos</h1><p id="fintro">Agrega las fotos que sacaste en la escapada. Se ordenan solas por la hora y quedan guardadas solo en este teléfono.</p></div>
   <div class="pad">
+    <div class="box blk" id="fpriv"><h3 class="bh"><span class="bi">🔒</span>Sus fotos son privadas</h3>
+      <ul class="list"><li><span>No se suben a internet: la app no tiene servidor ni cuenta donde guardarlas. Quedan solo en este teléfono, dentro del navegador.</span></li>
+      <li><span>Nadie más las ve: ni el resto de la familia, ni Catalina, ni quien hizo la app.</span></li>
+      <li><span><b>Compruébenlo:</b> pongan el teléfono en modo avión y agreguen una foto. Funciona igual, porque no usa internet.</span></li>
+      <li><span>Solo salen del teléfono si ustedes comparten el video con el botón «Compartir».</span></li>
+      <li><span>Si borran la app o los datos del navegador, se borran también de aquí. Las originales siguen en la galería del teléfono.</span></li></ul></div>
     <div class="box blk" id="album"><h3 class="bh"><img class="bic" src="fotos/ic-lago.webp" alt="">Álbum de la escapada</h3>
       <input type="file" id="fin" accept="image/*" multiple hidden>
       <div class="facts"><button type="button" class="btn" id="fadd">📷 Agregar fotos</button><span id="fcnt"></span></div>
@@ -2199,7 +2205,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
    const done=LS("maleta")||{},tot=M2.reduce((a,g)=>a+g[1].length,0),ok=M2.reduce((a,g)=>a+g[1].filter(i=>done[i[0]]).length,0);
    $("malist").innerHTML=`<p class="mlcnt">${ok} de ${tot} listos</p>`+M2.map(([g,it])=>`<p class="mlg">${esc(g)}</p>`+it.map(([k2,tx])=>`<label class="chk"><input type="checkbox" data-m="${k2}"${done[k2]?" checked":""}><span>${esc(tx)}</span></label>`).join("")).join("")}
  $("malist").addEventListener("change",e=>{const c=e.target.closest("[data-m]");if(!c)return;const d=LS("maleta")||{};d[c.dataset.m]=c.checked;SS("maleta",d);maleta()});
- function ordenAntes(){const f=phase(),pad2=$("wxbox").parentNode,a=$("antes"),m=$("maleta");if(f.p==="before"){pad2.insertBefore(m,$("wxbox"));pad2.insertBefore(a,m)}else{const vb=$("viajebox");vb.after(a);a.after(m)}}
+ function ordenAntes(){const f=phase(),pad2=$("wxbox").parentNode,a=$("antes"),m=$("maleta");if(f.p==="before"){const h2=$("planh").closest("h2");h2.before(a);a.after(m)}else if(f.p==="day"&&f.x.i===0){const vb=$("viajebox");vb.after(a);a.after(m)}else{a.hidden=true;m.hidden=true}}/* «Antes de salir» y la maleta: antes del viaje arriba, una vez; en el viaje solo el primer día */
 
  /* --- costos aproximados del día --- */
  function costos(x){const el=$("costbox");if(!el)return;const L=(X.COSTOS||{})[x.f];
@@ -2294,7 +2300,15 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
  /* engancha todo al dibujar la portada y cada día */
  const _rd=renderDay;renderDay=function(k){_rd(k);const x=DIAS[DSEL];costos(x);secreto(x);lluvia(x);audStops();
    document.querySelectorAll("#route .stp").forEach(a=>{const i=+a.id.slice(2);if(ST[i]&&ST[i].vuelta)a.classList.add("vb-stp")})};
- const _rh=renderHome;renderHome=function(){_rh();tareas();maleta();ordenAntes();opCard();pinta();lluvia(DIAS[DSEL]);carPanel()};
+ /* rincones solo de la ciudad del día (y solo en RIN_DIAS si viene); el auto solo en AUTO_DIAS */
+ function porDia(){const x=DIAS[DSEL],ok=!X.RIN_DIAS||X.RIN_DIAS.includes(x.f);let cur="",vis=0;
+   document.querySelectorAll("#rincones>li").forEach(li=>{if(li.classList.contains("rch")){cur=li.textContent.trim();return}
+     const on=ok&&(!MCITY||cur===x.c);li.hidden=!on;if(on)vis++});
+   document.querySelectorAll("#rincones>li.rch").forEach(li=>{let n=li.nextElementSibling,v=false;while(n&&!n.classList.contains("rch")){if(!n.hidden)v=true;n=n.nextElementSibling}li.hidden=!v});
+   if(RN&&RN.length){$("rinh").hidden=!vis;$("rinbox").hidden=!vis}
+   if(X.AUTO_DIAS&&TREN&&TREN.length)$("viajebox").hidden=!X.AUTO_DIAS.includes(x.f)}
+ const _rh=renderHome;renderHome=function(){_rh();tareas();maleta();ordenAntes();opCard();pinta();lluvia(DIAS[DSEL]);carPanel();porDia()};
+ const _rdy=renderDay;renderDay=function(k){_rdy(k);porDia()};
  renderHome();setInterval(()=>{if(!$("s-viaje").hidden){pinta();opCard()}},60000);
 }
 
