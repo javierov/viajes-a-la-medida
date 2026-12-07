@@ -47,7 +47,7 @@ const DIAS=[
    tip:"Lleven en el bolso de mano la muda de ropa, el traje de baño y los snacks sin gluten: las maletas grandes quedan guardadas en el hotel hasta las 15:00–16:00.",dur:""},
   {h:"23:55",m:1435,n:"Vuelo LA 602 a Los Ángeles",ic:"plane",la:null,lo:null,q:"",
    t:"Vuelo directo de LATAM, 11 h 20 min. Llegan a Los Ángeles el sábado 6 a las 06:15.",
-   tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). El pasaje de Carlos va en otra reserva.",dur:"11 h 20 min"}]},
+   tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO (asiento por elegir).",dur:"11 h 20 min"}]},
  {f:"2027-02-06",c:"Los Ángeles",t:"Llegada, descanso y playa",w:"Sin mover la SUV",st:[
   {h:"06:15",m:375,n:"Llegada a LAX y retiro de la SUV",ic:"plane",la:33.9416,lo:-118.4085,q:"Avis LAX 9217 Airport Blvd Los Angeles",
    t:"06:15 – 08:30: Aterrizaje en LAX, migración, maletas y retiro de la SUV en Avis.",
@@ -133,7 +133,7 @@ const DIAS=[
    t:"Traslado privado del terminal de cruceros directo al aeropuerto de Los Ángeles.",dur:"45 min"},
   {h:"13:55",m:835,n:"Vuelo LA 603 a Santiago",ic:"plane",la:33.9416,lo:-118.4085,q:"Los Angeles International Airport",
    t:"Vuelo directo de LATAM, 10 h 40 min. Aterrizan en Santiago el martes 16 a las 05:35.",
-   tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). El pasaje de Carlos va en otra reserva.",dur:"10 h 40 min"}]}];
+   tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO (asiento por elegir).",dur:"10 h 40 min"}]}];
 /* rincones: nombre, nota, ciudad, lat, lon, búsqueda */
 const RN=[
  ["Cactus Garden del Getty","En la terraza sur, con vista directa al océano Pacífico y al centro de Los Ángeles.","Los Ángeles",34.0770,-118.4746,"Getty Center Cactus Garden"],
@@ -182,17 +182,17 @@ const MALETA=[
 const TREN=[["car","<b>SUV Premium</b>: Ford Expedition Max o similar. 7 asientos, 4 puertas, 3 maletas grandes y 4 chicas, automática, aire acondicionado y cámara de retroceso."],["pin","<b>Retiro</b>: Avis del aeropuerto LAX, el sábado 6 al llegar."],["pin","<b>Entrega</b>: Avis Downtown Long Beach (249 E Ocean Blvd), el lunes 8 por la mañana."],["ticket","<b>En Santa Mónica</b>: Civic Center Parking Structure (333 Civic Center Dr, a 3 min a pie del hotel). USD 5 por día sábado y domingo, USD 14 el lunes. Solo tarjeta; dejar la SUV sin bolsos ni maletas a la vista."],["info","<b>Estacionamientos del domingo</b>: Getty USD 25 · Beverly Hills, 241 N. Cañon Dr, 2 horas gratis · Hollywood, Ovation Hollywood · Disney Hall, subsuelo por 2nd St, USD 10."]];
 /* ---- módulos de vacaciones ---- */
 const TRAYECTOS=[
- {f:"2027-02-05",de:"Santiago",a:"Los Ángeles",cod:["SCL","LAX"],tipo:"avion",sale:"23:55",llega:"06:15 (sáb 6)",num:"LA 602",live:"LAN602",emp:"LATAM",dur:"11 h 20 min",tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). El pasaje de Carlos va en otra reserva. Tarifa Economy Light."},
+ {f:"2027-02-05",de:"Santiago",a:"Los Ángeles",cod:["SCL","LAX"],tipo:"avion",sale:"23:55",llega:"06:15 (sáb 6)",num:"LA 602",live:"LAN602",emp:"LATAM",dur:"11 h 20 min",tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO (asiento por elegir). Tarifa Economy Light."},
  {f:"2027-02-06",de:"LAX",a:"Santa Mónica",tipo:"coche",sale:"08:30",emp:"SUV de Avis",dur:"unos 30 min"},
  {f:"2027-02-08",de:"Santa Mónica",a:"Long Beach",tipo:"coche",sale:"09:30",est:"I-405 Sur hasta Avis Downtown Long Beach",dur:"1 h"},
  {f:"2027-02-08",de:"Long Beach",a:"Terminal de cruceros",tipo:"coche",sale:"10:30",emp:"UberXL / Lyft XL",dur:"20–25 min",tip:"Por el rodeo del puente Vincent Thomas, hasta el Los Angeles World Cruise Center (100 Swinford St, San Pedro)."},
  {f:"2027-02-08",de:"Los Ángeles",a:"Crucero por México",tipo:"barco",sale:"16:00",num:"Voyager of the Seas",emp:"Royal Caribbean",dur:"7 noches",tip:"Hora de embarque: por confirmar con la naviera."},
  {f:"2027-02-15",de:"Crucero",a:"Los Ángeles",tipo:"barco",llega:"07:00",emp:"Royal Caribbean"},
  {f:"2027-02-15",de:"Terminal de cruceros",a:"Aeropuerto LAX",tipo:"coche",emp:"Traslado privado",tip:"Del terminal de cruceros directo al aeropuerto."},
- {f:"2027-02-15",de:"Los Ángeles",a:"Santiago",cod:["LAX","SCL"],tipo:"avion",sale:"13:55",llega:"05:35 (mar 16)",num:"LA 603",live:"LAN603",emp:"LATAM",dur:"10 h 40 min",tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). El pasaje de Carlos va en otra reserva."}];
+ {f:"2027-02-15",de:"Los Ángeles",a:"Santiago",cod:["LAX","SCL"],tipo:"avion",sale:"13:55",llega:"05:35 (mar 16)",num:"LA 603",live:"LAN603",emp:"LATAM",dur:"10 h 40 min",tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO (asiento por elegir)."}];
 const RESERVAS={grupos:{vuelo:["Vuelos","plane"],aloj:["Hotel y crucero","bed"],auto:["Auto","car"],ent:["Entradas","ticket"]},lista:[
- ["vu-ida","vuelo","LA 602 Santiago → Los Ángeles · vie 5","Reserva IPNVJX",""],
- ["vu-vue","vuelo","LA 603 Los Ángeles → Santiago · lun 15","Reserva IPNVJX",""],
+ ["vu-ida","vuelo","LA 602 Santiago → Los Ángeles · vie 5","Reserva IPNVJX · Carlos: INJSCO",""],
+ ["vu-vue","vuelo","LA 603 Los Ángeles → Santiago · lun 15","Reserva IPNVJX · Carlos: INJSCO",""],
  ["ho-sbn","aloj","Sandbourne Santa Monica · 6–8 feb","Dos habitaciones, sin desayuno",""],
  ["cr-voy","aloj","Voyager of the Seas · 8–15 feb","Camarote vista al mar (cat. YO) y camarote espacioso (cat. 3M, cubierta 8)",""],
  ["au-avs","auto","SUV Avis · 6–8 feb","Retiro LAX, entrega Long Beach",""],
@@ -273,5 +273,7 @@ const LLUVIA_DIA={
 const AUDIOS=[{id:"getty",n:"Getty Center",src:"audio/aud-getty.mp3",ok:false,stop:"The Getty Center"},{id:"wdch",n:"Walt Disney Concert Hall",src:"audio/aud-wdch.mp3",ok:false,stop:"Walt Disney Concert Hall"}];
 /* «¿Cómo les fue?»: aparece el último día desde las 12:00 y después del viaje; se manda por WhatsApp a Catalina */
 const OPINION={desde:"2027-02-15",hora:720,wa:"56973764358",quien:"Catalina",usos:["El plan día a día","«Hoy»","El mapa","Comer sin gluten","Las guías","El auto","Vida a bordo","Los puertos","Gastos y conversor","Fotos y video"]};
-return {ESPECIAL,RELOJ,COSTOS,SECRETOS,LLUVIA_DIA,AUDIOS,OPINION,MALETA,APP,STATS,DISENO,ESTILO,PORTADA,T,TRANSPORTE,ANF,CAJA,NOMBRE,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TREN,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS,EMERG_NOTA,UTIL_EXTRA};
+const AUTO_DIAS=["2027-02-06","2027-02-07","2027-02-08"];   /* días con la SUV */
+const RIN_DIAS=["2027-02-06","2027-02-07","2027-02-08"];    /* días con tiempo para los rincones */
+return {AUTO_DIAS,RIN_DIAS,ESPECIAL,RELOJ,COSTOS,SECRETOS,LLUVIA_DIA,AUDIOS,OPINION,MALETA,APP,STATS,DISENO,ESTILO,PORTADA,T,TRANSPORTE,ANF,CAJA,NOMBRE,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TREN,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS,EMERG_NOTA,UTIL_EXTRA};
 })();
