@@ -2233,7 +2233,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
 
  /* --- Útil: audioguías, cerca de mí y «¿Cómo les fue?» --- */
  function boxH(id,t,ic,h){return `<div class="box blk" id="${id}"><h3 class="bh"><span class="bi">${ico(ic,2)}</span>${t}</h3>${h}</div>`}
- function audHTML(){return (X.AUDIOS||[]).map(a=>`<div class="aud"><b>${esc(a.n)}</b>${a.ok?`<audio controls preload="none" src="${esc(a.src)}"></audio>`:`<p class="note" style="margin:0">${esc(X.OPINION?X.OPINION.quien:"Su asesora")} está grabando esta audioguía con su voz. Aparece aquí en cuanto llegue y se escucha sin internet.</p>`}</div>`).join("")+`<p class="note" style="margin-top:10px">Con audífonos, mientras recorren el lugar.</p>`}
+ function audHTML(){return (X.AUDIOS||[]).map(a=>`<div class="aud"><b>${esc(a.n)}</b>${a.ok?`<audio controls preload="none" src="${esc(a.src)}"></audio>`:`<p class="note" style="margin:0">Estamos preparando esta audioguía. Aparece aquí en cuanto esté lista y se escucha sin internet.</p>`}</div>`).join("")+`<p class="note" style="margin-top:10px">Con audífonos, mientras recorren el lugar.</p>`}
  const CER=[["pharmacy","Farmacia","cross"],["toilets","Baño","wc"],["atm","Cajero","atm"],["cafe","Café","coffee"]];
  function cerHTML(){return `<p class="note">Lo más cercano a donde están, con metros y minutos a pie. Necesita internet y el GPS.</p><div class="cer-b">${CER.map(([k,t,i])=>`<button type="button" data-cer="${k}" aria-pressed="false">${ico(i,2)}${t}</button>`).join("")}</div><div id="cerres" aria-live="polite"></div>`}
  function opHTML(){const O=X.OPINION;return `<div class="op"><p class="note">Cuéntenle a ${esc(O.quien)} cómo estuvo: le llega por WhatsApp.</p>
