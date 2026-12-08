@@ -2205,7 +2205,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
    const done=LS("maleta")||{},tot=M2.reduce((a,g)=>a+g[1].length,0),ok=M2.reduce((a,g)=>a+g[1].filter(i=>done[i[0]]).length,0);
    $("malist").innerHTML=`<p class="mlcnt">${ok} de ${tot} listos</p>`+M2.map(([g,it])=>`<p class="mlg">${esc(g)}</p>`+it.map(([k2,tx])=>`<label class="chk"><input type="checkbox" data-m="${k2}"${done[k2]?" checked":""}><span>${esc(tx)}</span></label>`).join("")).join("")}
  $("malist").addEventListener("change",e=>{const c=e.target.closest("[data-m]");if(!c)return;const d=LS("maleta")||{};d[c.dataset.m]=c.checked;SS("maleta",d);maleta()});
- function ordenAntes(){const f=phase(),pad2=$("wxbox").parentNode,a=$("antes"),m=$("maleta");if(f.p==="before"){const h2=$("planh").closest("h2");h2.before(a);a.after(m)}else if(f.p==="day"&&f.x.i===0){const vb=$("viajebox");vb.after(a);a.after(m)}else{a.hidden=true;m.hidden=true}}/* «Antes de salir» y la maleta: antes del viaje arriba, una vez; en el viaje solo el primer día */
+ function ordenAntes(){const f=phase(),a=$("antes"),m=$("maleta");if(DSEL!==0){a.hidden=true;m.hidden=true;return}a.hidden=!(TAREAS&&TAREAS.length);m.hidden=!(X.MALETA&&X.MALETA.length);if(f.p==="day"&&f.x.i===0)$("viajebox").after(a);else $("planh").closest("h2").before(a);a.after(m)}/* «Antes de salir» y la maleta: solo con el primer día elegido (viernes 5), antes y durante el viaje */
 
  /* --- costos aproximados del día --- */
  function costos(x){const el=$("costbox");if(!el)return;const L=(X.COSTOS||{})[x.f];
@@ -2308,7 +2308,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
    if(RN&&RN.length){$("rinh").hidden=!vis;$("rinbox").hidden=!vis}
    if(X.AUTO_DIAS&&TREN&&TREN.length)$("viajebox").hidden=!X.AUTO_DIAS.includes(x.f)}
  const _rh=renderHome;renderHome=function(){_rh();tareas();maleta();ordenAntes();opCard();pinta();lluvia(DIAS[DSEL]);carPanel();porDia()};
- const _rdy=renderDay;renderDay=function(k){_rdy(k);porDia()};
+ const _rdy=renderDay;renderDay=function(k){_rdy(k);porDia();ordenAntes()};
  renderHome();setInterval(()=>{if(!$("s-viaje").hidden){pinta();opCard()}},60000);
 }
 
