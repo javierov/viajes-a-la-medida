@@ -270,7 +270,7 @@ const LLUVIA_DIA={
  "2027-02-14":"A bordo todo sigue: el paseo de tiendas y cafés, el teatro y Studio B son bajo techo.",
  "2027-02-15":"Traslado y vuelo: no cambia nada."};
 /* audioguías con la voz de Catalina: cuando llegue la grabación, se pone el archivo y ok:true */
-const AUDIOS=[{id:"getty",n:"Getty Center",src:"audio/aud-getty.mp3",ok:false,stop:"The Getty Center"},{id:"wdch",n:"Walt Disney Concert Hall",src:"audio/aud-wdch.mp3",ok:false,stop:"Walt Disney Concert Hall"}];
+const AUDIOS=[{id:"getty",n:"Getty Center",src:"audio/aud-getty.mp3",ok:true,stop:"The Getty Center",pistas:[{t:"Bienvenida al Getty Center",s:0.0},{t:"El viaje en tranvía elevado",s:13.9},{t:"Fotos y arquitectura moderna",s:29.1},{t:"Obras mundialmente famosas",s:54.8},{t:"Fotografía contemporánea",s:68.4},{t:"Audioguías temáticas",s:82.0},{t:"Tiendas con diseño",s:97.1},{t:"Dato clave para su visita",s:111.5}]},{id:"wdch",n:"Walt Disney Concert Hall",src:"audio/aud-wdch.mp3",ok:true,stop:"Walt Disney Concert Hall",pistas:[{t:"El origen y el regalo de Lillian Disney",s:0.0},{t:"Las velas de acero inoxidable",s:30.1},{t:"El Gran Vestíbulo",s:76.9}]}];
 /* «¿Cómo les fue?»: aparece el último día desde las 12:00 y después del viaje; se manda por WhatsApp a Catalina */
 const OPINION={desde:"2027-02-15",hora:720,wa:"56973764358",quien:"Catalina",usos:["El plan día a día","«Hoy»","El mapa","Comer sin gluten","Las guías","El auto","Vida a bordo","Los puertos","Gastos y conversor","Fotos y video"]};
 const AUTO_DIAS=["2027-02-06","2027-02-07","2027-02-08"];   /* días con la SUV */
