@@ -53,3 +53,6 @@ App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base)
 ## 6 dic 2026 — Mapa Mapbox Outdoors
 - Javier encontró el mapa de Esri «con cara de desierto». Del muestrario de estilos (mapas-estilos-k7w) eligió **Mapbox Outdoors**: mar azul, cerros verdes con relieve, parques y nombres claros. Probado primero en la-asz-p5w (Cabo y Los Ángeles) y aprobado por Javier.
 - Leaflet con Static Tiles API de Mapbox (outdoors-v12, 512 @2x, zoomOffset −1), clave «Apps de viaje» restringida a viajes-a-la-medida.pages.dev y javierov.github.io. Atribución © Mapbox · © OpenStreetMap. Mapas sin señal: preTiles VER=9 (zoom 12–16 de 512). sw asz-app-v15, caché de mapa «asz-mapa2» (borra la de Esri).
+
+## 9 dic 2026, 04:45 — Crédito de fotos al final de Útil (aprobado por Javier tras ver captura)
+- «Créditos de las fotos» deja de ser caja: ahora es una línea pequeña y plegada «Crédito fotos» al final de Útil, debajo de Emergencias, y ya no sale en los botones de arriba. Real sw asz-app-v23, prueba aszp-app-v12. Probado a 375×812: abre y cierra.
