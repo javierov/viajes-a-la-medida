@@ -543,7 +543,7 @@ button.ft{font:inherit}
 .sc .smap{margin-top:auto;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--steel)}
 .sc.sjust{animation:sjust .7s ease}@keyframes sjust{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}}
 #nav button{letter-spacing:.01em!important}@media (max-width:420px){#nav button{letter-spacing:0!important;font-size:10px!important}}@media (max-width:345px){#nav button{font-size:9.2px!important}}
-.scred{margin-top:16px;font-size:13px}.scred summary{cursor:pointer;color:var(--mute);font-weight:600}.scred p{margin-top:6px;font-size:12.5px}
+.ucred{margin:4px 2px 18px;font-size:12px}.ucred summary{font-weight:500;font-size:12px}.ucred p{font-size:12px;line-height:1.45}.scred{margin-top:16px;font-size:13px}.scred summary{cursor:pointer;color:var(--mute);font-weight:600}.scred p{margin-top:6px;font-size:12.5px}
 </style>
 <style>/* Leaflet 1.9.4 — BSD-2-Clause, © Volodymyr Agafonkin */
 /* required styles */
@@ -2247,7 +2247,9 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
  const _ru=renderUtil;renderUtil=function(){_ru();const ub=$("utilbox"),sos=$("u-sos"),add=[];
    add.push(["u-cer","Cerca de mí","pin",cerHTML()]);if((X.AUDIOS||[]).length)add.push(["u-aud","Audioguías","head",audHTML()]);if(X.OPINION&&opVisible())add.push(["u-op","¿Cómo les fue?","star",opHTML()]);
    add.forEach(([id,t,ic,h])=>{const d=document.createElement("div");d.innerHTML=boxH(id,t,ic,h);const n=d.firstChild;if(id==="u-op")ub.prepend(n);else if(sos)ub.insertBefore(n,sos);else ub.appendChild(n)});
-   const ch=$("uchips");ch.hidden=false;ch.innerHTML=[...ub.children].map(b=>`<button type="button" data-uj="${b.id}">${esc(b.querySelector(".bh").textContent)}</button>`).join("")};
+   /* créditos de las fotos: pequeño y plegado, al final de todo */
+   const cr=$("u-cred");if(cr){const p=cr.querySelector(".note"),d=document.createElement("details");d.className="scred ucred";d.id="u-cred";d.innerHTML="<summary>Crédito fotos</summary>";if(p)d.appendChild(p);cr.remove();ub.appendChild(d)}
+   const ch=$("uchips");ch.hidden=false;ch.innerHTML=[...ub.children].filter(b=>b.querySelector(".bh")).map(b=>`<button type="button" data-uj="${b.id}">${esc(b.querySelector(".bh").textContent)}</button>`).join("")};
  renderUtil();
  /* cerca de mí: OpenStreetMap (Overpass) alrededor del GPS */
  const dist=(a,b,c,d)=>{const R=6371e3,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
