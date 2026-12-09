@@ -544,7 +544,7 @@ button.ft{font:inherit}
 .sc .smap{margin-top:auto;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--steel)}
 .sc.sjust{animation:sjust .7s ease}@keyframes sjust{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}}
 #nav button{letter-spacing:.01em!important}@media (max-width:420px){#nav button{letter-spacing:0!important;font-size:10px!important}}@media (max-width:345px){#nav button{font-size:9.2px!important}}
-.ucred{margin:4px 2px 18px;font-size:12px}.ucred summary{font-weight:500;font-size:12px}.ucred p{font-size:12px;line-height:1.45}.scred{margin-top:16px;font-size:13px}.scred summary{cursor:pointer;color:var(--mute);font-weight:600}.scred p{margin-top:6px;font-size:12.5px}
+.ucred{margin:4px 2px 18px;font-size:12px}.ucred summary{font-weight:500;font-size:12px}.ucred p{font-size:12px;line-height:1.45}.navt{display:inline-block;white-space:nowrap;transform-origin:50% 50%}.scred{margin-top:16px;font-size:13px}.scred summary{cursor:pointer;color:var(--mute);font-weight:600}.scred p{margin-top:6px;font-size:12.5px}
 
 </style>
 <style>/* Leaflet 1.9.4 — BSD-2-Clause, © Volodymyr Agafonkin */
@@ -1622,16 +1622,18 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
 <section id="s-fotos" hidden>
   <div class="ptl"><h1>Mis fotos</h1><p id="fintro">Agrega las fotos que sacaste en la escapada. Se ordenan solas por la hora y quedan guardadas solo en este teléfono.</p></div>
   <div class="pad">
-    <details class="box blk fpriv" id="fpriv"><summary class="bh"><span class="bi">🔒</span>Sus fotos son privadas</summary>
+    <details class="box blk fpriv" id="fpriv"><summary class="bh"><span class="bi">🔒</span>Las fotos se quedan en este teléfono</summary>
+      <p>El álbum usa solo las fotos que eligen de la galería de este teléfono.</p>
+      <p>Cada teléfono con la app tiene su propio álbum. Si los dos la instalan, cada uno ve solo las fotos de su propia galería; no se juntan ni se ven de un teléfono a otro.</p>
       <p>Las fotos no se suben a internet y nadie más las ve.</p>
-      <p>Solo salen del teléfono si ustedes comparten el video con el botón «Compartir».</p>
-      <p>Si borran la app o los datos del navegador, se borran también de aquí; las originales siguen en la galería del teléfono.</p></details>
+      <p>Solo salen del teléfono si comparten el video con el botón «Compartir».</p>
+      <p>Si borran la app o los datos del navegador, el álbum desaparece, pero las fotos originales siguen en la galería.</p></details>
     <div class="box blk" id="album"><h3 class="bh"><img class="bic" src="fotos/ic-lago.webp" alt="">Álbum de la escapada</h3>
       <input type="file" id="fin" accept="image/*" multiple hidden>
-      <div class="facts"><button type="button" class="btn" id="fadd">📷 Agregar fotos</button><span id="fcnt"></span></div>
+      <div class="facts"><button type="button" class="btn" id="fadd">🖼️ Elegir de la galería</button><span id="fcnt"></span></div>
       <div class="vchips fchips" id="ffil" hidden></div>
       <p class="note fst" id="fst"></p>
-      <p class="note fempty" id="fempty">Todavía no hay fotos. Toca «Agregar fotos» y elige las de tu galería.</p>
+      <p class="note fempty" id="fempty">Saquen las fotos con la cámara del teléfono y después elíjanlas aquí, desde la galería.</p>
       <div class="alg" id="alg"></div>
     </div>
     <div class="box blk" id="vbox"><h3 class="bh"><img class="bic" src="fotos/ic-lago.webp" alt="">🎬 Crear mi video</h3>
@@ -2382,7 +2384,7 @@ const dTit=i=>{const x=E.DIAS[i];return x?`${E.wdl(x)[0].toUpperCase()+E.wdl(x).
 const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
 $("fintro")&&E.MULTI&&($("fintro").textContent="Agrega las fotos del viaje. Se ordenan solas por día y hora, y quedan guardadas solo en este teléfono. Marca con ⭐ las mejores: con ellas se hace el video resumen.");
 if(E.MULTI){const h=$("album")&&$("album").querySelector(".bh");if(h&&h.lastChild&&h.lastChild.nodeType===3)h.lastChild.textContent="Álbum del viaje"}
-$("fempty")&&($("fempty").textContent=`Todavía no hay fotos. Toca «Agregar fotos» y elige las de tu galería (hasta ${MAXF}).`);
+$("fempty")&&($("fempty").textContent=`Saquen las fotos con la cámara del teléfono y después elíjanlas aquí, desde la galería (hasta ${MAXF}).`);
 let L=[],VL=[],urls=[],favOnly=false;const trk=v.querySelector(".trk"),cnt=v.querySelector(".cnt");
 async function load(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];L=await getAll().catch(()=>[]);
 const nf=L.filter(f=>f.fav).length;if(!nf)favOnly=false;VL=favOnly?L.filter(f=>f.fav):L;
@@ -2431,7 +2433,7 @@ const TRK=[{n:"Guitarra alegre",f:"video/m-guitarra.mp3",b:BEATS.g,k:4},{n:"Medi
 let tSel=0,dSel=45;const VW=720,VH=1280,TT=.42,FX=["white","zoom","fade","slide","pixel","circle","white","zoom","slideup","fade","pixel","circle"];
 const vt=$("vtit"),vgo=$("vgo");
 function vinfo(){const el=$("vinfo");if(!el)return;vSelRender();const sel=vFotos(),n=sel.f.length,todo=!E.MULTI||vSel==="all";
-el.innerHTML=n<MINV?`${todo?"Tienes":"Para esto tienes"} <b>${n}</b> ${n===1?"foto":"fotos"}. Para crear el video hacen falta al menos <b>${MINV}</b>. <a href="#fotos">Agregar fotos</a>`:`${sel.fav?`Usará tus <b>${n}</b> fotos ⭐ favoritas`:`Tienes <b>${n}</b> fotos${todo?" en Mis fotos":""}`}${n>MAXV?`; el video usará ${MAXV} repartidas a lo largo ${E.MULTI&&vSel==="all"?"del viaje":vSel.startsWith("c:")?"de los días":"del día"}`:""}.${E.MULTI&&vSel==="all"&&!sel.fav&&L.length>=MINV?" Si marcas al menos 8 con ⭐, el resumen usa solo esas.":""}`;
+el.innerHTML=n<MINV?`${todo?"Tienes":"Para esto tienes"} <b>${n}</b> ${n===1?"foto":"fotos"}. Para crear el video hacen falta al menos <b>${MINV}</b>. <a href="#fotos">Elegir más fotos</a>`:`${sel.fav?`Usará tus <b>${n}</b> fotos ⭐ favoritas`:`Tienes <b>${n}</b> fotos${todo?" en Mis fotos":""}`}${n>MAXV?`; el video usará ${MAXV} repartidas a lo largo ${E.MULTI&&vSel==="all"?"del viaje":vSel.startsWith("c:")?"de los días":"del día"}`:""}.${E.MULTI&&vSel==="all"&&!sel.fav&&L.length>=MINV?" Si marcas al menos 8 con ⭐, el resumen usa solo esas.":""}`;
 if(vgo)vgo.disabled=n<MINV||rendering}
 function chips(id,arr,get,set){const el=$(id);if(!el)return;el.innerHTML=arr.map((a,i)=>`<button type="button" data-i="${i}" class="${get()===i?"on":""}">${a}</button>`).join("");el.onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;set(+b.dataset.i);chips(id,arr,get,set)}}
 const DUR=[30,45,60];chips("vmus",TRK.map(t=>t.n),()=>tSel,i=>{tSel=i;prevStop()});chips("vdur",DUR.map(d=>d+" s"),()=>DUR.indexOf(dSel),i=>dSel=DUR[i]);
@@ -2674,5 +2676,12 @@ load()})();
  addEventListener("resize",alto);addEventListener("load",alto);setTimeout(alto,600);setTimeout(alto,2000);
  new MutationObserver(()=>{montar();alto()}).observe(document.getElementById("alb")||document.body,{childList:true,subtree:false});
 })();
+</script>
+<script>
+/* pestañas: si un nombre no cabe (letra grande en el teléfono), se aprieta un poco a lo ancho */
+(()=>{const nav=document.getElementById("nav");if(!nav)return;
+nav.querySelectorAll("button").forEach(b=>{const t=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(t){const s=document.createElement("span");s.className="navt";s.textContent=t.textContent.trim();t.replaceWith(s)}});
+const fit=()=>nav.querySelectorAll(".navt").forEach(s=>{s.style.transform="";const b=s.parentNode,cs=getComputedStyle(b),av=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,w=s.offsetWidth;s.style.transform=w>av&&av>0?`scaleX(${Math.max(.8,av/w).toFixed(3)})`:""});
+fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit)})();
 </script>
 </body></html>

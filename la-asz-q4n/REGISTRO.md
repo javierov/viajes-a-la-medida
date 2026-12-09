@@ -56,3 +56,8 @@ App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base)
 
 ## 9 dic 2026, 04:45 — Crédito de fotos al final de Útil (aprobado por Javier tras ver captura)
 - «Créditos de las fotos» deja de ser caja: ahora es una línea pequeña y plegada «Crédito fotos» al final de Útil, debajo de Emergencias, y ya no sale en los botones de arriba. Real sw asz-app-v23, prueba aszp-app-v12. Probado a 375×812: abre y cierra.
+
+## 9 dic 2026, 06:51 — Fotos solo de la galería y «Secretos» que cabe (aprobado por Javier tras ver capturas)
+- Fotos: el recuadro plegable (#fpriv, candado) ahora se llama «Las fotos se quedan en este teléfono», con 5 puntos (solo fotos de la galería; cada teléfono su álbum; no se suben; solo salen con «Compartir»; si borran la app el álbum desaparece pero las originales siguen en la galería). Botón «🖼️ Elegir de la galería» (antes «📷 Agregar fotos»); aviso vacío: «Saquen las fotos con la cámara del teléfono y después elíjanlas aquí, desde la galería»; enlace «Elegir más fotos». Comprobado en el código: fotos en IndexedDB del teléfono, ninguna se envía. El menú del sistema puede seguir ofreciendo «Tomar foto»/«Cámara» (no se quita desde una web; Javier lo aceptó).
+- Pestañas: el nombre va en span.navt; si no cabe (letra grande), se aprieta a lo ancho con scaleX (mín. 0,8). Con letra al 125 % «Secretos» queda a 0,875. Letra normal: sin cambios.
+- Real sw asz-app-v24, prueba aszp-app-v13. Probado a 412×714 con letra al 125 %.
