@@ -47,7 +47,7 @@ const DIAS=[
    tip:"Lleven en el bolso de mano la muda de ropa, el traje de baño y los snacks sin gluten: las maletas grandes quedan guardadas en el hotel hasta las 15:00–16:00.",dur:""},
   {h:"23:55",m:1435,n:"Vuelo LA 602 a Los Ángeles",ic:"plane",la:null,lo:null,q:"",
    t:"Vuelo directo de LATAM, 11 h 20 min. Llegan a Los Ángeles el sábado 6 a las 06:15.",
-   tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO (asiento por elegir).",dur:"11 h 20 min"}]},
+   tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO, asiento 14F.",dur:"11 h 20 min"}]},
  {f:"2027-02-06",c:"Los Ángeles",t:"Llegada, descanso y playa",w:"Sin mover la SUV",st:[
   {h:"06:15",m:375,n:"Llegada a LAX y retiro de la SUV",ic:"plane",la:33.9416,lo:-118.4085,q:"Avis LAX 9217 Airport Blvd Los Angeles",
    t:"06:15 – 08:30: Aterrizaje en LAX, migración, maletas y retiro de la SUV en Avis.",
@@ -133,7 +133,7 @@ const DIAS=[
    t:"Traslado privado del terminal de cruceros directo al aeropuerto de Los Ángeles.",dur:"45 min"},
   {h:"13:55",m:835,n:"Vuelo LA 603 a Santiago",ic:"plane",la:33.9416,lo:-118.4085,q:"Los Angeles International Airport",
    t:"Vuelo directo de LATAM, 10 h 40 min. Aterrizan en Santiago el martes 16 a las 05:35.",
-   tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO (asiento por elegir).",dur:"10 h 40 min"}]}];
+   tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO, asiento 17L.",dur:"10 h 40 min"}]}];
 /* rincones: nombre, nota, ciudad, lat, lon, búsqueda */
 const RN=[
  ["Cactus Garden del Getty","En la terraza sur, con vista directa al océano Pacífico y al centro de Los Ángeles.","Los Ángeles",34.0770,-118.4746,"Getty Center Cactus Garden"],
@@ -184,17 +184,17 @@ const TREN=[["car","<b>SUV Premium</b>: Ford Expedition Max o similar. 7 asiento
 /* «Tus vuelos» en la portada: códigos de reserva, check-in y estado en vivo desde 8 h antes (Apps Script «Estado de vuelos», AeroDataBox) */
 const VUELOS_VIVO={api:"https://script.google.com/macros/s/AKfycbzPt457cM2dqgFFR-G2q6p-ozQXOvo0ZsQ-aPd-zTQs0mHWwtrQZakzOJCvnpoyWDhy/exec",
  checkin:"https://www.latamairlines.com/cl/es/check-in",res:"Reserva IPNVJX · Carlos: INJSCO",lista:[
- {n:"LA602",num:"LA 602",d:"2027-02-05",dep:"2027-02-05T23:55:00-03:00",arr:"2027-02-06T06:15:00-08:00",dia:"vie 5 feb",de:"Santiago",a:"Los Ángeles",ca:"SCL",cb:"LAX",h1:"23:55",h2:"06:15 (sáb 6)",as:"Asientos 14D, 14H, 14J y 14K · Carlos: por elegir"},
- {n:"LA603",num:"LA 603",d:"2027-02-15",dep:"2027-02-15T13:55:00-08:00",arr:"2027-02-16T05:35:00-03:00",dia:"lun 15 feb",de:"Los Ángeles",a:"Santiago",ca:"LAX",cb:"SCL",h1:"13:55",h2:"05:35 (mar 16)",as:"Asientos 17F, 17H, 17J y 17K · Carlos: por elegir"}]};
+ {n:"LA602",num:"LA 602",d:"2027-02-05",dep:"2027-02-05T23:55:00-03:00",arr:"2027-02-06T06:15:00-08:00",dia:"vie 5 feb",de:"Santiago",a:"Los Ángeles",ca:"SCL",cb:"LAX",h1:"23:55",h2:"06:15 (sáb 6)",as:"Asientos 14D, 14H, 14J y 14K · Carlos: 14F"},
+ {n:"LA603",num:"LA 603",d:"2027-02-15",dep:"2027-02-15T13:55:00-08:00",arr:"2027-02-16T05:35:00-03:00",dia:"lun 15 feb",de:"Los Ángeles",a:"Santiago",ca:"LAX",cb:"SCL",h1:"13:55",h2:"05:35 (mar 16)",as:"Asientos 17F, 17H, 17J y 17K · Carlos: 17L"}]};
 const TRAYECTOS=[
- {f:"2027-02-05",de:"Santiago",a:"Los Ángeles",cod:["SCL","LAX"],tipo:"avion",sale:"23:55",llega:"06:15 (sáb 6)",num:"LA 602",live:"LAN602",emp:"LATAM",dur:"11 h 20 min",tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO (asiento por elegir). Tarifa Economy Light."},
+ {f:"2027-02-05",de:"Santiago",a:"Los Ángeles",cod:["SCL","LAX"],tipo:"avion",sale:"23:55",llega:"06:15 (sáb 6)",num:"LA 602",live:"LAN602",emp:"LATAM",dur:"11 h 20 min",tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO, asiento 14F. Tarifa Economy Light."},
  {f:"2027-02-06",de:"LAX",a:"Santa Mónica",tipo:"coche",sale:"08:30",emp:"SUV de Avis",dur:"unos 30 min"},
  {f:"2027-02-08",de:"Santa Mónica",a:"Long Beach",tipo:"coche",sale:"09:30",est:"I-405 Sur hasta Avis Downtown Long Beach",dur:"1 h"},
  {f:"2027-02-08",de:"Long Beach",a:"Terminal de cruceros",tipo:"coche",sale:"10:30",emp:"UberXL / Lyft XL",dur:"20–25 min",tip:"Por el rodeo del puente Vincent Thomas, hasta el Los Angeles World Cruise Center (100 Swinford St, San Pedro)."},
  {f:"2027-02-08",de:"Los Ángeles",a:"Crucero por México",tipo:"barco",sale:"16:00",num:"Voyager of the Seas",emp:"Royal Caribbean",dur:"7 noches",tip:"Hora de embarque: por confirmar con la naviera."},
  {f:"2027-02-15",de:"Crucero",a:"Los Ángeles",tipo:"barco",llega:"07:00",emp:"Royal Caribbean"},
  {f:"2027-02-15",de:"Terminal de cruceros",a:"Aeropuerto LAX",tipo:"coche",emp:"Traslado privado",tip:"Del terminal de cruceros directo al aeropuerto."},
- {f:"2027-02-15",de:"Los Ángeles",a:"Santiago",cod:["LAX","SCL"],tipo:"avion",sale:"13:55",llega:"05:35 (mar 16)",num:"LA 603",live:"LAN603",emp:"LATAM",dur:"10 h 40 min",tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO (asiento por elegir)."}];
+ {f:"2027-02-15",de:"Los Ángeles",a:"Santiago",cod:["LAX","SCL"],tipo:"avion",sale:"13:55",llega:"05:35 (mar 16)",num:"LA 603",live:"LAN603",emp:"LATAM",dur:"10 h 40 min",tip:"Asientos 17F, 17H, 17J y 17K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO, asiento 17L."}];
 const RESERVAS={grupos:{vuelo:["Vuelos","plane"],aloj:["Hotel y crucero","bed"],auto:["Auto","car"],ent:["Entradas","ticket"]},lista:[
  ["vu-ida","vuelo","LA 602 Santiago → Los Ángeles · vie 5","Reserva IPNVJX · Carlos: INJSCO",""],
  ["vu-vue","vuelo","LA 603 Los Ángeles → Santiago · lun 15","Reserva IPNVJX · Carlos: INJSCO",""],

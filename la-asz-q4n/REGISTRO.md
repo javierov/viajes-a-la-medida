@@ -71,3 +71,7 @@ App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base)
 - Recuadro bajo «Hoy» como en Cancún: vuelos que faltan (LA 602 vie 5 y LA 603 lun 15) con ruta, horas, asientos, «Reserva IPNVJX · Carlos: INJSCO», botón Check-in LATAM (latamairlines.com/cl/es/check-in) y estado en vivo desde 8 h antes hasta 3 h después de llegar (Apps Script «Estado de vuelos», versión 3: se añadieron LA602 y LA603 a VUELOS_PERMITIDOS; probado con el LA602 real del 9 dic). Datos en VUELOS_VIVO de viaje.js.
 - Tarea «Check-in en línea de LATAM» de Antes de salir ahora con los códigos. Pedido de la Cata: «faltan los códigos de reserva de Latam para hacer el check in».
 - Real sw asz-app-v26, prueba aszp-app-v15. Probado a 375×812: hoy, vie 5 con retraso de ejemplo y lun 15.
+
+## 9 dic 2026, 23:05 — Asiento de Carlos
+- Carlos (reserva INJSCO): 14F en el LA 602 (ida) y 17L en el LA 603 (vuelta), según la reserva en latamairlines.com que revisó Javier. Cambiado en Tus vuelos, Trayectos y el plan (antes «por elegir»). Ojo: su reserva figura con «Documentación incompleta»; check-in automático mié 3 feb 23:55 (avisado a Javier para que lo vea la Cata).
+- Real sw asz-app-v27, prueba aszp-app-v16.
