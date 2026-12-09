@@ -61,3 +61,8 @@ App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base)
 - Fotos: el recuadro plegable (#fpriv, candado) ahora se llama «Las fotos se quedan en este teléfono», con 5 puntos (solo fotos de la galería; cada teléfono su álbum; no se suben; solo salen con «Compartir»; si borran la app el álbum desaparece pero las originales siguen en la galería). Botón «🖼️ Elegir de la galería» (antes «📷 Agregar fotos»); aviso vacío: «Saquen las fotos con la cámara del teléfono y después elíjanlas aquí, desde la galería»; enlace «Elegir más fotos». Comprobado en el código: fotos en IndexedDB del teléfono, ninguna se envía. El menú del sistema puede seguir ofreciendo «Tomar foto»/«Cámara» (no se quita desde una web; Javier lo aceptó).
 - Pestañas: el nombre va en span.navt; si no cabe (letra grande), se aprieta a lo ancho con scaleX (mín. 0,8). Con letra al 125 % «Secretos» queda a 0,875. Letra normal: sin cambios.
 - Real sw asz-app-v24, prueba aszp-app-v13. Probado a 412×714 con letra al 125 %.
+
+## 9 dic 2026, 16:30 — La app se actualiza sola (cambio técnico, pedido por Javier)
+- Problema: en el Chrome del computador se veía la versión vieja («Estamos preparando esta audioguía…») porque el sw servía viaje.js desde la caché vieja.
+- sw.js: js, css y json ahora van primero por internet (sin señal o si tarda más de 3,5 s, lo guardado). index.html: cuando entra una versión nueva, recarga una vez sola (si se abrió hace menos de 20 s o al pasar a segundo plano) y busca versión nueva cada vez que se vuelve a la app.
+- Real sw asz-app-v25, prueba aszp-app-v14. Probado con Playwright: con la v24 instalada, al abrir de nuevo recarga una vez y ya trae lo nuevo; sin internet abre igual.
