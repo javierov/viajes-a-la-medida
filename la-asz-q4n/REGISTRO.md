@@ -66,3 +66,8 @@ App de Catalina Rozas para sus clientes. Hecha sobre la app base (escapada-base)
 - Problema: en el Chrome del computador se veía la versión vieja («Estamos preparando esta audioguía…») porque el sw servía viaje.js desde la caché vieja.
 - sw.js: js, css y json ahora van primero por internet (sin señal o si tarda más de 3,5 s, lo guardado). index.html: cuando entra una versión nueva, recarga una vez sola (si se abrió hace menos de 20 s o al pasar a segundo plano) y busca versión nueva cada vez que se vuelve a la app.
 - Real sw asz-app-v25, prueba aszp-app-v14. Probado con Playwright: con la v24 instalada, al abrir de nuevo recarga una vez y ya trae lo nuevo; sin internet abre igual.
+
+## 9 dic 2026, 22:45 — «Tus vuelos» en el Plan (aprobado por Javier tras ver captura)
+- Recuadro bajo «Hoy» como en Cancún: vuelos que faltan (LA 602 vie 5 y LA 603 lun 15) con ruta, horas, asientos, «Reserva IPNVJX · Carlos: INJSCO», botón Check-in LATAM (latamairlines.com/cl/es/check-in) y estado en vivo desde 8 h antes hasta 3 h después de llegar (Apps Script «Estado de vuelos», versión 3: se añadieron LA602 y LA603 a VUELOS_PERMITIDOS; probado con el LA602 real del 9 dic). Datos en VUELOS_VIVO de viaje.js.
+- Tarea «Check-in en línea de LATAM» de Antes de salir ahora con los códigos. Pedido de la Cata: «faltan los códigos de reserva de Latam para hacer el check in».
+- Real sw asz-app-v26, prueba aszp-app-v15. Probado a 375×812: hoy, vie 5 con retraso de ejemplo y lun 15.

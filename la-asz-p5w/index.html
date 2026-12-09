@@ -544,7 +544,7 @@ button.ft{font:inherit}
 .sc .smap{margin-top:auto;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--steel)}
 .sc.sjust{animation:sjust .7s ease}@keyframes sjust{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}}
 #nav button{letter-spacing:.01em!important}@media (max-width:420px){#nav button{letter-spacing:0!important;font-size:10px!important}}@media (max-width:345px){#nav button{font-size:9.2px!important}}
-.ucred{margin:4px 2px 18px;font-size:12px}.ucred summary{font-weight:500;font-size:12px}.ucred p{font-size:12px;line-height:1.45}.navt{display:inline-block;white-space:nowrap;transform-origin:50% 50%}.scred{margin-top:16px;font-size:13px}.scred summary{cursor:pointer;color:var(--mute);font-weight:600}.scred p{margin-top:6px;font-size:12.5px}
+.ucred{margin:4px 2px 18px;font-size:12px}.ucred summary{font-weight:500;font-size:12px}.ucred p{font-size:12px;line-height:1.45}.navt{display:inline-block;white-space:nowrap;transform-origin:50% 50%}.flr{padding:12px 0;border-top:1px solid var(--line2)}.flr:first-of-type{border-top:0;padding-top:4px}.flh{display:flex;align-items:center;gap:8px;justify-content:space-between}.fln{font-weight:800;letter-spacing:.02em}.flr b{display:block;font-size:16px;margin-top:2px}.flr small{display:block;color:var(--ink2,#5b6573);font-size:14px;line-height:1.45;margin-top:2px}.flv{font-size:13px;font-weight:700;border-radius:999px;padding:5px 11px;background:var(--line2);color:inherit;text-decoration:none;white-space:nowrap}.flv.ok{background:#dff3e6;color:#16613a}.flv.warn{background:#fdecc8;color:#8a5a00}.flv.bad{background:#fbdcd8;color:#9b2318}.flres{font-weight:700;color:inherit}.flbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.scred{margin-top:16px;font-size:13px}.scred summary{cursor:pointer;color:var(--mute);font-weight:600}.scred p{margin-top:6px;font-size:12.5px}
 
 </style>
 <style>/* Leaflet 1.9.4 — BSD-2-Clause, © Volodymyr Agafonkin */
@@ -1587,6 +1587,7 @@ html[data-diseno="album"] .bh.bhg{font-family:AB,sans-serif!important;font-size:
   </div>
   <div class="dots" id="dots" aria-hidden="true"></div>
   <div class="pad" id="nowbox"></div>
+  <div class="pad" id="flbox" hidden></div>
   <div class="alb alb-sellos" id="albsellos"></div>
   <div class="alb alb-th" id="albth"></div>
   <div class="pad">
@@ -2683,5 +2684,25 @@ load()})();
 nav.querySelectorAll("button").forEach(b=>{const t=[...b.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(t){const s=document.createElement("span");s.className="navt";s.textContent=t.textContent.trim();t.replaceWith(s)}});
 const fit=()=>nav.querySelectorAll(".navt").forEach(s=>{s.style.transform="";const b=s.parentNode,cs=getComputedStyle(b),av=b.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,w=s.offsetWidth;s.style.transform=w>av&&av>0?`scaleX(${Math.max(.8,av/w).toFixed(3)})`:""});
 fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit)})();
+</script>
+<script>
+/* «Tus vuelos»: los que faltan, con códigos, check-in y estado en vivo desde 8 h antes */
+(()=>{const VV=(typeof VIAJE!=="undefined"&&VIAJE.VUELOS_VIVO)||null,box=document.getElementById("flbox");if(!VV||!box)return;
+const L=VV.lista.map(f=>Object.assign({},f,{t0:Date.parse(f.dep),t1:Date.parse(f.arr)}));
+const FST={Expected:["A tiempo","ok"],CheckIn:["Check-in abierto","ok"],Boarding:["Embarcando","ok"],GateClosed:["Puerta cerrada","warn"],Departed:["Despegó","ok"],EnRoute:["En vuelo","ok"],Approaching:["Aterrizando","ok"],Arrived:["Aterrizó","ok"],Delayed:["Atrasado","warn"],Canceled:["Cancelado","bad"],CanceledUncertain:["Posible cancelación","bad"],Diverted:["Desviado","bad"]};
+const hm=t=>t?String(t).slice(11,16):"",get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const e2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function draw(){const now=Date.now(),fs=L.filter(f=>now<f.t1+3*3600e3);if(!fs.length){box.hidden=true;box.innerHTML="";return}box.hidden=false;
+ box.innerHTML=`<div class="box blk" id="flb"><h3 class="bh"><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>Tus vuelos</h3>${fs.map(f=>{const s=get("flt-"+f.n),live="https://www.flightaware.com/live/flight/LAN"+f.n.slice(2);
+  let chip=`<a class="flv" href="${live}" target="_blank" rel="noopener">En vivo ↗</a>`,line=`Sale ${f.h1} · llega ${f.h2}`;
+  if(s&&!s.error&&s.status&&FST[s.status]){const [l,c]=FST[s.status],dp=s.dep||{},ar=s.arr||{},late=dp.rev&&dp.sched&&hm(dp.rev)!==hm(dp.sched);
+   chip=`<a class="flv ${late&&c==="ok"?"warn":c}" href="${live}" target="_blank" rel="noopener">${l}${late?" · "+hm(dp.rev):""}</a>`;
+   line=`Sale ${hm(dp.rev||dp.sched)||f.h1} · llega ${hm(ar.rev||ar.sched)?hm(ar.rev||ar.sched)+((f.h2.match(/ \(.*\)/)||[""])[0]):f.h2}${dp.term?" · terminal "+e2(dp.term):""}${dp.gate?" · puerta "+e2(dp.gate):""}`}
+  return `<div class="flr"><div class="flh"><span class="fln">${f.num} · ${f.dia}</span>${chip}</div><b>${f.de} → ${f.a}</b><small>${line}</small><small>${e2(f.as)}</small><small class="flres">${e2(VV.res)}</small></div>`}).join("")}
+ <div class="flbt"><a class="btn" href="${VV.checkin}" target="_blank" rel="noopener">Check-in LATAM ↗</a></div>
+ <p class="note" style="margin-top:8px;font-size:13px">El check-in se abre 48 horas antes de cada vuelo. El estado del vuelo se actualiza solo desde 8 horas antes.</p></div>`}
+async function load(){const now=Date.now();let ch=0;for(const f of L){if(now<f.t0-8*3600e3||now>f.t1+3*3600e3)continue;const o=get("flt-"+f.n);if(o&&now-o.at<15*60e3)continue;
+ try{const r=await fetch(`${VV.api}?n=${f.n}&d=${f.d}`);if(!r.ok)continue;const j=await r.json();if(j&&!j.error){j.at=now;put("flt-"+f.n,j);ch=1}}catch(e){}}if(ch)draw()}
+draw();setTimeout(load,1500);setInterval(()=>{if(!document.hidden){draw();load()}},5*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden){draw();load()}})})();
 </script>
 </body></html>

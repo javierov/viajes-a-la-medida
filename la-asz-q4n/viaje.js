@@ -157,7 +157,7 @@ const TAREAS=[
  ["getty","Reservar la entrada gratis al Getty Center para el domingo 7 a las 10:00, en getty.edu.","Unas semanas antes"],
  ["sg","Avisar a Royal Caribbean que viajan con comida sin gluten (en el check-in en línea del crucero o con su asesora).","Antes del embarque, lun 8"],
  ["rcl","Check-in en línea del crucero en la app Royal Caribbean. Ahí también se elige la hora de llegada al terminal.","Antes del embarque, lun 8"],
- ["latam","Check-in en línea de LATAM y tarjetas de embarque en el celular.","Se abre 48 h antes · desde el miércoles 3"],
+ ["latam","Check-in en línea de LATAM y tarjetas de embarque en el celular. Reserva IPNVJX (Carlos: INJSCO), en latamairlines.com o en la app LATAM.","Se abre 48 h antes · desde el miércoles 3"],
  ["seguro","Guardar en el celular el voucher y el WhatsApp del seguro de viaje (llegan la próxima semana).","Antes de salir"],
  ["pasaporte","Pasaportes de los cinco, vigentes.","Antes de salir"],
  ["licencia","Licencia de conducir y tarjeta de crédito de quien maneje la SUV.","Antes de salir"],
@@ -181,6 +181,11 @@ const MALETA=[
   ["snacks2","Snacks sin gluten para los días de puerto"]]]];
 const TREN=[["car","<b>SUV Premium</b>: Ford Expedition Max o similar. 7 asientos, 4 puertas, 3 maletas grandes y 4 chicas, automática, aire acondicionado y cámara de retroceso."],["pin","<b>Retiro</b>: Avis del aeropuerto LAX, el sábado 6 al llegar."],["pin","<b>Entrega</b>: Avis Downtown Long Beach (249 E Ocean Blvd), el lunes 8 por la mañana."],["ticket","<b>En Santa Mónica</b>: Civic Center Parking Structure (333 Civic Center Dr, a 3 min a pie del hotel). USD 5 por día sábado y domingo, USD 14 el lunes. Solo tarjeta; dejar la SUV sin bolsos ni maletas a la vista."],["info","<b>Estacionamientos del domingo</b>: Getty USD 25 · Beverly Hills, 241 N. Cañon Dr, 2 horas gratis · Hollywood, Ovation Hollywood · Disney Hall, subsuelo por 2nd St, USD 10."]];
 /* ---- módulos de vacaciones ---- */
+/* «Tus vuelos» en la portada: códigos de reserva, check-in y estado en vivo desde 8 h antes (Apps Script «Estado de vuelos», AeroDataBox) */
+const VUELOS_VIVO={api:"https://script.google.com/macros/s/AKfycbzPt457cM2dqgFFR-G2q6p-ozQXOvo0ZsQ-aPd-zTQs0mHWwtrQZakzOJCvnpoyWDhy/exec",
+ checkin:"https://www.latamairlines.com/cl/es/check-in",res:"Reserva IPNVJX · Carlos: INJSCO",lista:[
+ {n:"LA602",num:"LA 602",d:"2027-02-05",dep:"2027-02-05T23:55:00-03:00",arr:"2027-02-06T06:15:00-08:00",dia:"vie 5 feb",de:"Santiago",a:"Los Ángeles",ca:"SCL",cb:"LAX",h1:"23:55",h2:"06:15 (sáb 6)",as:"Asientos 14D, 14H, 14J y 14K · Carlos: por elegir"},
+ {n:"LA603",num:"LA 603",d:"2027-02-15",dep:"2027-02-15T13:55:00-08:00",arr:"2027-02-16T05:35:00-03:00",dia:"lun 15 feb",de:"Los Ángeles",a:"Santiago",ca:"LAX",cb:"SCL",h1:"13:55",h2:"05:35 (mar 16)",as:"Asientos 17F, 17H, 17J y 17K · Carlos: por elegir"}]};
 const TRAYECTOS=[
  {f:"2027-02-05",de:"Santiago",a:"Los Ángeles",cod:["SCL","LAX"],tipo:"avion",sale:"23:55",llega:"06:15 (sáb 6)",num:"LA 602",live:"LAN602",emp:"LATAM",dur:"11 h 20 min",tip:"Asientos 14D, 14H, 14J y 14K (reserva IPNVJX). Carlos va en el mismo vuelo con su propia reserva, INJSCO (asiento por elegir). Tarifa Economy Light."},
  {f:"2027-02-06",de:"LAX",a:"Santa Mónica",tipo:"coche",sale:"08:30",emp:"SUV de Avis",dur:"unos 30 min"},
@@ -275,5 +280,5 @@ const AUDIOS=[{id:"getty",n:"Getty Center",src:"audio/aud-getty.mp3",ok:true,sto
 const OPINION={desde:"2027-02-15",hora:720,wa:"56973764358",quien:"Catalina",usos:["El plan día a día","«Hoy»","El mapa","Comer sin gluten","Las guías","El auto","Vida a bordo","Los puertos","Gastos y conversor","Fotos y video"]};
 const AUTO_DIAS=["2027-02-06","2027-02-07","2027-02-08"];   /* días con la SUV */
 const RIN_DIAS=["2027-02-06","2027-02-07","2027-02-08"];    /* días con tiempo para los rincones */
-return {AUTO_DIAS,RIN_DIAS,ESPECIAL,RELOJ,COSTOS,SECRETOS,LLUVIA_DIA,AUDIOS,OPINION,MALETA,APP,STATS,DISENO,ESTILO,PORTADA,T,TRANSPORTE,ANF,CAJA,NOMBRE,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TREN,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS,EMERG_NOTA,UTIL_EXTRA};
+return {VUELOS_VIVO,AUTO_DIAS,RIN_DIAS,ESPECIAL,RELOJ,COSTOS,SECRETOS,LLUVIA_DIA,AUDIOS,OPINION,MALETA,APP,STATS,DISENO,ESTILO,PORTADA,T,TRANSPORTE,ANF,CAJA,NOMBRE,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TREN,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS,EMERG_NOTA,UTIL_EXTRA};
 })();
