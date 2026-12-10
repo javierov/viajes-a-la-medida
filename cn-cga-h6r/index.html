@@ -454,7 +454,7 @@ document.getElementById('chapters').innerHTML=C.map((c,i)=>`
   <article class="stay rv">${c.stay.pics?gal(c.stay.pics):''}<div class="sb"><span class="tag">${c.stay.t}</span><h3>${c.stay.h}</h3><div class="zone">${c.stay.z}</div><div class="chips">${c.stay.f.map(f=>`<span>${f}</span>`).join('')}</div></div></article>
   ${c.must?`<div class="corners"><h3 class="rv">${'Lo que van a conocer'}</h3><p class="rv">${'Visitas incluidas en el circuito.'}</p><div class="pols">${c.must.map((s,k)=>`<div class="pc rv" style="--r:${k%2?-1.4:1.6}deg"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy" data-cap="${s[1]}"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div></div>`:''}
   ${c.ideas?`<div class="corners"><h3 class="rv">Ideas para sus días libres</h3><p class="rv">Paseos a pie y a su ritmo, para elegir según el ánimo de cada día.</p><div class="pols">${c.ideas.map((s,k)=>`<div class="pc rv" style="--r:${k%2?-1.4:1.6}deg"><img class="tall" src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy" data-cap="${s[1]}"><b>${s[1]}</b><p>${s[2]}</p></div>`).join('')}</div></div>`:''}
-  <div class="plan"><h3 class="rv">El plan, día a día</h3><p class="rv">Toquen cada día para ver el detalle.</p>${c.days.map(n=>dayHTML(DIAS.find(d=>d.n===n))).join('')}</div>
+  <div class="plan"><h3 class="rv">El plan, día a día</h3><p class="rv">Toquen cada día para ver el detalle.${c.ideas?' En cada día libre les dejo una propuesta, nada estricto: la toman si les dan ganas o se quedan con su día libre.':''}</p>${c.days.map(n=>dayHTML(DIAS.find(d=>d.n===n))).join('')}</div>
  </div>
 </section>`).join('');
 
