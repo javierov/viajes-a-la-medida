@@ -47,7 +47,7 @@ p{margin:0 0 .8em}
 .cover h1 em{font-style:normal;color:var(--pek)}
 .cover .sub{margin-top:22px;font:500 21px/1.35 var(--t);max-width:28ch}
 .cover .sub b{color:#f3c24d}
-.cstamp{position:absolute;right:max(4vw,12px);top:calc(-1 * clamp(110px,28vw,156px));z-index:6;width:clamp(100px,26vw,150px);transform:rotate(-14deg)}
+.cstamp{position:absolute;right:max(4vw,12px);top:clamp(62px,8svh,96px);z-index:12;width:clamp(104px,27vw,150px);transform:rotate(-14deg);filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
 
 /* pase */
 .pass{padding:44px 0 10px}
@@ -257,11 +257,11 @@ p{margin:0 0 .8em}
 
 <header class="cover">
  <div class="ctop"><span>Catalina Rozas · Viajes a la medida</span><span>Mayo 2027</span></div>
+<svg class="cstamp slam" id="cst" viewBox="0 0 200 200" aria-hidden="true"></svg>
  <div class="fan" id="fan"></div>
  <div class="cbot">
   <h1>¡Chi<em>na!</em></h1>
   <p class="sub">Barcelona, China y Hong Kong: veintidós días para <b>Carmen Gloria y Alfredo</b>. Esta es la propuesta.</p>
-  <svg class="cstamp slam" id="cst" viewBox="0 0 200 200" aria-hidden="true"></svg>
  </div>
 </header>
 
@@ -413,7 +413,7 @@ const F=[['1 may','Santiago → Barcelona','Iberia/Level · 10:20 → 05:45 (+1)
 const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 let sid=0;
 const stamp=(top,mid,bot,color,bg)=>{const k='p'+(sid++);return `${bg?`<circle cx="100" cy="100" r="97" fill="${bg}"/>`:''}<circle cx="100" cy="100" r="93" fill="none" stroke="${color}" stroke-width="5"/><circle cx="100" cy="100" r="65" fill="none" stroke="${color}" stroke-width="2"/><circle cx="100" cy="100" r="54" fill="${color}" opacity=".12"/><defs><path id="${k}a" d="M27 100a73 73 0 0 1 146 0"/><path id="${k}b" d="M16 100a84 84 0 0 0 168 0"/></defs><text font-family="DM,sans-serif" font-weight="700" font-size="15" letter-spacing="3" fill="${color}" text-anchor="middle"><textPath href="#${k}a" startOffset="50%">${top}</textPath></text><text font-family="DM,sans-serif" font-weight="700" font-size="12" letter-spacing="3" fill="${color}" text-anchor="middle"><textPath href="#${k}b" startOffset="50%">${bot}</textPath></text><text x="100" y="${mid.length>6?107:114}" font-family="AB,sans-serif" font-size="${mid.length>7?21:mid.length>6?24:38}" fill="${color}" text-anchor="middle">${mid}</text>`};
-document.getElementById('cst').innerHTML=stamp('CARMEN GLORIA','2027','★ Y ALFREDO ★','#f3c24d');
+document.getElementById('cst').innerHTML=stamp('CARMEN GLORIA','2027','★ Y ALFREDO ★','#f3c24d','#1f1d36');
 
 const cov=[['bcn1','Barcelona'],['prohibida','Pekín'],['muralla','Gran Muralla'],['terracota','Xi’an'],['hksky','Hong Kong']];
 const pos=[['-14deg','-58%','6%'],['-5deg','-22%','-4%'],['3deg','0%','0%'],['9deg','24%','-3%'],['16deg','58%','7%']];
