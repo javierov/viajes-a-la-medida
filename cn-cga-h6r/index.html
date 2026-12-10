@@ -146,6 +146,7 @@ p{margin:0 0 .8em}
 .bd dd{margin:4px 0 0;font-size:19.5px;line-height:1.55}
 .bd ul{margin:8px 0 0;padding-left:22px}
 .bd li{font-size:19.5px;margin-top:8px}
+.sug{margin-top:16px;background:var(--pap);border-left:6px solid var(--c);padding:14px 16px}.sug b{display:block;font:700 15px/1.3 var(--t);text-transform:uppercase;letter-spacing:.06em;color:var(--c)}.sug p{margin:8px 0 0;font-size:19.5px}.day .dt em{font-style:normal;font-weight:700;color:var(--c)}
 .allbtn{margin-top:14px;background:none;border:2px solid var(--ink);font:700 17px/1 var(--t);padding:14px 16px;min-height:48px;cursor:pointer;color:var(--ink)}
 
 /* precio */
@@ -431,7 +432,17 @@ sr.onclick=()=>stp.scrollBy({left:stp.clientWidth,behavior:'smooth'});
 stp.addEventListener('scroll',stu,{passive:true});addEventListener('resize',stu);stu();
 
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const dayHTML=d=>{const f=d.f.replace(/ de 2027$/,'').replace(/^(\S+) 0?/,'$1 ');const bul=d.l.filter(x=>x[0]==='•'),oth=d.l.filter(x=>x[0]!=='•');let h='<dl>';oth.forEach(([k,v])=>{h+=`<dt>${k}</dt><dd>${esc(v)}`;if(k==='Actividad'&&bul.length)h+='<ul>'+bul.map(b=>`<li>${esc(b[1])}</li>`).join('')+'</ul>';h+='</dd>'});return `<div class="day"><button type="button" aria-expanded="false"><span class="dn"><span><small>DÍA</small><br>${d.n}</span></span><span class="dt"><b>${esc(d.t)}</b><span>${f}</span></span><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></button><div class="bd">${h}</dl></div></div>`};
+const SUG={
+2:['Descanso y Paseo de Gràcia','Llegan muy temprano: check-in, ducha y una buena siesta. Por la tarde, un paseo suave por el Paseo de Gràcia para ver la Casa Batlló y La Pedrera por fuera, y cena temprano para acomodarse al horario.'],
+3:['Sagrada Familia','En la mañana, la Sagrada Familia por dentro (entrada con hora, reservada con anticipación). Almuerzo cerca y tarde de descanso en el hotel.'],
+4:['Barrio Gótico y la Catedral','Mañana tranquila por el Barrio Gótico: la Catedral, la Plaça del Rei y sus callejuelas de piedra. Tarde libre para preparar las maletas: mañana vuelan a Pekín.'],
+17:['Descanso y Gràcia','Llegan a las 08:35 después de una noche de vuelo: hotel y descanso. Por la tarde, un café en alguna plaza de Gràcia, sin apuro.'],
+18:['Park Güell','Temprano, cuando hay menos gente y menos calor, el Park Güell (entrada con hora). Tarde libre.'],
+19:['El Born y el puerto','Mañana en El Born y Santa María del Mar, con una pausa en alguna pastelería del barrio. Bajan caminando al puerto y almuerzan un arroz frente al mar en la Barceloneta.'],
+20:['Tibidabo','Subida al Tibidabo en funicular para ver toda Barcelona desde arriba. Tarde de descanso.'],
+21:['Últimas compras','Mañana de compras en el Paseo de Gràcia o la Plaça de Catalunya. Tarde de descanso antes del traslado al aeropuerto en la noche.']};
+const dayHTML=d=>{const f=d.f.replace(/ de 2027$/,'').replace(/^(\S+) 0?/,'$1 ');const bul=d.l.filter(x=>x[0]==='•'),oth=d.l.filter(x=>x[0]!=='•');let h='<dl>';oth.forEach(([k,v])=>{h+=`<dt>${k}</dt><dd>${esc(v)}`;if(k==='Actividad'&&bul.length)h+='<ul>'+bul.map(b=>`<li>${esc(b[1])}</li>`).join('')+'</ul>';h+='</dd>'});const sg=SUG[d.n];if(sg)h+=`</dl><div class="sug"><b>Sugerencia para este día · ${sg[0]}</b><p>${sg[1]}</p></div><dl>`;
+return `<div class="day"><button type="button" aria-expanded="false"><span class="dn"><span><small>DÍA</small><br>${d.n}</span></span><span class="dt"><b>${esc(d.t)}</b><span>${f}${sg?` · <em>${sg[0]}</em>`:''}</span></span><span class="pl"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></button><div class="bd">${h}</dl></div></div>`};
 
 const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M9 4l8 8-8 8':'M15 4l-8 8 8 8'}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
 const gal=p=>`<div class="gw"><div class="gal" tabindex="0" aria-label="Fotos del hotel">${p.map(x=>`<figure class="gf"><img src="img/h-hk-${x[0]}.jpg" alt="${x[1]}" loading="lazy" data-cap="${x[1]}"><figcaption>${x[1]}</figcaption></figure>`).join('')}</div><button class="nb l" type="button" aria-label="Foto anterior">${arrow(0)}</button><button class="nb r" type="button" aria-label="Foto siguiente">${arrow(1)}</button><span class="cnt">1 / ${p.length}</span></div>`;
