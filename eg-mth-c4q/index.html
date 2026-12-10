@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Egipto · María Teresa y Pablo</title>
+<meta name="description" content="Propuesta de viaje para María Teresa y Pablo: Madrid, Luxor, crucero por el Nilo y El Cairo, abril 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Egipto · María Teresa y Pablo">
+<meta property="og:description" content="Madrid, Luxor, el Nilo y El Cairo · abril 2027. Una propuesta de Catalina Rozas, viajes a la medida.">
+<meta property="og:url" content="https://viajes-a-la-medida.pages.dev/eg-mth-c4q/">
+<meta property="og:image" content="https://viajes-a-la-medida.pages.dev/eg-mth-c4q/img/portada-wa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* VOICE: entusiasta y cercana, como una postal de alguien que ya está allá.
+   IDEA: un pasaporte con timbres, pase de abordar y postales: el viaje se arma como un álbum.
+   PICTURE: fotos tipo polaroid inclinadas y un timbre de color por ciudad que cae al hacer scroll.
+   COLOUR and TYPE: papel #fbf6ee, tinta #1f1d36; un color por ciudad. Archivo Black + DM Sans.
+   LAYOUT: portada con abanico de fotos, pase de abordar, tira de timbres, una postal por ciudad, ticket del precio. */
+@font-face{font-family:AB;src:url(fonts/archivo-black-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--pap:#fbf6ee;--pap2:#f1e8da;--ink:#1f1d36;--mut:#5f5a6e;
+ --mad:#d9412f;--bcn:#eaa922;--par:#2d5bb5;--flo:#2c8a68;--rom:#8b2f62;
+ --h:AB,"Arial Black",Impact,sans-serif;--t:DM,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--pap);color:var(--ink);font:17px/1.55 var(--t);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:.95;letter-spacing:-.01em}
+p{margin:0 0 .8em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(5vw,18px)}
+.tag{display:inline-block;font:700 13px/1 var(--t);text-transform:uppercase;letter-spacing:.1em;padding:7px 10px;background:var(--ink);color:var(--pap)}
+
+/* portada */
+.cover{background:var(--ink);color:var(--pap);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;position:relative}
+.ctop{display:flex;justify-content:space-between;gap:10px;padding:18px max(5vw,18px);font:500 13px/1.3 var(--t);text-transform:uppercase;letter-spacing:.1em;opacity:.85}
+.fan{position:relative;height:100%;min-height:300px;max-height:520px;margin:0 auto;width:min(100%,560px);align-self:center}
+.pol{position:absolute;left:50%;top:50%;width:46%;background:#fff;padding:7px 7px 30px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:translate(-50%,-50%) rotate(var(--r)) translate(var(--x),var(--y));transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.pol img{aspect-ratio:3/4;width:100%;object-fit:cover}
+.pol b{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:700 12px/1 var(--t);text-transform:uppercase;letter-spacing:.12em;color:var(--ink)}
+.cbot{padding:0 max(5vw,18px) 26px;position:relative}
+.cover h1{font-size:clamp(60px,17vw,140px);line-height:.85;color:var(--pap)}
+.cover h1 em{font-style:normal;color:var(--bcn)}
+.cover .sub{margin-top:24px;font:500 18px/1.35 var(--t);max-width:30ch}
+.cover .sub b{color:var(--bcn)}
+.cstamp{position:absolute;right:max(4vw,12px);top:calc(-1 * clamp(104px,27vw,150px));z-index:6;width:clamp(92px,24vw,140px);transform:rotate(-14deg)}
+
+/* pase de abordar */
+.pass{margin:-1px 0 0;padding:44px 0 10px;background:var(--pap)}
+.ticket{display:grid;grid-template-columns:minmax(0,1fr);background:#fff;box-shadow:0 10px 30px rgba(31,29,54,.12);position:relative}
+.tk{padding:20px 20px 18px}
+.tk .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:16px}
+.tk small{display:block;font:700 11px/1.2 var(--t);text-transform:uppercase;letter-spacing:.12em;color:var(--mut)}
+.tk strong{display:block;font:400 22px/1.1 var(--h);margin-top:4px}
+.tk .big{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.tk .big span{font:400 clamp(40px,12vw,64px)/1 var(--h)}
+.tk .big svg{flex:1;height:30px;min-width:40px}
+.tk .big i{display:block;font:700 11px/1.2 var(--t);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.stub{border-top:3px dashed var(--pap2);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bcn);position:relative}
+.stub:before,.stub:after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--pap)}
+.stub:before{left:-13px}.stub:after{right:-13px}
+.stub b{font:400 clamp(44px,13vw,70px)/1 var(--h)}
+.stub span{font:700 14px/1.25 var(--t);text-transform:uppercase;letter-spacing:.06em;max-width:15ch;text-align:right}
+.bars{height:46px;width:120px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 9px)}
+
+.hello{padding:34px 0 10px}
+.hello h2{font-size:clamp(34px,9vw,58px)}
+.hello p{font-size:19px;max-width:42ch;margin-top:12px}
+.duo{display:grid;gap:14px;margin-top:20px}
+.duo div{padding:18px 18px 16px;color:#fff;transform:rotate(var(--r))}
+.duo h3{font-size:22px;margin-bottom:6px}
+.duo p{margin:0;font-size:16px;opacity:.95}
+
+/* tira de timbres */
+.strip{padding:30px 0 40px}
+.strip h2{font-size:clamp(30px,8vw,48px)}
+.stamps{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 0 22px;scrollbar-width:none;overscroll-behavior-x:contain}
+.stamps::-webkit-scrollbar{display:none}
+.stamps a{flex:0 0 calc(50% - 4px);scroll-snap-align:start;scroll-snap-stop:always;text-decoration:none;color:inherit;text-align:center}
+@media (min-width:560px){.stamps a{flex-basis:calc(33.333% - 6px)}}
+@media (min-width:860px){.stamps a{flex-basis:calc(20% - 7px)}}
+.stamps a svg{width:min(120px,100%);height:auto;aspect-ratio:1;transform:rotate(var(--r))}
+.stamps a small{display:block;font:700 13px/1.2 var(--t);margin-top:4px}
+.via{font:500 14px/1.4 var(--t);color:var(--mut);margin-top:6px}
+
+/* ciudad */
+.city{padding:0 0 54px;position:relative}
+.band{background:var(--c);color:#fff;padding:40px 0 120px;position:relative;overflow:hidden}
+.band .wrap{position:relative}
+.band .no{font:700 13px/1 var(--t);text-transform:uppercase;letter-spacing:.14em;opacity:.9}
+.band h2{font-size:clamp(46px,13.5vw,140px);margin-top:8px;line-height:.9}
+.band .when{font:500 17px/1.35 var(--t);margin-top:12px;max-width:30ch}
+.bst{position:absolute;right:max(2vw,6px);top:-58px;z-index:4;width:clamp(96px,26vw,140px)}
+.post{margin:-96px auto 0;max-width:820px;padding:0 max(5vw,18px);position:relative;z-index:2}
+.card{background:#fff;padding:10px 10px 0;box-shadow:0 16px 34px rgba(31,29,54,.18);transform:rotate(-1.2deg)}
+.card>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .cap{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 6px 14px;font:700 13px/1.2 var(--t);text-transform:uppercase;letter-spacing:.1em}
+.card .cap i{font-style:normal;color:var(--c)}
+.stay{margin-top:30px;background:#fff;box-shadow:0 8px 24px rgba(31,29,54,.08);border-top:8px solid var(--c)}
+.gw{position:relative}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}
+.nb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.nb svg{width:18px;height:18px}
+.nb.l{left:10px}.nb.r{right:10px}
+.nb:focus-visible,.gal:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.cnt{position:absolute;right:10px;top:10px;background:var(--ink);color:#fff;font:700 12px/1 var(--t);padding:6px 8px}
+.sb{padding:20px 20px 22px}
+.sb .tag{background:var(--c)}
+.sb h3{font-size:clamp(26px,6.5vw,34px);margin-top:12px}
+.sb .zone{color:var(--mut);margin:6px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--pap);border:2px solid var(--ink);padding:5px 9px;font:500 14px/1.25 var(--t)}
+.room{margin-top:14px;font-size:15px;color:var(--mut)}
+.own{margin-top:30px;background:var(--ink);color:var(--pap);padding:22px}
+.own h3{font-size:28px;margin:12px 0 6px}
+.own p{margin:0;opacity:.9}
+.own .tag{background:var(--c)}
+.corners{margin-top:34px}
+.corners h3{font-size:clamp(26px,7vw,38px)}
+.corners>p{color:var(--mut);margin:6px 0 16px}
+.pols{display:grid;gap:22px}
+.pc{background:#fff;padding:9px 9px 14px;box-shadow:0 10px 24px rgba(31,29,54,.14);transform:rotate(var(--r))}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pc b{display:block;font:400 19px/1.1 var(--h);margin:12px 4px 4px}
+.pc p{margin:0 4px;font-size:15.5px;color:var(--mut)}
+
+/* precio */
+.price{background:var(--ink);color:var(--pap);padding:54px 0}
+.price h2{font-size:clamp(36px,10vw,64px)}
+.pt{margin-top:22px;background:var(--pap);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr)}
+.pt .a{padding:20px}
+.pt .a small{font:700 12px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.pt .n{font:400 clamp(60px,19vw,110px)/.95 var(--h);margin-top:6px}
+.pt .n span{font-size:.3em;vertical-align:1.6em;margin-right:6px;color:var(--mad)}
+.pt .a p{margin:8px 0 0;color:var(--mut);font-size:16px}
+.pt .b{border-top:3px dashed #d9cfbf;padding:16px 20px;background:var(--mad);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pt .b span{font:700 14px/1.3 var(--t);text-transform:uppercase;letter-spacing:.06em}
+.tog{background:#fff;color:var(--ink);border:0;font:700 15px/1 var(--t);padding:13px 16px;cursor:pointer;min-height:44px}
+.tog:focus-visible{outline:3px solid var(--bcn)}
+.det{display:none;margin-top:14px}
+.det.open{display:block}
+.det div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(251,246,238,.18)}
+.det div span:first-child{display:flex;align-items:center;gap:10px}
+.det div span:first-child i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.det div span:last-child{font-weight:700;white-space:nowrap}
+.det .t{border:0;font-weight:700}
+.note{font-size:14px;opacity:.75;margin-top:16px}
+
+/* stickers */
+.why{padding:52px 0 30px}
+.why h2{font-size:clamp(34px,9vw,58px)}
+.stk{display:grid;gap:16px;margin-top:22px}
+.stk div{padding:20px;color:#fff;transform:rotate(var(--r));box-shadow:0 8px 18px rgba(31,29,54,.15)}
+.stk b{display:block;font:400 22px/1.1 var(--h);margin-bottom:6px}
+.stk p{margin:0;font-size:16px}
+
+/* cierre */
+.end{padding:40px 0 70px;text-align:center}
+.end h2{font-size:clamp(42px,13vw,110px);line-height:.85}
+.end p{max-width:30ch;margin:16px auto 26px;font-size:19px}
+.go{will-change:transform;display:inline-grid;place-items:center;width:200px;height:200px;border-radius:50%;background:var(--mad);color:#fff;text-decoration:none;font:400 26px/1 var(--h);text-transform:uppercase;box-shadow:0 0 0 6px var(--pap),0 0 0 9px var(--mad),0 14px 30px rgba(217,65,47,.35);transform:rotate(-8deg);transition:transform .25s}
+.go:hover{transform:rotate(0) scale(1.04)}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:12px}
+.go small{display:block;font:700 12px/1.2 var(--t);letter-spacing:.12em;margin-top:6px}
+.go svg{width:30px;height:30px;margin:0 auto 8px}
+.sig{margin-top:34px;font-size:16px;color:var(--mut)}
+.sig b{display:block;font:400 22px/1.1 var(--h);color:var(--ink)}
+.foot{background:var(--ink);color:#a7a2b8;font-size:13px;padding:18px max(5vw,18px) 26px}
+.foot a{color:#d6d1e4}
+
+.rv{opacity:0;transform:translateY(26px) rotate(var(--r,0deg));transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:rotate(var(--r,0deg))}
+.slam{opacity:0;transform:scale(1.7) rotate(-30deg)}
+.slam.in{opacity:1;transform:scale(1) rotate(-14deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+@media (prefers-reduced-motion:reduce){.rv,.slam{opacity:1!important;transition:none!important}.slam{transform:rotate(-14deg)}html{scroll-behavior:auto}.pol{transition:none}}
+
+@media (min-width:760px){
+ .ticket{grid-template-columns:minmax(0,1fr) 230px}
+ .stub{border-top:0;border-left:3px dashed var(--pap2);flex-direction:column;justify-content:center;text-align:center}
+ .stub span{text-align:center}
+ .stub:before{left:-13px;top:-13px}.stub:after{left:-13px;right:auto;top:auto;bottom:-13px}
+ .duo,.pols{grid-template-columns:1fr 1fr}
+ .stay .sb{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding:24px 26px 26px}.stay .sb>.tag,.stay .sb>h3,.stay .sb>.zone{grid-column:1/-1}.stay .sb .room{margin-top:0}
+ .stk{grid-template-columns:repeat(3,1fr)}
+ .pt{grid-template-columns:minmax(0,1fr) 260px}
+ .pt .b{border-top:0;border-left:3px dashed #d9cfbf;flex-direction:column;justify-content:center;text-align:center}
+}
+.vid{background:var(--ink);color:var(--pap);padding:52px 0}.vid h2{font-size:clamp(36px,10vw,62px);margin-bottom:22px;color:var(--pap)}.vbox{position:relative;max-width:460px;margin:0 auto;background:#fff;padding:10px 10px 46px;transform:rotate(-1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.4)}.vbox video{display:block;width:100%;aspect-ratio:4/5;background:#1f1d36}.vbox>b{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:700 13px/1 var(--t);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}.snd{position:absolute;left:22px;top:22px;display:flex;align-items:center;gap:8px;background:var(--mad);color:#fff;border:0;font:700 15px/1 var(--t);padding:12px 14px;min-height:44px;cursor:pointer}.snd svg{width:20px;height:20px}.snd:focus-visible{outline:3px solid #fff}.snd.off{display:none}
+.sig b,.sig span{display:block;opacity:0;transform:translateX(-48px);transition:opacity .35s ease-out,transform .35s ease-out}
+.sig span{transition-delay:.18s}
+.sig.in b,.sig.in span{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sig b,.sig span{opacity:1;transform:none;transition:none}}
+html{overflow-x:clip}
+html,body{max-width:100%}
+.sw{position:relative;padding:0 46px}.sw.rv{transform:translateY(26px)}.sw.rv.in{transform:none}
+.sw:after{content:none}
+.sw.end:after{opacity:0}
+.sa{position:absolute;top:76px;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--pap);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(31,29,54,.3);transition:opacity .25s,transform .2s}
+.sa svg{width:22px;height:22px}
+.sa.l{left:-4px}.sa.r{right:-4px}
+.sa:active{transform:translateY(-50%) scale(.92)}
+.sa:focus-visible{outline:3px solid var(--bcn);outline-offset:2px}
+.sa[hidden]{display:grid;opacity:0;pointer-events:none}
+.sa.r:not([hidden]){animation:nudge 1.6s ease-in-out 3}
+@keyframes nudge{0%,100%{transform:translateY(-50%)}50%{transform:translateY(-50%) translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.sa.r{animation:none!important}}
+.fx{margin-top:16px;background:rgba(251,246,238,.08);border:2px dashed rgba(251,246,238,.35);padding:16px 18px}
+.fxh{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:8px}
+.fxh small{font:700 12px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--bcn)}
+.fxh b{font:700 14px/1.3 var(--t)}
+.fxr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(251,246,238,.15)}
+.fxr span{font-weight:500}
+.fxr strong{font:400 22px/1 var(--h);white-space:nowrap}
+.fxr em{font-style:normal;font-size:14px;opacity:.75;white-space:nowrap;text-align:right;min-width:9ch}
+.gf{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:start}
+.gf img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gf figcaption{position:absolute;left:10px;bottom:10px;background:rgba(31,29,54,.82);color:#fff;font:700 13px/1 var(--t);padding:7px 10px}
+.gf img{aspect-ratio:3/2!important}
+.th{display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--ink);scrollbar-width:none}
+.th::-webkit-scrollbar{display:none}
+.th button{flex:0 0 auto;width:64px;height:46px;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+.th button img{width:100%;height:100%;object-fit:cover;display:block}
+.th button.on{opacity:1;border-color:var(--c)}
+.th button:focus-visible{outline:2px solid #fff}
+@media (min-width:760px){.th button{width:84px;height:58px}}
+:root{--la:#e0602d;--sea:#1d6aa8;--cab:#c4862a;--maz:#2c8a68;--pv:#8b2f62;--bd:#d63f86}
+.cover h1 em{color:#f2a541}
+.cover .sub b{color:#f2a541}
+.car{margin-top:30px;background:var(--ink);color:var(--pap);display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.car .ci{background:#fff;display:grid;place-items:center;padding:14px}
+.car .ci img{width:100%;max-width:300px}
+.car .cb{padding:20px 20px 22px}
+.car .tag{background:var(--c)}
+.car h3{font-size:clamp(24px,6vw,30px);margin:12px 0 6px}
+.car p{margin:0 0 12px;opacity:.9}
+.car .chips span{background:transparent;border-color:rgba(251,246,238,.5);color:var(--pap)}
+.plan{margin-top:34px}
+.plan>h3{font-size:clamp(26px,7vw,38px)}
+.plan>p{color:var(--mut);margin:6px 0 16px}
+.days{display:grid;gap:16px}
+.day{background:#fff;box-shadow:0 8px 22px rgba(31,29,54,.1);border-left:8px solid var(--c);padding:18px 18px 16px}
+.day small{font:700 12px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.day b{display:block;font:400 22px/1.1 var(--h);margin:6px 0 10px}
+.day ul{margin:0;padding:0;list-style:none}
+.day li{padding:6px 0 6px 0;border-top:1px solid #eee5d6;font-size:15.5px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
+.day li i{font-style:normal;font-weight:700;color:var(--mut)}
+.gfree{margin-top:34px;background:#fff;border:3px solid var(--maz);padding:20px 20px 16px;position:relative}
+.gfree .tag{background:var(--maz)}
+.gfree h3{font-size:clamp(24px,6.5vw,32px);margin:12px 0 6px}
+.gfree>p{color:var(--mut);margin:0 0 10px}
+.gfree dl{margin:0}
+.gfree dt{font-weight:700;margin-top:12px}
+.gfree dt span{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+.gfree dd{margin:4px 0 0;font-size:15.5px}
+.gfree .ok{display:inline-block;background:var(--maz);color:#fff;font:700 11px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;margin-right:6px;vertical-align:2px}
+.gfree .ok.w{background:var(--cab)}
+.bag{margin-top:22px;background:var(--pap2);padding:18px 20px}
+.bag b{font:400 20px/1.1 var(--h)}
+.bag ul{margin:10px 0 0;padding-left:20px}
+.bag li{margin:4px 0;font-size:15.5px}
+.route{margin-top:34px}
+.route>h3{font-size:clamp(26px,7vw,38px)}
+.route>p{color:var(--mut);margin:6px 0 16px}
+.rt{background:#fff;box-shadow:0 8px 22px rgba(31,29,54,.1)}
+.rt div{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid #eee5d6}
+.rt div:first-child{border-top:0}
+.rt small{font:700 12px/1.2 var(--t);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.rt b{font-weight:700}
+.rt span{font:500 14px/1.2 var(--t);color:var(--mut);white-space:nowrap;text-align:right}
+.rt .p b:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--pc);margin-right:8px;vertical-align:0}
+.rt .bd{background:#fdeef5}
+.port{margin-top:40px;scroll-margin-top:20px}
+.port .ph{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;border-bottom:4px solid var(--pc);padding-bottom:8px}
+.port h3{font-size:clamp(30px,8vw,46px);color:var(--pc)}
+.port .ph span{font:700 13px/1.3 var(--t);letter-spacing:.1em;text-transform:uppercase}
+.port .pols{margin-top:18px}
+.port .one{max-width:560px}
+.bday{margin:44px 0 0;background:var(--bd);color:#fff;padding:26px 22px;position:relative;overflow:hidden;scroll-margin-top:20px}
+.bday small{font:700 13px/1.2 var(--t);letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.bday h3{font-size:clamp(38px,11vw,64px);margin:8px 0 10px;max-width:9ch}
+.bday p{margin:0;max-width:34ch;font-size:17px}
+.bday svg{position:absolute;right:-18px;top:14px;width:clamp(120px,32vw,170px);transform:rotate(12deg)}
+.home{margin-top:26px;background:var(--ink);color:var(--pap);padding:18px 20px;font-size:16px}
+.home b{color:#f2a541}
+.inc{margin-top:16px;display:grid;gap:0;background:rgba(251,246,238,.06)}
+.inc div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:11px 16px;border-top:1px solid rgba(251,246,238,.14)}
+.inc div:first-child{border-top:0}
+.inc i{font-style:normal;color:#f2a541;font-weight:700}
+.inc span b{display:block}
+.inc span em{font-style:normal;font-size:14.5px;opacity:.78}
+@media (min-width:760px){
+ .car{grid-template-columns:300px minmax(0,1fr)}
+ .days{grid-template-columns:repeat(3,1fr)}
+ .inc{grid-template-columns:1fr 1fr}
+ .inc div:nth-child(2){border-top:0}
+}
+.stay .sb>.tag{justify-self:start}
+.port .pols.one{grid-template-columns:minmax(0,1fr)!important;max-width:620px}
+.bday svg{position:static;float:right;width:clamp(96px,26vw,150px);margin:-6px -4px 6px 12px;transform:rotate(12deg)}
+#la .band h2{font-size:clamp(46px,12vw,124px)}
+/* portada crucero */
+.cover.sea{background:linear-gradient(180deg,#123f86 0%,#2a64bd 38%,#4682d8 100%);display:block;min-height:0;padding-bottom:0}
+.cover.sea .ctop{opacity:.9}
+.ctxt{padding:clamp(18px,5vw,48px) max(5vw,18px) 0;position:relative;z-index:2;max-width:1040px;margin:0 auto}
+.kick{font:700 14px/1.2 var(--t);letter-spacing:.14em;text-transform:uppercase;color:#ffd84d;margin:0 0 12px}
+.cover.sea h1{font-size:clamp(66px,19vw,170px);line-height:.85;color:#fff;text-shadow:0 6px 30px rgba(10,30,70,.35)}
+.cover.sea h1 em{color:#ffd84d}
+.cover.sea .sub{margin-top:20px;font:500 clamp(18px,2.2vw,22px)/1.35 var(--t);max-width:32ch;color:#fff}
+.cover.sea .sub b{color:#ffd84d}
+.hero{position:relative;margin-top:clamp(-40px,-3vw,-10px)}
+.hero img{width:100%;height:clamp(330px,56vw,720px);object-fit:cover;object-position:42% 62%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
+.hero .cstamp{top:auto;bottom:clamp(70px,10vw,150px);right:max(4vw,12px);transform:rotate(-14deg)}
+.pstrip{display:flex;justify-content:center;gap:clamp(8px,2vw,22px);padding:0 max(4vw,12px) 26px;margin-top:clamp(-70px,-7vw,-40px);position:relative;z-index:3;background:linear-gradient(180deg,transparent 0,transparent 50%,var(--pap) 50%)}
+.sp{background:#fff;padding:6px 6px 26px;width:clamp(78px,21vw,200px);box-shadow:0 12px 26px rgba(10,30,70,.3);transform:rotate(var(--r));position:relative}
+.sp img{width:100%;aspect-ratio:1;object-fit:cover}
+.sp b{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 clamp(9px,1.4vw,12px)/1 var(--t);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+.cover.sea+.pass{padding-top:20px}
+.cover.sea{background:linear-gradient(180deg,#0b3f8f 0%,#1667c4 45%,#2287e2 100%)}
+.hero img{object-position:30% 60%;height:clamp(300px,62vw,760px)}
+@media (min-width:900px){
+ .cover.sea{display:flex;flex-direction:column;min-height:min(100svh,900px);position:relative}
+ .cover.sea .ctop,.cover.sea .ctxt{position:relative;z-index:2}
+ .cover.sea .ctxt{margin:0;padding-left:max(5vw,18px)}
+ .hero{position:absolute;inset:0;margin:0;z-index:0}
+ .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,40,100,.55) 0%,rgba(8,40,100,.15) 38%,transparent 55%);z-index:1}
+ .hero img{height:100%;object-position:50% 70%;-webkit-mask-image:none;mask-image:none}
+ .hero .cstamp{z-index:2;bottom:auto;top:110px}
+ .pstrip{margin-top:auto;justify-content:flex-end;padding-right:max(5vw,18px);background:none;transform:translateY(40px)}
+ .cover.sea{overflow:visible}
+ .cover.sea+.pass{padding-top:70px}
+}
+@media (min-width:900px){.sp{width:150px}.pstrip{transform:translateY(56px)}}
+.cover.sea .sub{text-shadow:0 2px 12px rgba(5,25,70,.75)}
+.kick{text-shadow:0 2px 10px rgba(5,25,70,.6)}
+@media (max-width:899px){.hero .cstamp{bottom:auto;top:16%;right:max(4vw,12px)}}
+@media (max-width:899px){.hero .cstamp{top:1%;width:clamp(78px,21vw,120px)}}
+/* timbre arriba a la derecha y menos aire bajo la línea superior */
+.cover.sea .ctxt{padding-top:6px}
+.cover.sea>.cstamp{position:absolute;top:58px;right:max(5vw,18px);bottom:auto;z-index:4;width:clamp(84px,19vw,150px);transform:rotate(-14deg)}
+.cover.sea>.cstamp.slam:not(.in){transform:scale(1.7) rotate(-30deg)}
+@media (min-width:900px){.cover.sea>.cstamp{top:64px}}
+@media (max-width:899px){
+ .cover.sea>.cstamp{top:54px;width:clamp(84px,22vw,130px)}
+ .kick{max-width:calc(100% - clamp(96px,25vw,150px))}
+}
+.ctop span:last-child{white-space:nowrap}@media (max-width:400px){.ctop{font-size:11px}}
+.car .ci{padding:0;background:#fff}
+.car .ci img{max-width:none;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+@media (min-width:760px){.car{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.car .cb{align-self:center}}
+.car .ci{padding:18px;background:#fff;display:grid;place-items:center}
+.car .ci img{width:100%;max-width:520px;height:auto;aspect-ratio:auto;object-fit:contain}
+.car .ci{display:flex;flex-direction:column;gap:10px}
+.dims{display:flex;justify-content:center;gap:clamp(10px,4vw,28px);width:100%;border-top:1px solid #e6e0d4;padding-top:10px}
+.dims span{font:500 15px/1.2 var(--t);color:var(--ink);text-align:center;white-space:nowrap}
+.dims b{display:block;font:700 11px/1.2 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+.strip .fin{text-align:center;max-width:34ch;margin:14px auto 0;text-wrap:balance}
+.stamps a small{text-wrap:balance}
+@media (max-width:520px){
+ .tk .row>div:first-child{grid-column:1/-1}
+ .tk .row strong{font-size:19px;white-space:nowrap}
+ .rt div{grid-template-columns:60px minmax(0,1fr) auto;padding:12px 14px}
+}
+@media (max-width:520px){
+ .tk .row>div:nth-child(2){grid-column:1/-1}
+ .tk .row>div:nth-child(n+3) strong{font-size:17px}
+ .tk .tag{font-size:11px}
+ .rt b{font-size:15px}.rt span{font-size:13px}
+}
+.card .cap i{white-space:nowrap}
+@media (max-width:899px){
+
+ .cover.sea .sub{margin-top:14px;font-size:17px}
+ .kick{margin-bottom:8px}
+ .hero{margin-top:-72px}
+ .hero img{height:clamp(250px,68vw,330px);object-position:30% 72%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}
+ .pstrip{margin-top:-62px;padding-bottom:18px}
+ .sp{width:clamp(70px,20vw,120px);padding:5px 5px 22px}
+}
+@media (max-width:899px){
+ .hero img{height:clamp(260px,72vw,350px);object-position:30% 66%}
+ .pstrip{margin-top:-30px}
+}
+@media (max-width:899px){.pstrip{margin-top:-6px}}
+@media (min-width:760px){#mustLA>.pc:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}}
+.mi{margin-top:16px;background:#fff;color:var(--ink);border-top:8px solid #ffd84d}
+.mh{padding:18px 20px 10px}
+.mh .tag{background:#ffd84d;color:var(--ink)}
+.mh h3{font-size:clamp(22px,6vw,28px);margin:12px 0 6px}
+.mh p{margin:0;color:var(--mut);font-size:15.5px}
+.mr{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:11px 20px;border-top:1px solid #eee5d6;font-size:15px}
+.mr span{color:var(--mut)}
+.mr b{white-space:nowrap}
+.mr.t{background:var(--pap)}
+.mr.t span{color:var(--ink);font-weight:700}
+.mr.t b{font:400 18px/1.2 var(--h)}
+.mn{margin:0;padding:12px 20px 16px;font-size:14.5px;color:var(--mut);border-top:1px solid #eee5d6}
+.note+.mi{margin-top:22px}
+@media (max-width:520px){.mr{flex-direction:column;align-items:flex-start;gap:2px}}
+/* timbres como botones */
+.sw{padding:0 34px}
+.sa{width:42px;height:42px;top:50%}
+.sa.l{left:-8px}.sa.r{right:-8px}
+.stamps{gap:12px;padding:14px 4px 18px}
+.stamps a{flex:0 0 calc(50% - 6px);background:#fff;border-radius:18px;padding:14px 8px 12px;box-shadow:0 6px 16px rgba(31,29,54,.12),0 0 0 1px rgba(31,29,54,.06);transition:transform .15s,box-shadow .15s}
+.stamps a:active{transform:scale(.96);box-shadow:0 2px 6px rgba(31,29,54,.15)}
+@media (hover:hover){.stamps a:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(31,29,54,.18)}}
+.stamps a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stamps a svg{width:min(150px,100%)}
+.stamps a small{font-size:14px;margin-top:8px}
+.stamps a small:after{content:"Ver ›";display:block;margin:8px auto 0;width:max-content;font:700 12px/1 var(--t);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--ink);padding:7px 12px;border-radius:99px}
+@media (min-width:560px){.stamps a{flex-basis:calc(33.333% - 8px)}}
+@media (min-width:860px){.stamps a{flex-basis:calc(20% - 10px)}}
+.stamps a small{white-space:nowrap}@media (max-width:400px){.stamps a small{font-size:12.5px}}
+.guide{margin-top:22px;background:#fff;border-left:6px solid var(--la);box-shadow:0 8px 22px rgba(31,29,54,.08)}
+.guide summary{cursor:pointer;padding:16px 18px;font:700 16px/1.3 var(--t);list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary:after{content:"+";font:400 22px/1 var(--h);color:var(--la)}
+.guide[open] summary:after{content:"–"}
+.guide p{margin:0;padding:0 18px 14px;font-size:15.5px}
+.guide p b{display:block;color:var(--la)}
+.car .cb p+p{margin-top:-4px}
+@media (min-width:760px){.days{grid-template-columns:minmax(0,1fr)}.day li{grid-template-columns:64px minmax(0,1fr)}}
+.day li span b{color:var(--ink)}
+.day li i{line-height:1.35}
+@media (min-width:760px){.day li{grid-template-columns:78px minmax(0,1fr)}}
+.day li span b{display:inline;font:700 15.5px/1.5 var(--t);margin:0;color:var(--ink)}
+.onb .bvw{position:relative;background:#0b2a55}
+.onb .bv{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.onb .bvl{position:absolute;left:12px;bottom:12px;background:rgba(8,40,100,.72);color:#fff;font:700 12px/1 var(--t);letter-spacing:.04em;text-transform:uppercase;padding:7px 10px;border-radius:99px}
+.onb .gw{margin-top:4px}
+.gf .zm{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(31,29,54,.72);display:grid;place-items:center;pointer-events:none}
+.gf .zm svg{width:18px;height:18px}
+#lb{position:fixed;inset:0;z-index:999;background:rgba(10,12,28,.97);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:56px 12px 64px}
+#lb[hidden]{display:none}
+#lb figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center}
+#lb img{max-width:100%;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);object-fit:contain;display:block;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#lb figcaption{color:#fff;font:700 15px/1.35 var(--t);margin-top:12px;text-align:center}
+#lb .lx{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:400 30px/1 var(--t);cursor:pointer}
+#lb .lp,#lb .ln{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#1f1d36;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#lb .lp svg,#lb .ln svg{width:22px;height:22px}
+#lb .lp{left:10px}#lb .ln{right:10px}
+#lb.one .lp,#lb.one .ln,#lb.one .lc{display:none}
+#lb .lc{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font:700 13px/1 var(--t);background:rgba(255,255,255,.14);padding:7px 11px;border-radius:99px}
+@media(max-width:600px){#lb{padding:56px 0 64px}#lb .lp,#lb .ln{top:auto;bottom:8px;transform:none;width:42px;height:42px}#lb .lp{left:14px}#lb .ln{right:14px}}
+.hello h2{font-size:clamp(30px,7.6vw,50px);line-height:1.04}
+.hello h2 span{display:block;font:700 clamp(19px,4.8vw,26px)/1.25 var(--t);color:var(--sea);margin-top:10px;letter-spacing:0;text-transform:none}
+.hello p{max-width:60ch}
+.hello h2,.hello h2 span{text-wrap:balance}
+@media(max-width:430px){.hello h2 span{font-size:17.5px}}
+.appx{margin-top:34px;background:#14234a;color:#fff;display:grid;gap:26px;padding:26px 22px 0;overflow:hidden;box-shadow:0 10px 26px rgba(31,29,54,.18)}
+.appx .tag{background:#ffd84d;color:#14234a}
+.appx h3{font:400 clamp(26px,7vw,36px)/1.05 var(--h);margin:12px 0 8px;color:#fff}
+.appx .ax>p{margin:0 0 14px;color:#d5def0;font-size:16.5px}
+.appx ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.appx li{display:flex;gap:12px;align-items:flex-start}
+.appx li i{flex:0 0 38px;height:38px;border-radius:12px;background:rgba(255,216,77,.14);color:#ffd84d;display:grid;place-items:center}
+.appx li i svg{width:21px;height:21px}
+.appx li span{font-size:15px;color:#d5def0;line-height:1.4}
+.appx li b{display:block;color:#fff;font:700 16px/1.3 var(--t)}
+.appx .ph{justify-self:center;width:250px;background:#0a0f1f;border-radius:34px 34px 0 0;padding:10px 10px 0;box-shadow:0 -6px 30px rgba(0,0,0,.35);margin-top:4px}
+.appx .scr{background:#faf6ee;border-radius:26px 26px 0 0;overflow:hidden;color:#1f1d36;font-family:var(--t)}
+.appx .st{display:flex;justify-content:space-between;font:700 10px/1 var(--t);padding:10px 14px 6px}
+.appx .st .off{color:#2c8a68}
+.appx .hd{padding:2px 14px 8px}
+.appx .hd small{display:block;font-size:10px;color:#6b6880}
+.appx .hd b{font:400 20px/1.1 var(--h)}
+.appx .mp{display:block;width:100%}
+.appx .it{display:flex;gap:9px;align-items:center;padding:8px 12px;border-bottom:1px solid #ece5d6}
+.appx .it i{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.appx .it span{font-size:10.5px;color:#6b6880;line-height:1.3}
+.appx .it b{display:block;font-size:12px;color:#1f1d36}
+.appx .tb{display:flex;justify-content:space-around;padding:9px 6px 12px;font:700 10px/1 var(--t);color:#8b879c}
+.appx .tb .on{color:#1d6aa8}
+@media(min-width:760px){.appx{grid-template-columns:1.25fr 1fr;padding:34px 34px 0 36px;align-items:end}.appx .ax{padding-bottom:34px;align-self:center}.appx .ph{width:270px}}
+.appx .it.au i{width:22px;height:22px;flex:0 0 22px;background:#e0602d;color:#fff;font:700 9px/22px var(--t);text-align:center;padding-left:2px}
+
+:root{--mad:#b5452f;--lux:#c27a1e;--nil:#2a8585;--cai:#8a5a33;--mad2:#7a3b5e;--sea:#2a8585;--egpap:#f6ecdf}
+/* Portada de arcilla */
+.cover.sea{background:#f3dcc2}
+.cover.sea .ctop{color:#7a3a22;opacity:1}
+.cover.sea h1{color:#a8472c;text-shadow:0 2px 0 rgba(255,245,235,.7);font-size:clamp(70px,21vw,170px)}
+.cover.sea h1 em{color:#2a8585}
+.cover.sea .kick{color:#2a6f6c;text-shadow:none}
+.cover.sea .sub{color:#3a2a22;text-shadow:none;max-width:26ch}
+.cover.sea .sub b{color:#a8472c}
+.cover.sea{min-height:0;display:block;background:#f2dcc3}
+.cover.sea .hero{position:relative;inset:auto;margin:14px 0 0;z-index:1}
+.cover.sea .hero:before{display:none}
+.cover.sea .hero img{display:block;width:100%;height:auto;aspect-ratio:750/865;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
+@media (min-width:700px){.cover.sea .hero img{aspect-ratio:16/8;object-position:50% 38%}}
+.cover.sea .pstrip{margin-top:-58px;position:relative;z-index:3;transform:none;padding-bottom:0}
+.cover.sea>.cstamp{top:58px}
+.cover.sea+.pass{padding-top:40px}
+.day li:has(> i:empty){grid-template-columns:minmax(0,1fr)}
+.day li > i:empty{display:none}
+/* Bloques propios */
+.nope{margin-top:18px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.35);padding:14px 16px}
+.nope b{display:block;font:400 19px/1.1 var(--h);margin-bottom:8px}
+.nope li{margin:6px 0 0 18px;font-size:15.5px;opacity:.92}
+.cata{margin:16px 0 0;padding:14px 16px;background:#fff;border-left:4px solid var(--c);box-shadow:0 6px 14px rgba(31,29,54,.08);font-size:16px}
+.cata small{display:block;font:700 12px/1 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.cata p{margin:8px 0 0}
+.guide h4{margin:14px 18px 0;font:700 16px/1.2 var(--t);color:var(--c)}
+.guide table{margin:8px 18px 14px;border-collapse:collapse;font-size:15px;width:calc(100% - 36px)}
+.guide td{border-top:1px solid rgba(0,0,0,.1);padding:8px 6px;vertical-align:top}
+.guide td:first-child{font-weight:700;white-space:nowrap}
+.fx .fxr em{white-space:nowrap}
+.pt .a .n{white-space:nowrap}
+.pt .a .pp{display:block;font:700 14px/1.2 var(--t);letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:2px}
+.both{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(31,29,54,.2);font-size:16px}
+.both b{font:400 24px/1 var(--h)}
+</style>
+</head>
+<body>
+
+<header class="cover sea">
+ <div class="ctop"><span>Catalina Rozas · Viajes a la medida</span><span>Abr 2027</span></div>
+ <svg class="cstamp slam" id="cst" viewBox="0 0 200 200" aria-hidden="true"></svg>
+ <div class="ctxt">
+  <p class="kick">Madrid · Luxor · el Nilo · El Cairo</p>
+  <h1>Egipto</h1>
+  <p class="sub">Quince días entre templos, el Nilo y las pirámides, para <b>María Teresa y Pablo</b>. Esta es la propuesta.</p>
+ </div>
+ <div class="hero"><img src="img/hero-egipto.jpg" alt="Ilustración del Nilo en Luxor con templo, pirámides, crucero y faluca" fetchpriority="high"></div>
+ <div class="pstrip" id="fan"></div>
+</header>
+
+<section class="pass">
+ <div class="wrap">
+  <div class="ticket rv">
+   <div class="tk">
+    <span class="tag">Pase de abordar · LATAM y Egyptair</span>
+    <div class="big"><span>SCL</span><svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="M2 15H108" stroke="#1f1d36" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M104 7l12 8-12 8z" fill="#1f1d36"/></svg><span>LXR</span></div>
+    <div class="row">
+     <div><small>Pasajeros</small><strong>María Teresa y Pablo · 2</strong></div>
+     <div><small>Viaje</small><strong>14 noches</strong></div>
+     <div><small>Ida · jue 1 abr</small><strong>20:00 → Madrid</strong></div>
+     <div><small>Vuelta · jue 15 abr</small><strong>13:15 → 20:45</strong></div>
+    </div>
+   </div>
+   <div class="stub" id="stub"><b id="days">112</b><span id="dl">días para despegar</span><div class="bars" aria-hidden="true"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="hello">
+ <div class="wrap">
+  <h2 class="rv">Del Nilo a las pirámides:<span>con Madrid a la ida y a la vuelta</span></h2>
+  <p class="rv">Una tarde de descanso en Madrid para reponerse del vuelo, dos noches frente al Nilo en Luxor, cuatro noches de crucero entre templos hasta Asuán, cuatro noches en El Cairo con las pirámides y el Gran Museo, y dos días en el barrio más elegante de Madrid antes de volver. Todo con guía en español y traslados incluidos en Egipto.</p>
+ </div>
+</section>
+
+<section class="strip">
+ <div class="wrap">
+  <h2 class="rv">Su pasaporte</h2>
+  <p class="via rv">Un timbre por parada. Toquen uno para ir directo.</p>
+  <div class="sw rv"><button class="sa l" id="sl" aria-label="Timbres anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="stamps" id="stamps"></div><button class="sa r" id="sr" aria-label="Más timbres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  
+  <p class="via fin">Jueves 15: desde Madrid vuelan a Santiago a las 13:15 y llegan a las 20:45.</p>
+ </div>
+</section>
+
+<main>
+<section class="city" id="madrid1" style="--c:var(--mad)"><div class="band"><div class="wrap"><div class="no">Parada 1 · 1 noche</div><h2>Madrid</h2><p class="when">Viernes 2 de abril. Aterrizan a las 14:00 y les queda toda la tarde luminosa de abril por delante.</p></div></div><div class="post"><svg class="bst slam" id="bst-mad1" viewBox="0 0 200 200" aria-hidden="true"></svg><figure class="card rv" style="margin:0"><img src="img/mol-almendros.jpg" alt="Madrid" loading="lazy"><figcaption class="cap"><span>Saludos desde Madrid</span><i>2 ABR</i></figcaption></figure><article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos" id="galM"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thM"></div><div class="sb"><span class="tag">Su casa en Madrid · 1 noche</span><h3>Meliá Avenida América</h3><div class="zone">Calle Juan Ignacio Luca de Tena · a unos 15 minutos del aeropuerto</div><div class="chips"><span>Shuttle gratis al aeropuerto</span><span>Sauna y masajes</span><span>Restaurante mediterráneo Uno</span><span>Piano bar</span><span>Spa solo para adultos</span></div><div class="room">Si bien está a unos 15 minutos del aeropuerto en lugar de 5, el Meliá Avenida América sí cuenta con un área de bienestar con sauna y servicio de masajes y tratamientos de belleza (con costo adicional y reserva previa).</div></div></article><div class="plan"><h3 class="rv">Su tarde en Madrid</h3><p class="rv">Cronograma sugerido para esa tarde y noche.</p><div class="days"><div class="day rv"><small>Viernes 2 de abril</small><b>Llegada, parque, masaje y cena</b><ul><li><i>14:00<br>15:15</i><span><b>Aterrizaje, equipaje y traslado:</b> entre salir del avión, pasar controles y recoger maletas suele pasar alrededor de una hora. Desde Barajas al Meliá Avenida América son unos 15 minutos en taxi, o pueden usar el shuttle gratuito del hotel si coincide con su horario.</span></li><li><i>15:15<br>16:30</i><span><b>Check-in y descanso en la habitación:</b> llegarán justo a la hora oficial de entrada (15:00 h), por lo que podrán instalarse, darse una ducha o descansar un rato del viaje.</span></li><li><i>16:30<br>18:30</i><span><b>Paseo por el parque:</b> es el mejor tramo del día en abril en Madrid (temperatura agradable y sol suave). Caminan unos 12–15 minutos hasta la Quinta de los Molinos o la Quinta de Torre Arias para dar un paseo tranquilo de una hora y regresar con luz de sobra.</span></li><li><i>18:45<br>20:00</i><span><b>Masaje o zona de bienestar:</b> al volver al hotel, tienen tiempo ideal para un masaje relajante o un rato en la sauna antes de cenar.</span></li><li><i>20:30<br>21:30</i><span><b>Cena en el restaurante Uno del hotel:</b> en España las cenas suelen empezar a partir de las 20:00 o 20:30 h, así que encaja perfecto para cenar sin prisas y irse a dormir temprano.</span></li></ul></div></div><div class="cata rv"><small>Para asegurar todo</small>Reservar el masaje con antelación: si quieren tomar un masaje alrededor de las 18:45 o 19:00 h, es recomendable escribir al hotel unos días antes para bloquear esa franja horaria.</div></div><div class="corners"><h3 class="rv">Dos parques a un paseo</h3><p class="rv">Dos «oasis escondidos» fuera del circuito turístico de Madrid, conectados por la Puerta Entrequintas.</p><div class="pols"><div class="pc rv" style="--r:-1.4deg"><img src="img/mol-sendero.jpg" alt="Quinta de los Molinos" loading="lazy"><b>Quinta de los Molinos</b><p>Es más arreglada, luminosa y cómoda si quieren tener baños a mano o sentarse a tomar un café en una terraza dentro del parque.</p></div><div class="pc rv" style="--r:1.5deg"><img src="img/tor-cedro.jpg" alt="Quinta de Torre Arias" loading="lazy"><b>Quinta de Torre Arias</b><p>Justo al lado, separadas apenas por una calle: es ideal si buscan silencio total, sombra frondosa y un paseo más campestre y contemplativo.</p></div></div><details class="guide rv"><summary>Lo que cuentan los viajeros de los dos parques</summary>
+   <h4>Quinta de los Molinos: el jardín romántico y florido</h4>
+   <p><b>Lo que más enamora.</b> Su estética de jardín mediterráneo con olivos, pinos, estanques con patos, un palacete de estilo modernista y sus curiosos molinos de viento históricos. Quienes van en primavera (especialmente entre marzo y abril) comentan el aroma de los lilos y el colorido de los árboles en flor tras pasar el pico de los almendros.</p>
+   <p><b>Comodidad y servicios.</b> Gustan mucho sus senderos anchos, accesibles y bien señalizados para caminar sin esfuerzo, además de contar con baños públicos y una cafetería con terraza agradable (La Quinta Cocina) dentro del recinto.</p>
+   <p><b>Las pocas críticas.</b> Algunos viajeros señalan que los fines de semana soleados (sobre todo en época de floración) puede llenarse de familias y fotógrafos, perdiendo parte de su calma habitual.</p>
+   <img src="img/tor-talla.jpg" alt="Talla de madera en la Quinta de Torre Arias" loading="lazy" style="width:calc(100% - 36px);margin:4px 18px 12px;aspect-ratio:3/2;object-fit:cover">
+   <h4>Quinta de Torre Arias: el secreto silvestre y rural</h4>
+   <p><b>Lo que más enamora.</b> Su carácter de antigua finca agropecuaria nobiliaria: los turistas destacan la sensación de estar en pleno campo sin salir de la ciudad, con huertas históricas, antiguos invernaderos, tallas de madera escondidas junto a los senderos y una monumental encina de más de 300 años. En abril, muchos resaltan el espectáculo de los «árboles del amor» con pétalos rosas cubriendo los caminos y el olor de los lilos.</p>
+   <p><b>Calma absoluta.</b> Al ser un parque de acceso peatonal estricto (no se permiten bicicletas ni perros en su interior), los visitantes agradecen la paz y seguridad para pasear sin sobresaltos.</p>
+   <p><b>Las pocas críticas.</b> Algunos reseñadores mencionan que, al ser un jardín más rústico y en proceso paulatino de restauración, no tiene cafetería propia en su interior y ciertas zonas del palacio histórico permanecen valladas por obras.</p>
+   <p>Ambos parques están conectados por una puerta peatonal interior (Puerta Entrequintas), por lo que pueden entrar por uno y cruzar al otro sin salir a la avenida. La Quinta de los Molinos abre todos los días de 6:30 a 22:00; la de Torre Arias, de martes a domingo de 10:00 a 20:30.</p>
+  </details></div><div class="bag rv"><b>Si prefieren no caminar de noche</b><p style="margin:6px 0 0;font-size:15.5px;color:var(--mut)">El Meliá Avenida América cuenta con su propio restaurante mediterráneo (Uno), un piano bar tranquilo para tomar una copa y el acceso a su spa solo para adultos. Si buscan escaparates de tiendas o plazas animadas, conviene tomar un taxi de 15 minutos hacia el Barrio de Salamanca (calle Goya o Velázquez) o el centro.</p></div></div></section>
+<section class="city" id="luxor" style="--c:var(--lux)"><div class="band"><div class="wrap"><div class="no">Parada 2 · 2 noches</div><h2>Luxor</h2><p class="when">Sábado 3 y domingo 4 de abril. Vuelo de Egyptair Madrid–Luxor a las 14:00 y llegada a las 19:00, con asistencia y traslado al hotel.</p></div></div><div class="post"><svg class="bst slam" id="bst-lux" viewBox="0 0 200 200" aria-hidden="true"></svg><figure class="card rv" style="margin:0"><img src="img/luxor.jpg" alt="Luxor" loading="lazy"><figcaption class="cap"><span>Saludos desde Luxor</span><i>3–5 ABR</i></figcaption></figure><article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos" id="galL"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thL"></div><div class="sb"><span class="tag">Su casa en Luxor · 2 noches</span><h3>Hilton Luxor Resort &amp; Spa</h3><div class="zone">A orillas del Nilo · alojamiento y desayuno</div><div class="chips"><span>Frente al Nilo</span><span>Piscinas entre palmeras</span><span>Spa</span><span>Desayuno incluido</span><span>Check-in 15:00 · check-out 12:00</span></div><div class="room">Hilton Luxor o similar, en régimen de alojamiento y desayuno.</div></div></article><div class="plan"><h3 class="rv">Su plan en Luxor</h3><p class="rv">Días 1 y 2 del programa.</p><div class="days"><div class="day rv"><small>Sábado 3 de abril</small><b>Llegada a Luxor</b><ul><li><i>19:00</i><span>Llegada al Aeropuerto de Luxor. Recepción por un asistente de habla hispana y traslado hasta el hotel. Alojamiento.</span></li></ul></div><div class="day rv"><small>Domingo 4 de abril</small><b>Día libre en Luxor</b><ul><li><i></i><span>Desayuno en el hotel. Día libre para disfrutar de la ciudad a su ritmo o realizar tours opcionales.</span></li></ul></div></div></div></div></section>
+<section class="city" id="crucero" style="--c:var(--nil)"><div class="band"><div class="wrap"><div class="no">Parada 3 · 4 noches en el Nilo</div><h2>Crucero</h2><p class="when">Del lunes 5 al viernes 9 de abril, navegando de Luxor a Asuán en régimen de pensión completa.</p></div></div><div class="post"><svg class="bst slam" id="bst-nil" viewBox="0 0 200 200" aria-hidden="true"></svg><figure class="card rv" style="margin:0"><img src="img/faluca.jpg" alt="el Nilo" loading="lazy"><figcaption class="cap"><span>Saludos desde el Nilo</span><i>5–9 ABR</i></figcaption></figure><article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos" id="galC"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thC"></div><div class="sb"><span class="tag">Su casa en el Nilo · 4 noches</span><h3>Nile Style</h3><div class="zone">Motonave de Luxor a Asuán · o similar</div><div class="chips"><span>Pensión completa (sin bebidas)</span><span>Piscina en cubierta</span><span>Guía en español en las visitas</span><span>Fiesta temática egipcia</span><span>Espectáculo nubio</span><span>Check-in 13:00 · check-out 08:00</span></div><div class="room">Las visitas del crucero vienen incluidas: Luxor, Edfu, Kom Ombo y Asuán.</div></div></article><div class="route"><h3 class="rv">La ruta</h3><p class="rv">Río arriba, de Luxor a Asuán, con una visita cada día.</p>
+   <div class="rt rv">
+    <a href="#p-luxor" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--lux)"><small>Lun 5</small><b>Luxor · Karnak y Luxor</b><span>embarque</span></div></a>
+    <a href="#p-oeste" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--cai)"><small>Mar 6</small><b>Valle de los Reyes</b><span>zarpe ~13:00</span></div></a>
+    <div><small>Mar 6</small><b>Esclusa de Esna</b><span>navegación</span></div>
+    <a href="#p-edfu" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--nil)"><small>Mié 7</small><b>Edfu y Kom Ombo</b><span>fiesta egipcia</span></div></a>
+    <a href="#p-asuan" style="display:contents;color:inherit;text-decoration:none"><div class="p" style="--pc:var(--mad)"><small>Jue 8</small><b>Asuán</b><span>espectáculo nubio</span></div></a>
+    <div><small>Vie 9</small><b>Desembarque en Asuán</b><span>~08:00</span></div>
+   </div></div><div class="plan"><h3 class="rv">Día a día a bordo</h3><p class="rv">Días 3 a 6 del programa (D desayuno, A almuerzo, C cena).</p><div class="days"><div class="day rv"><small>Lunes 5 de abril · D, A, C</small><b>Crucero – Luxor</b><ul><li><i></i><span>Desayuno en el hotel / box. Visita al Templo de Karnak o los Templos del Karnak considerado el templo más grande de Egipto, con su avenida de carneros y su sala de 132 columnas y visita al Templo de Luxor dedicado al dios Amón - Ra, donde destaca la avenida de las esfinges, el Obelisco con más de 25 metros de altura, las estatuas de Ramsés II y la Naos. Traslado a la motonave y embarque. Almuerzo a bordo. Cena y noche a bordo en Luxor.</span></li></ul></div><div class="day rv"><small>Martes 6 de abril · D, A, C</small><b>Crucero – Luxor – Esna – Edfu</b><ul><li><i></i><span>Régimen de pensión completa a bordo. Visita al Valle de los Reyes donde se encuentran las tumbas de los reyes del imperio nuevo cuando era Tebas capital de Egipto, visita al templo funerario de Hatshepsut. En el recinto, podremos admirar las capillas dedicadas a Amenardis I, Shepenupet II y Nitocris I. Después, nos encontramos con los Colosos de Memnón, dos colosos sedentes del faraón Ramsés II, de los que solo quedan fragmentos de la base y del torso de 17 metros de altura. Navegación hacia Esna y paso de la esclusa. Navegación hacia Edfu. Cena y noche a bordo en Edfu.</span></li></ul></div><div class="day rv"><small>Miércoles 7 de abril · D, A, C</small><b>Crucero – Edfu – Kom Ombo – Asuán</b><ul><li><i></i><span>Régimen de pensión completa a bordo. Visita al Templo de Horus. Es el templo mejor conservado de Egipto y el más importante después del de Karnak. Una de sus características más curiosas es la iluminación del templo, con habitaciones cada vez más pequeñas que impedían el paso de la luz gradualmente hasta llegar al oscuro santuario, que recibe la iluminación sólo desde el eje. Navegación hacia Kom Ombo. Visita al templo dedicado a los dioses Sobek y Haroeris. En este templo destaca sobre todo el relieve de los instrumentos medicinales. Con el paso de los años, a la gente de este pueblo no les gustaba ser asociados a un dios que representa el mal (Sobek), por eso le agregaron otro dios, Haroeris, como hermano suyo y socio en el culto del templo. Cuenta la leyenda que Sobek, el hermano malvado, maquinaba contra su hermano Haroeris y la población al ver a su dios amado abandonar el pueblo, también partió hasta dejar el pueblo completamente desértico. Navegación hacia Asuán. Cena y noche a bordo en Asuán.</span></li></ul></div><div class="day rv"><small>Jueves 8 de abril · D, A, C</small><b>Crucero – Asuán</b><ul><li><i></i><span>Régimen de pensión completa. Visita a la Alta Presa considerada como la presa más grande del mundo en su momento con un cuerpo de 3800 metros y 111 metros de altura, visita al Obelisco Inacabado con su altura de 42 metros y peso de 1176 toneladas en las canteras de granito rosa y visita al templo de Philae o templo de la diosa Isis construido en la época griega y trasladado a la isla Agilkia para salvarlo de las aguas del Nilo después de hacer la presa. Paseo en faluca alrededor de las islas de Asuán. Noche a bordo en Asuán.</span></li></ul></div></div></div><div class="port" id="p-luxor" style="--pc:var(--lux)"><div class="ph rv"><h3>Luxor</h3><span>Lunes 5 · Karnak y Luxor</span></div><div class="pols"><div class="pc rv" style="--r:-1.4deg"><img src="img/karnak.jpg" alt="Templo de Karnak" loading="lazy"><b>Templo de Karnak</b><p>El templo más grande de Egipto, con su avenida de carneros y su sala de 132 columnas.</p></div><div class="pc rv" style="--r:1.5deg"><img src="img/luxor.jpg" alt="Templo de Luxor" loading="lazy"><b>Templo de Luxor</b><p>Dedicado al dios Amón-Ra: la avenida de las esfinges, un obelisco de más de 25 metros y las estatuas de Ramsés II.</p></div></div></div><div class="port" id="p-oeste" style="--pc:var(--cai)"><div class="ph rv"><h3>Orilla oeste</h3><span>Martes 6 · temprano</span></div><div class="pols"><div class="pc rv" style="--r:-1.4deg"><img src="img/valle.jpg" alt="Valle de los Reyes" loading="lazy"><b>Valle de los Reyes</b><p>Las tumbas de los reyes del imperio nuevo, cuando Tebas era la capital de Egipto.</p></div><div class="pc rv" style="--r:1.5deg"><img src="img/hatshepsut.jpg" alt="Templo de Hatshepsut" loading="lazy"><b>Templo de Hatshepsut</b><p>El templo funerario de la reina faraón, al pie de los acantilados.</p></div><div class="pc rv" style="--r:-1.2deg"><img src="img/colosos.jpg" alt="Colosos de Memnón" loading="lazy"><b>Colosos de Memnón</b><p>Dos colosos sedentes que custodian la llanura desde hace más de 3.000 años.</p></div></div></div><div class="port" id="p-edfu" style="--pc:var(--nil)"><div class="ph rv"><h3>Edfu y Kom Ombo</h3><span>Miércoles 7</span></div><div class="pols"><div class="pc rv" style="--r:-1.4deg"><img src="img/edfu.jpg" alt="Templo de Horus en Edfu" loading="lazy"><b>Templo de Horus en Edfu</b><p>El templo mejor conservado de Egipto. Se llega habitualmente en calesa o en un traslado corto desde el muelle.</p></div><div class="pc rv" style="--r:1.5deg"><img src="img/komombo.jpg" alt="Templo de Kom Ombo" loading="lazy"><b>Templo de Kom Ombo</b><p>Dedicado a Sobek y Haroeris, a orillas del río. Destaca el relieve de los instrumentos medicinales.</p></div></div></div><div class="port" id="p-asuan" style="--pc:var(--mad)"><div class="ph rv"><h3>Asuán</h3><span>Jueves 8</span></div><div class="pols"><div class="pc rv" style="--r:-1.4deg"><img src="img/filae.jpg" alt="Templo de Philae" loading="lazy"><b>Templo de Philae</b><p>El templo de la diosa Isis, al que se llega en lancha motora.</p></div><div class="pc rv" style="--r:1.5deg"><img src="img/barco.jpg" alt="Paseo en faluca" loading="lazy"><b>Paseo en faluca</b><p>La vela tradicional del Nilo, alrededor de las islas de Asuán.</p></div><div class="pc rv" style="--r:-1.2deg"><img src="img/presa.jpg" alt="La Alta Presa" loading="lazy"><b>La Alta Presa</b><p>3.800 metros de largo y 111 de alto: la más grande del mundo en su momento.</p></div><div class="pc rv" style="--r:1.3deg"><img src="img/obelisco.jpg" alt="El Obelisco Inacabado" loading="lazy"><b>El Obelisco Inacabado</b><p>42 metros y 1.176 toneladas, todavía en la cantera de granito rosa.</p></div></div></div></div></section>
+<section class="city" id="cairo" style="--c:var(--cai)"><div class="band"><div class="wrap"><div class="no">Parada 4 · 4 noches</div><h2>El Cairo</h2><p class="when">Del viernes 9 al martes 13 de abril. Vuelo doméstico Asuán–El Cairo incluido, con recepción y traslado al hotel.</p></div></div><div class="post"><svg class="bst slam" id="bst-cai" viewBox="0 0 200 200" aria-hidden="true"></svg><figure class="card rv" style="margin:0"><img src="img/giza.jpg" alt="El Cairo" loading="lazy"><figcaption class="cap"><span>Saludos desde El Cairo</span><i>9–13 ABR</i></figcaption></figure><article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos" id="galS"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thS"></div><div class="sb"><span class="tag">Su casa en El Cairo · 4 noches</span><h3>Sheraton Cairo</h3><div class="zone">Edificio norte · junto al Nilo · alojamiento y desayuno</div><div class="chips"><span>Vista al Nilo</span><span>Desayuno incluido</span><span>Frente a la isla de Gezira</span><span>Check-in 15:00 · check-out 12:00</span></div><div class="room">Sheraton Cairo, edificio norte, o similar, en régimen de alojamiento y desayuno.</div></div></article><div class="plan"><h3 class="rv">Su plan en El Cairo</h3><p class="rv">Días 7 a 11 del programa.</p><div class="days"><div class="day rv"><small>Viernes 9 de abril · D</small><b>Desembarque en Asuán – El Cairo</b><ul><li><i></i><span>Desembarque después del desayuno. Mañana libre. A la hora prevista traslado al Aeropuerto de Asuán para tomar un vuelo con destino a El Cairo. Recepción, asistencia. Traslado al hotel y alojamiento.</span></li></ul></div><div class="day rv"><small>Sábado 10 de abril · D, A</small><b>El Cairo – Pirámides</b><ul><li><i></i><span>Desayuno en el hotel. Por la mañana realizaremos una visita panorámica de las Tres Pirámides de Guiza: Keops, Kefren y Micerinos, el conjunto arquitectónico considerado como el más importante de las Siete Maravillas del Mundo Antiguo. Admiraremos la Gran Esfinge con cabeza humana atribuida al rey Kefren y cuerpo de león y visitaremos el Templo de Kefren. Almuerzo en un restaurante típico. Traslado al hotel y alojamiento.</span></li></ul></div><div class="day rv"><small>Domingo 11 de abril · D, A</small><b>El Cairo – Gran Museo</b><ul><li><i></i><span>Desayuno en el hotel. Visita guiada al Gran Museo (GEM), que es el museo más grande de todo el mundo. En la visita, vamos a ver el patio del Museo que incluye la gran estatua del Rey Ramsés II, la Gran Escalera y las 13 galerías recién inauguradas. Almuerzo en un restaurante típico. Traslado al hotel y alojamiento.</span></li></ul></div><div class="day rv"><small>Lunes 12 de abril · D, A</small><b>El Cairo – Visita por la ciudad</b><ul><li><i></i><span>Desayuno en el hotel. Por la mañana realizaremos una visita cultural de la ciudad para conocer la Ciudadela de Saladino, declarada Patrimonio de la Humanidad y que cuenta con la mezquita de Mohamed Ali o «mezquita de alabastro». Continuaremos nuestras visitas de hoy conociendo el barrio copto que es donde se encuentra la iglesia de San Sergio, lugar donde se refugió la Sagrada Familia. Almuerzo en un restaurante típico y tiempo libre para realizar compras en el famoso mercado de Khan el-Khalili. Traslado al hotel. Alojamiento.</span></li></ul></div><div class="day rv"><small>Martes 13 de abril · D</small><b>El Cairo – Aeropuerto</b><ul><li><i></i><span>Desayuno en el hotel. Check-out y traslado al Aeropuerto Internacional de El Cairo para volar a Madrid.</span></li></ul></div></div><p class="rv" style="font-size:15px;color:var(--mut);margin-top:10px">El orden de las visitas se puede cambiar sin afectar al contenido.</p></div><div class="corners"><h3 class="rv">Imperdibles</h3><p class="rv">Lo que van a ver en El Cairo, con guía en español.</p><div class="pols"><div class="pc rv" style="--r:-1.4deg"><img src="img/giza.jpg" alt="Las Pirámides de Guiza" loading="lazy"><b>Las Pirámides de Guiza</b><p>Keops, Kefren y Micerinos, en una visita panorámica. Se recorren por fuera: entrar al interior no está incluido ni es necesario.</p></div><div class="pc rv" style="--r:1.5deg"><img src="img/esfinge.jpg" alt="La Gran Esfinge" loading="lazy"><b>La Gran Esfinge</b><p>Cabeza humana atribuida al rey Kefren y cuerpo de león, junto al Templo de Kefren.</p></div><div class="pc rv" style="--r:-1.2deg"><img src="img/gem-escalera.jpg" alt="El Gran Museo Egipcio" loading="lazy"><b>El Gran Museo Egipcio</b><p>El museo más grande del mundo. Su Gran Escalera está flanqueada por estatuas de faraones.</p></div><div class="pc rv" style="--r:1.3deg"><img src="img/gem-entrada.jpg" alt="El patio del Gran Museo" loading="lazy"><b>El patio del Gran Museo</b><p>La gran estatua del rey Ramsés II recibe a los visitantes, y detrás esperan 13 galerías recién inauguradas.</p></div><div class="pc rv" style="--r:-1.5deg"><img src="img/ciudadela.jpg" alt="Mezquita de Alabastro" loading="lazy"><b>Mezquita de Alabastro</b><p>La mezquita de Mohamed Ali, en lo alto de la Ciudadela de Saladino.</p></div><div class="pc rv" style="--r:1.2deg"><img src="img/copto.jpg" alt="El barrio copto" loading="lazy"><b>El barrio copto</b><p>La iglesia de San Sergio, donde según la tradición se refugió la Sagrada Familia.</p></div><div class="pc rv" style="--r:-1deg"><img src="img/khan.jpg" alt="Khan el-Khalili" loading="lazy"><b>Khan el-Khalili</b><p>El mercado más famoso de El Cairo, con tiempo libre para compras.</p></div></div></div></div></section>
+<section class="city" id="madrid2" style="--c:var(--mad2)"><div class="band"><div class="wrap"><div class="no">Parada 5 · 2 noches</div><h2>Madrid</h2><p class="when">Del martes 13 al jueves 15 de abril, en pleno centro. El jueves, desayuno y traslado al aeropuerto para el vuelo de las 13:15.</p></div></div><div class="post"><svg class="bst slam" id="bst-mad2" viewBox="0 0 200 200" aria-hidden="true"></svg><figure class="card rv" style="margin:0"><img src="img/oy-patio.jpg" alt="Madrid" loading="lazy"><figcaption class="cap"><span>Saludos desde Madrid</span><i>13–15 ABR</i></figcaption></figure><article class="stay rv"><div class="gw"><div class="gal" tabindex="0" aria-label="Fotos" id="galO"></div><button class="nb l" aria-label="Foto anterior"></button><button class="nb r" aria-label="Foto siguiente"></button><span class="cnt"></span></div><div class="th" aria-label="Miniaturas" id="thO"></div><div class="sb"><span class="tag">Su casa en Madrid · 2 noches</span><h3>Only YOU Boutique Hotel Madrid</h3><div class="zone">Calle Barquillo 21 · Las Salesas, Justicia y Chueca</div><div class="chips"><span>Palacio del siglo XIX</span><span>Diseño de Lázaro Rosa-Violán</span><span>4 estrellas</span><span>Un hotel boutique muy entretenido</span></div><div class="room">Un palacio del siglo XIX restaurado, en el cruce entre Las Salesas / Justicia y Chueca.</div></div></article><div class="corners"><h3 class="rv">El barrio, como Le Marais de París</h3><p class="rv">La zona del Only YOU Boutique Hotel Madrid se compara habitualmente con Le Marais en París, especialmente con la parte del Haut Marais (o North Marais) y los alrededores de la Rue des Francs-Bourgeois y el Canal Saint-Martin.</p>
+  <details class="guide rv" open><summary>Por qué encaja tan bien esa comparación</summary>
+   <h4>Similitudes con Le Marais (París)</h4>
+   <p><b>Arquitectura señorial y calles caminables.</b> Al igual que en Le Marais, en Las Salesas predominan edificios históricos del siglo XIX con balcones de hierro forjado, fachadas clásicas y calles estrechas o semipeatonales que invitan a caminar sin rumbo fijo.</p>
+   <p><b>Comercio de autor frente a grandes cadenas.</b> Tal como ocurre en el Haut Marais (alrededor de Rue de Bretagne o Rue Charlot), aquí no dominan las macrotiendas de Gran Vía, sino boutiques de moda independiente, perfumerías nicho (como Le Labo), galerías de arte, floristerías de diseño y tiendas de decoración.</p>
+   <p><b>Cultura de café y vida vibrante.</b> Comparte con Le Marais esa mezcla natural entre cafés de especialidad de estética cuidada, panaderías artesanales y un ambiente muy abierto, cosmopolita y ligado al colectivo LGTBIQ+ (especialmente al cruzar hacia Chueca).</p>
+   <h4>Los matices madrileños (en qué se diferencia)</h4>
+   <p><b>Un ritmo más relajado y de barrio.</b> Mientras el centro de Le Marais puede sentirse muy turístico y concurrido los fines de semana, Las Salesas conserva un aire más residencial y sofisticado, parecido también al ambiente de Saint-Germain-des-Prés en sus calles más tranquilas (como Fernando VI o Conde de Xiquena).</p>
+   <p><b>Vida nocturna y tapeo.</b> A diferencia de París, donde muchas calles comerciales se apagan tras el cierre de las tiendas, alrededor de la Calle del Barquillo el movimiento se transforma al caer la tarde hacia tabernas contemporáneas, coctelerías de autor y terrazas animadas hasta tarde.</p>
+   <p>En resumen, si te gusta alojarte en Le Marais por su mezcla de elegancia clásica, tiendas independientes y buenos cafés a la puerta del hotel, esta ubicación en Madrid te resultará sumamente familiar y cómoda.</p>
+  </details>
+  <details class="guide rv"><summary>Series y películas que capturan esta zona de Madrid</summary>
+   <p><b>Valeria (serie – Netflix).</b> Es la referencia más directa y luminosa. El departamento de la protagonista está en pleno Chueca/Justicia (calle San Gregorio 17, a pasos de la calle Barquillo) y gran parte de la serie transcurre en cafés reales como Frida (frente a su portal), tiendas de diseño, terrazas y paseos por Justicia y Malasaña. Muestra exactamente esa mezcla de edificios clásicos con balcones, vida de café y comercio moderno.</p>
+   <p><b>Madres paralelas y Dolor y gloria (películas de Pedro Almodóvar).</b> El cine de Almodóvar retrata constantemente el barrio de Justicia y Chueca desde una estética sofisticada, colorida y cosmopolita, mostrando sus interiores señoriales, galerías, plazas y la vida cultural de la zona.</p>
+   <p><b>Paquita Salas (serie – Netflix).</b> Aunque en tono de comedia, capta muy bien el pulso creativo, moderno y de agencias/oficinas que se mueve entre Chueca y Las Salesas.</p>
+   <h4>Barrios europeos del mismo estilo</h4>
+   <p>Si buscas esa misma combinación de arquitectura burguesa del siglo XIX, calles caminables, boutiques de autor y cafés de especialidad (sin caer en zonas puramente turísticas o demasiado alternativas), estos barrios europeos comparten exactamente el ADN de Las Salesas / Justicia:</p>
+   <table><tr><td>París</td><td><b>Haut Marais / Saint-Germain.</b> Es su espejo más exacto: edificios clásicos, perfumerías nicho, panaderías artesanales y comercio independiente sin grandes cadenas.</td></tr>
+   <tr><td>Londres</td><td><b>Marylebone</b> (especialmente Marylebone High Street). Conserva un aire residencial elegante y tranquilo en pleno centro, con librerías independientes, cafés cuidados y boutiques sofisticadas.</td></tr></table>
+  </details></div><div class="home rv">Jueves 15: desayuno y traslado al aeropuerto para tomar el vuelo de las <b>13:15</b>. Llegan a Santiago a las <b>20:45</b>.</div></div></section>
+</main>
+
+<section class="price" id="estadia"><div class="wrap"><h2 class="rv">La cuenta, sin sorpresas</h2><div class="pt rv"><div class="a"><small>Programa Egipto · 11 días / 10 noches</small><div class="n"><span>USD</span>3.950</div><span class="pp">Por persona, en habitación single (SGL)</span><p>Del 3 al 13 de abril de 2027: Luxor, el crucero por el Nilo y El Cairo, con guía en español en todas las visitas.</p><div class="both"><span>Los dos</span><b>USD 7.900</b></div></div><div class="b"><span>Ticket del viaje</span><span>Precio del programa</span></div></div><div class="inc rv"><div><i>✓</i><span><b>Luxor · 2 noches</b><em>Hilton Luxor o similar, en régimen de alojamiento y desayuno.</em></span></div><div><i>✓</i><span><b>Crucero por el Nilo · 4 noches</b><em>Nile Style o similar, en régimen de pensión completa (sin bebidas).</em></span></div><div><i>✓</i><span><b>El Cairo · 4 noches</b><em>Sheraton Cairo, edificio norte, o similar, en régimen de alojamiento y desayuno.</em></span></div><div><i>✓</i><span><b>Las visitas del crucero</b><em>Luxor: Valle de los Reyes, templo de Hatshepsut, Colosos de Memnón, templo de Karnak y templo de Luxor. Edfu: templo dedicado a Horus. Kom Ombo: templo dedicado a los dioses Sobek y Haroeris. Asuán: paseo en faluca alrededor de las islas, visita a la Alta Presa, Obelisco Inacabado y templo de Philae.</em></span></div><div><i>✓</i><span><b>Pirámides y Esfinge</b><em>Visita a las Pirámides (no incluye entrada al interior), Gran Esfinge, Valle del Templo y almuerzo en un restaurante tradicional.</em></span></div><div><i>✓</i><span><b>Gran Museo Egipcio</b><em>Visita al Gran Museo con almuerzo en un restaurante tradicional.</em></span></div><div><i>✓</i><span><b>El Cairo, día completo</b><em>Ciudadela de Saladino, Mezquita de Alabastro, El Cairo viejo o barrio copto (no incluye entrada al museo copto) y Khan el-Khalili con almuerzo.</em></span></div><div><i>✓</i><span><b>Vuelo Asuán – El Cairo</b><em>En categoría turista (clase económica).</em></span></div><div><i>✓</i><span><b>Todos los traslados</b><em>Ida y vuelta, en coche con aire acondicionado.</em></span></div><div><i>✓</i><span><b>Guía en español</b><em>Durante todas las visitas.</em></span></div></div><div class="nope rv"><b>No incluye</b><ul><li>Visado de entrada a Egipto: USD 45 por persona, tarifa neta.</li><li>Cualquier almuerzo o cena no mencionado en el programa.</li><li>Extras y gastos personales.</li><li>Todas las propinas obligatorias: USD 55 por persona, se pagan en destino (no incluye las del guía).</li><li>Vuelos internacionales.</li></ul></div><div class="fx rv"><div class="fxh"><small>Tipo de cambio</small><b>Dólar observado del 4 de diciembre de 2026</b></div><div class="fxr"><span>1 persona</span><strong>$1.026</strong><em>≈ $4.053.095</em></div><div class="fxr"><span>Los dos</span><strong>$1.026</strong><em>≈ $8.106.190</em></div></div><p class="note">Valores en dólares; el equivalente en pesos chilenos es referencial, según el tipo de cambio del día de pago. Los precios y la disponibilidad están sujetos a cambio a la reserva. Base mínima: 2 personas, servicio en regular.</p></div></section>
+<section class="why"><div class="wrap"><h2 class="rv">Viajar conmigo</h2><div class="stk"><div class="rv" style="--r:-1.5deg;background:var(--lux)"><b>Pensado para los dos</b><p>Un ritmo tranquilo, descansos entre vuelos y una tarde de spa al llegar a Madrid.</p></div><div class="rv" style="--r:1deg;background:var(--mad)"><b>Una ruta que calza</b><p>Madrid, Luxor, el Nilo y El Cairo encadenados: vuelos, traslados y hoteles sin horas perdidas.</p></div><div class="rv" style="--r:-.8deg;background:var(--nil)"><b>Su asesora por WhatsApp</b><p>Antes y durante el viaje, si algo cambia o surge una duda, me escriben directo a mí.</p></div></div><div class="appx rv"><div class="ax"><span class="tag">Incluido en la asesoría</span><h3>Su viaje, en una app que funciona sin internet</h3><p>Antes de salir les instalo en el teléfono una app con todo el viaje. Se abre aunque no tengan señal ni roaming, en el desierto o navegando por el Nilo.</p><ul><li><i><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></i><span><b>Mapa sin conexión</b>Luxor, el Nilo, El Cairo y Madrid descargados, con cada hotel y cada templo marcados.</span></li><li><i><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></i><span><b>Un avance de cada lugar</b>Karnak, el Valle de los Reyes, Guiza y el Gran Museo: un adelanto corto para escuchar antes de llegar.</span></li><li><i><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 16V5m4 2h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></i><span><b>Guías para leer en el lugar</b>Qué están mirando en cada templo, contado corto, para leer ahí mismo.</span></li><li><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 4v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></i><span><b>Dos relojes</b>La hora de Egipto y la de Santiago, para llamar a la familia a buena hora.</span></li><li><i><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zm0 4h16M8 3v5m8-5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></i><span><b>El plan día a día</b>Horarios, hoteles, vuelos y el crucero, todo en un lugar y en letra grande.</span></li></ul></div><div class="ph" aria-hidden="true"><div class="scr"><div class="st"><span>09:41</span><span class="off">sin conexión ✓</span></div><div class="hd"><small>María Teresa y Pablo</small><b>Egipto</b></div><svg class="mp" viewBox="0 0 200 120"><rect width="200" height="120" fill="#cfe9e6"/><path d="M0 0h200v120H0z" fill="#f2e2c6"/><path d="M96 0c-6 20 8 30 2 48s10 30 4 46-6 18-2 26" fill="none" stroke="#5fb3ad" stroke-width="7" stroke-linecap="round"/><path d="M60 18 98 70 106 104" fill="none" stroke="#a8472c" stroke-width="3" stroke-dasharray="5 4"/><circle cx="60" cy="18" r="6" fill="#8a5a33"/><circle cx="98" cy="70" r="6" fill="#c27a1e"/><circle cx="106" cy="104" r="7" fill="#a8472c" stroke="#fff" stroke-width="2"/></svg><div class="it au"><i>▶</i><span><b>Avance · Templo de Karnak</b>Para escuchar antes de llegar · 2 min</span></div><div class="it"><i style="background:#2a8585"></i><span><b>Volver a bordo</b>Hora que indica el guía</span></div><div class="it"><i style="background:#c27a1e"></i><span><b>Lun 5 · Karnak y Luxor</b>Con guía en español</span></div><div class="tb"><span class="on">Hoy</span><span>Mapa</span><span>Plan</span><span>Útil</span></div></div></div></div></div></section>
+<section class="end"><div class="wrap"><h2 class="rv">¿Partimos?</h2><p class="rv">Si les gusta, me escriben y dejamos todo reservado.</p><a class="go" id="wa" href="#"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.3-.7a11 11 0 0 1-4.4-3.9c-.3-.5-1-1.5-1-2.8s.7-2 1-2.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>¡Lo quiero!<small>por WhatsApp</small></span></a>
+  <div class="sig" id="sig"><b>Catalina Rozas</b><span>Asesora de viajes a la medida · +56 9 7376 4358</span></div></div></section>
+<footer class="foot">Fotos de los hoteles: Booking.com (el crucero, fotos referenciales de un barco de la misma categoría). Lugares: Wikimedia Commons — Karnak, Valle de los Reyes, Hatshepsut, Colosos de Memnón, Obelisco Inacabado y Khan el-Khalili: Diego Delso (CC BY-SA 4.0) · Templo de Luxor, Filae y Asuán: Marc Ryckaert (CC BY 3.0) · Kom Ombo y Presa Alta: Olaf Tausch (CC BY 3.0) · Edfu: Steven C. Price (CC BY-SA 4.0) · Pirámides: Ricardo Liberato (CC BY-SA 2.0) · Esfinge y Mezquita de Alabastro: kallerna (CC BY-SA 4.0 / 3.0) · Iglesia Colgante: Ovedc (CC BY-SA 4.0) · Gran Museo Egipcio: Slyronit (CC BY-SA 4.0) y Amr F. Nagy (dominio público) · Quinta de los Molinos: Javier Pérez Montes (CC BY-SA 4.0) · Quinta de Torre Arias: Benjamín Núñez González y Sjenghai (CC BY-SA 4.0). Portada: ilustración original.</footer>
+<script>
+{
+const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let sid=0;
+const stamp=(top,mid,bot,color,bg)=>{const k='p'+(sid++);return `${bg?`<circle cx="100" cy="100" r="97" fill="${bg}"/>`:''}<circle cx="100" cy="100" r="93" fill="none" stroke="${color}" stroke-width="5"/><circle cx="100" cy="100" r="65" fill="none" stroke="${color}" stroke-width="2"/><circle cx="100" cy="100" r="54" fill="${color}" opacity=".12"/><defs><path id="${k}a" d="M27 100a73 73 0 0 1 146 0"/><path id="${k}b" d="M16 100a84 84 0 0 0 168 0"/></defs><text font-family="DM,sans-serif" font-weight="700" font-size="${top.length>15?13:15}" letter-spacing="${top.length>15?2:3}" fill="${color}" text-anchor="middle"><textPath href="#${k}a" startOffset="50%">${top}</textPath></text><text font-family="DM,sans-serif" font-weight="700" font-size="12" letter-spacing="3" fill="${color}" text-anchor="middle"><textPath href="#${k}b" startOffset="50%">${bot}</textPath></text><text x="100" y="${mid.length>6?107:114}" font-family="AB,sans-serif" font-size="${mid.length>7?21:mid.length>6?24:38}" fill="${color}" text-anchor="middle">${mid}</text>`};
+
+document.getElementById('cst').innerHTML=stamp('MARÍA TERESA Y PABLO','2027','★ EGIPTO ★','#a8472c','rgba(251,243,234,.9)');
+document.getElementById('bst-mad1').innerHTML=stamp('MADRID','2 ABR','MELIÁ',col('--mad'),'#fbf6ee');
+document.getElementById('bst-lux').innerHTML=stamp('LUXOR','3–5 ABR','HILTON',col('--lux'),'#fbf6ee');
+document.getElementById('bst-nil').innerHTML=stamp('CRUCERO POR EL NILO','4 NOCHES','5–9 ABR',col('--nil'),'#fbf6ee');
+document.getElementById('bst-cai').innerHTML=stamp('EL CAIRO','9–13 ABR','PIRÁMIDES',col('--cai'),'#fbf6ee');
+document.getElementById('bst-mad2').innerHTML=stamp('MADRID','13–15 ABR','LAS SALESAS',col('--mad2'),'#fbf6ee');
+
+const F=[['mol-almendros','Madrid'],['luxor','Luxor'],['faluca','El Nilo'],['giza','El Cairo']];
+document.getElementById('fan').innerHTML=F.map((c,i)=>`<div class="sp" style="--r:${[-6,4,-3,6][i]}deg"><img src="img/${c[0]}.jpg" alt="${c[1]}"><b>${c[1]}</b></div>`).join('');
+
+const S=[['madrid1','MADRID','2 ABR','1 NOCHE','--mad','Madrid'],['luxor','LUXOR','3–5 ABR','2 NOCHES','--lux','Luxor'],['crucero','CRUCERO','5–9 ABR','EL NILO','--nil','Crucero'],['cairo','EL CAIRO','9–13 ABR','4 NOCHES','--cai','El Cairo'],['madrid2','MADRID','13–15 ABR','2 NOCHES','--mad2','Madrid']];
+document.getElementById('stamps').innerHTML=S.map((c,i)=>`<a href="#${c[0]}" style="--r:${[-8,6,-4,9,-6][i]}deg"><svg viewBox="0 0 200 200" aria-hidden="true">${stamp(c[1],c[2],c[3],col(c[4]))}</svg><small>${c[5]}</small></a>`).join('');
+
+const stp=document.getElementById('stamps'),sl=document.getElementById('sl'),sr=document.getElementById('sr'),sw=stp.parentNode;
+const stu=()=>{const m=stp.scrollWidth-stp.clientWidth-4;sl.hidden=stp.scrollLeft<=4;sr.hidden=stp.scrollLeft>=m;sw.classList.toggle('end',stp.scrollLeft>=m)};
+sl.onclick=()=>stp.scrollBy({left:-stp.clientWidth,behavior:'smooth'});
+sr.onclick=()=>stp.scrollBy({left:stp.clientWidth,behavior:'smooth'});
+stp.addEventListener('scroll',stu,{passive:true});addEventListener('resize',stu);stu();
+
+const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d?'M9 4l8 8-8 8':'M15 4l-8 8 8 8'}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
+const fill=(g,t,p)=>{g.innerHTML=p.map(x=>`<figure class="gf"><img src="img/${x[0]}.jpg" alt="${x[1]}" loading="lazy"><figcaption>${x[1]}</figcaption></figure>`).join('');t.innerHTML=p.map((x,i)=>`<button type="button" aria-label="Ver ${x[1]}"${i?'':' class="on"'}><img src="img/${x[0]}.jpg" alt="" loading="lazy"></button>`).join('')};
+fill(document.getElementById('galM'),document.getElementById('thM'),[["mel-fachada", "Entrada del hotel"], ["mel-shuttle", "El shuttle gratis al aeropuerto"], ["mel-terraza", "Terraza del hotel"], ["mel-sauna", "Sauna del área de bienestar"]]);
+fill(document.getElementById('galL'),document.getElementById('thL'),[["hil-piscina", "Piscina al atardecer"], ["hil-nilo", "El jardín frente al Nilo"], ["hil-jardin", "Piscina entre palmeras"], ["hil-faluca", "Faluca frente al hotel"], ["hil-terraza", "Terraza de noche junto al río"], ["hil-te", "Té con vista al Nilo"], ["hil-salon", "Salón junto a la piscina"], ["hil-lobby", "Lobby"]]);
+fill(document.getElementById('galC'),document.getElementById('thC'),[["nil-barco", "Un crucero de la categoría navegando el Nilo"], ["nil-cabina", "Cabina con cama doble"], ["nil-cubierta", "Piscina en la cubierta"], ["nil-lobby", "Recepción del barco"]]);
+fill(document.getElementById('galS'),document.getElementById('thS'),[["sh-noche", "El hotel junto al Nilo, de noche"], ["sh-nilo", "Vista al Nilo desde el hotel"], ["sh-hab", "Habitación con balcón"], ["sh-vista", "Salón con vista al río"], ["sh-lounge", "Lounge del hotel"], ["sh-entrada", "Entrada"]]);
+fill(document.getElementById('galO'),document.getElementById('thO'),[["oy-patio", "El patio"], ["oy-salon", "Salón"], ["oy-habitacion", "Habitación"], ["oy-pasillo", "Pasillo de la biblioteca"], ["oy-azulejos", "Rincón de azulejos"]]);
+document.querySelectorAll('.nb.l').forEach(b=>b.innerHTML=arrow(0));document.querySelectorAll('.nb.r').forEach(b=>b.innerHTML=arrow(1));
+
+
+document.querySelectorAll('.gw').forEach(w=>{
+ const g=w.querySelector('.gal'),n=g.children.length,ct=w.querySelector('.cnt');ct.textContent='1 / '+n;
+ const cur=()=>Math.round(g.scrollLeft/g.clientWidth);
+ const go=k=>g.scrollTo({left:((k+n)%n)*g.clientWidth,behavior:'smooth'});
+ w.querySelector('.l').onclick=()=>go(cur()-1);
+ w.querySelector('.r').onclick=()=>go(cur()+1);
+ g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+ const tb=[...(w.nextElementSibling?.classList.contains('th')?w.nextElementSibling.children:[])];
+ tb.forEach((b,i)=>b.onclick=()=>go(i));
+ g.addEventListener('scroll',()=>{const k=cur();ct.textContent=(k+1)+' / '+n;tb.forEach((b,i)=>b.classList.toggle('on',i===k));const t=tb[k];if(t){const r=t.parentNode;r.scrollTo({left:t.offsetLeft-(r.clientWidth-t.offsetWidth)/2,behavior:'smooth'})}},{passive:true});
+});
+
+{const lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Foto ampliada');lb.hidden=true;
+lb.innerHTML='<button class="lx" aria-label="Cerrar">×</button><button class="lp" aria-label="Foto anterior"></button><figure><img alt=""><figcaption></figcaption></figure><button class="ln" aria-label="Foto siguiente"></button><span class="lc"></span>';
+document.body.appendChild(lb);const im=lb.querySelector('img'),cp=lb.querySelector('figcaption'),lc=lb.querySelector('.lc');lb.querySelector('.lp').innerHTML=arrow(0);lb.querySelector('.ln').innerHTML=arrow(1);
+let L=[],k=0,back=null;const show=()=>{const f=L[k];im.src=f.querySelector('img').src;im.alt=f.querySelector('img').alt;cp.textContent=f.querySelector('figcaption').textContent;lc.textContent=(k+1)+' / '+L.length;lb.classList.toggle('one',L.length<2)};
+const close=()=>{lb.hidden=true;document.documentElement.style.overflow='';const g=L[k]&&L[k].parentNode;if(g){g.scrollTo({left:k*g.clientWidth})}back&&back.focus()};
+const mv=d=>{k=(k+d+L.length)%L.length;show()};
+document.querySelectorAll('.gal').forEach(g=>{[...g.children].forEach((f,i)=>{f.style.cursor='zoom-in';f.insertAdjacentHTML('beforeend','<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>');f.addEventListener('click',()=>{L=[...g.children];k=i;back=g;show();lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('.lx').focus()})})});
+lb.querySelector('.lx').onclick=close;lb.querySelector('.lp').onclick=e=>{e.stopPropagation();mv(-1)};lb.querySelector('.ln').onclick=e=>{e.stopPropagation();mv(1)};
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)});
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)mv(dx<0?1:-1);x0=null},{passive:true});}
+
+const dd=Math.ceil((new Date(2027,3,1)-new Date())/864e5);
+if(dd>0){document.getElementById('days').textContent=dd;document.getElementById('dl').textContent=dd===1?'día para despegar':'días para despegar'}
+else{document.getElementById('days').textContent='14';document.getElementById('dl').textContent='noches de viaje'}
+
+document.getElementById('wa').href='https://wa.me/56973764358?text='+encodeURIComponent('Hola Catalina, vimos la propuesta del viaje a Egipto y nos gustaría seguir adelante.');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv,.slam').forEach(el=>io.observe(el));
+const gb=document.getElementById('wa');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let tk=false,cy=0;
+ const meas=()=>{const t=gb.style.transform;gb.style.transform='';const r=gb.getBoundingClientRect();cy=r.top+r.height/2+scrollY;gb.style.transform=t};
+ const upd=()=>{tk=false;const c=cy-scrollY,vh=innerHeight;
+  const p=Math.max(0,Math.min(1,(1.16*vh-c)/(.36*vh))),q=1-p;
+  gb.style.transform=p>=1?'':`rotate(${-8-110*q}deg) scale(${1+.8*q})`;};
+ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});
+ addEventListener('resize',()=>{meas();upd()});addEventListener('load',()=>{meas();upd()});meas();upd();
+}
+const sg=document.getElementById('sig');new IntersectionObserver(es=>es.forEach(e=>sg.classList.toggle('in',e.isIntersecting)),{threshold:.9}).observe(sg);
+const vd=null,sb=null;
+if(vd){let vb=false;const L=()=>{if(vb)return;vb=true;lv.disconnect();fetch(vd.currentSrc||vd.src).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const t=vd.currentTime,pl=!vd.paused,m=vd.muted;vd.src=URL.createObjectURL(b);vd.muted=m;vd.addEventListener('loadedmetadata',()=>{try{vd.currentTime=t}catch(e){}if(pl)vd.play().catch(()=>{})},{once:true})}).catch(()=>{vb=false})};const lv=new IntersectionObserver(es=>{if(es[0].isIntersecting)L()},{rootMargin:'900px 0px'});lv.observe(vd);vd.addEventListener('play',L);vd.addEventListener('pointerdown',L);}
+if(vd){const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(vd.muted)vd.play().catch(()=>{})}else vd.pause()}),{threshold:.5});vo.observe(vd);
+sb.onclick=()=>{vd.muted=false;vd.currentTime=0;vd.play().catch(()=>{});sb.classList.add('off')};
+vd.addEventListener('volumechange',()=>sb.classList.toggle('off',!vd.muted));}
+}
+</script>
+</body>
+</html>
