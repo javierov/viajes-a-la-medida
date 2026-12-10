@@ -1278,8 +1278,8 @@ a.btn{display:inline-grid;place-items:center;text-decoration:none}
 #mapw .leaflet-control-attribution{font-size:9.5px;line-height:1.3;padding:1px 6px;background:rgb(255 255 255/.55);color:#555;border-radius:6px 0 0 0}
 #mapw .leaflet-control-attribution a{color:#555}
 .bh .bim{width:64px;height:64px;flex:none;margin:-6px 4px -6px -4px;border-radius:50%;box-shadow:0 4px 12px rgb(0 0 0/.45)}
-@font-face{font-family:"Marcellus";src:url(fonts/marcellus.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-.bh.bhg{position:relative;isolation:isolate;font-family:"Marcellus",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:0;color:#fff}
+@font-face{font-family:"Marcellus";src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.bh.bhg{position:relative;isolation:isolate;font-family:"Marcellus",sans-serif;font-weight:400;font-size:24px;letter-spacing:0;color:#fff}
 .bh.bhg::before{content:"";position:absolute;z-index:-1;left:44px;right:-1px;top:50%;height:42px;transform:translateY(-50%);background:linear-gradient(180deg,#4a5a70,#3a4759);
   clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%);box-shadow:0 2px 6px rgb(0 0 0/.3)}
 .bh.bhg .bim{position:relative;z-index:1}
@@ -1321,7 +1321,7 @@ body{font-size:17px}
 /* estilos claros: el logo va sobre una banda oscura para que se lea */
 [data-theme="luminoso"] .brand.logo,[data-theme="cobalto"] .brand.logo,[data-theme="calido"] .brand.logo,[data-theme="sepia"] .brand.logo,[data-theme="nilo"] .brand.logo,[data-theme="mar"] .brand.logo,[data-theme="nordico"] .brand.logo,[data-theme="rosa"] .brand.logo{background:#101318!important;border-radius:14px;padding:0!important;outline:8px solid #101318;outline-offset:-1px;margin:6px 0 4px!important;box-shadow:0 2px 8px rgb(0 0 0/.18)}
 /* dirección del anfitrión: se guarda en el teléfono */
-.brand{font-family:"Marcellus",Georgia,serif;font-weight:400;letter-spacing:0}
+.brand{font-family:"Marcellus",sans-serif;font-weight:400;letter-spacing:0}
 .dirf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .dirf input{min-width:0;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--fill);color:var(--ink);font:inherit;font-size:16px}
 .dirf .btn{min-height:44px;padding:0 16px}
@@ -1389,9 +1389,9 @@ body{font-size:17px}
 .brand .tdet{height:1.05em;width:auto;vertical-align:-.12em;margin-left:.18em;filter:drop-shadow(0 2px 3px rgb(0 0 0/.35));transform:rotate(6deg)}
 .brand.tit3d{display:block;grid-column:1/-1;margin:8px -6px 4px;line-height:0;font-size:0!important;overflow:visible}
 .brand.tit3d img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px rgb(0 0 0/.35))}
-@font-face{font-family:"Cinzel";src:url(fonts/cinzel-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Cinzel";src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 /* título como letras talladas en la piedra de Banyoles */
-.brand.medi{font-family:"Cinzel","Times New Roman",serif;font-weight:700;letter-spacing:.04em;line-height:1.05;
+.brand.medi{font-family:"Cinzel",sans-serif;font-weight:700;letter-spacing:.04em;line-height:1.05;
   background:linear-gradient(180deg,#f1e2bf 0%,#d9bd85 48%,#b48f55 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 1px 0 rgb(0 0 0/.55)) drop-shadow(0 3px 4px rgb(0 0 0/.35))}
 [data-theme="luminoso"] .brand.medi,[data-theme="cobalto"] .brand.medi,[data-theme="calido"] .brand.medi,[data-theme="sepia"] .brand.medi,[data-theme="nilo"] .brand.medi,[data-theme="mar"] .brand.medi,[data-theme="nordico"] .brand.medi,[data-theme="rosa"] .brand.medi{background:linear-gradient(180deg,#8a6a3a 0%,#6b4e26 55%,#4a3418 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 1px 0 rgb(255 255 255/.7))}
@@ -2450,9 +2450,9 @@ const pix=document.createElement("canvas"),px=pix.getContext("2d");
 function pixel(ctx,draw,bs){pix.width=Math.max(4,Math.round(VW/bs));pix.height=Math.max(6,Math.round(VH/bs));px.save();px.scale(pix.width/VW,pix.height/VH);draw(px);px.restore();ctx.imageSmoothingEnabled=false;ctx.drawImage(pix,0,0,VW,VH);ctx.imageSmoothingEnabled=true}
 function wrap(ctx,t,maxW){const w=t.split(/\s+/),out=[];let l="";for(const x of w){const tt=l?l+" "+x:x;if(ctx.measureText(tt).width>maxW&&l){out.push(l);l=x}else l=tt}if(l)out.push(l);return out.slice(0,3)}
 function card(ctx,lines,sub,a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;const gr=ctx.createLinearGradient(0,VH*.5,0,VH);gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,.82)");ctx.fillStyle=gr;ctx.fillRect(0,VH*.5,VW,VH*.5);
-ctx.textAlign="center";ctx.fillStyle="#ffecbe";ctx.font='700 64px "Cinzel",Georgia,serif';ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=12;
+ctx.textAlign="center";ctx.fillStyle="#ffecbe";ctx.font='700 64px "Cinzel",sans-serif';ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=12;
 const ls=lines.flatMap(l=>wrap(ctx,l,VW-90));const y0=VH-150-ls.length*76;ls.forEach((l,i)=>ctx.fillText(l,VW/2,y0+i*76));
-ctx.font='400 30px "Marcellus",Georgia,serif';ctx.fillStyle="#fff";ctx.fillText(sub,VW/2,VH-110);ctx.restore()}
+ctx.font='400 30px "Marcellus",sans-serif';ctx.fillStyle="#fff";ctx.fillText(sub,VW/2,VH-110);ctx.restore()}
 const LV=[...Array(40)].map((_,i)=>{const r=k=>{const x=Math.sin(i*97.13+k*13.7)*43758.5453;return x-Math.floor(x)};return{x:r(1)*VW,y:-r(2)*VH*.9,s:16+r(3)*26,vy:260+r(4)*260,sw:20+r(5)*60,ph:r(6)*6.3,ro:r(7)*6.3,vr:(r(8)-.5)*5,c:["#d6782a","#be501e","#e6a03c","#a0461a","#f0be50"][Math.floor(r(9)*5)]}});
 function leaves(ctx,t,a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;for(const l of LV){const y=l.y+l.vy*t+VH*.25;if(y<-60||y>VH+60)continue;const x=l.x+l.sw*Math.sin(l.ph+t*2.2);
 ctx.save();ctx.translate(x,y);ctx.rotate(l.ro+l.vr*t);ctx.fillStyle=l.c;ctx.beginPath();ctx.ellipse(0,0,l.s,l.s*.45,0,0,6.283);ctx.fill();ctx.strokeStyle="rgba(110,55,20,.7)";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-l.s,0);ctx.lineTo(l.s,0);ctx.stroke();ctx.restore()}ctx.restore()}
