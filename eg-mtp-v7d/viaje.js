@@ -106,15 +106,13 @@ const DIAS=[
   {h:"16:30",m:990,n:"Paseo en faluca",ic:"boat",la:24.0900,lo:32.8880,q:"Elephantine Island Aswan",img:"faluca",
    t:"El velero tradicional del Nilo, alrededor de la isla Elefantina, a la hora en que baja el sol.",tip:"Propina al capitán: 100–200 EGP en total.",dur:"1 h"},
   {h:"21:00",m:1260,n:"Espectáculo nubio",ic:"heart",la:null,lo:null,q:"",t:"Música y baile de Nubia, por la noche.",dur:""}]},
- {f:"2027-04-09",c:"El Cairo",t:"Rumbo a El Cairo",w:"Desembarque · Abu Simbel opcional",st:[
+ {f:"2027-04-09",c:"El Cairo",t:"Rumbo a El Cairo",w:"Desembarque y vuelo a El Cairo",st:[
   {h:"08:00",m:480,n:"Desembarque",ic:"case",la:24.0889,lo:32.8998,q:"Aswan Corniche",t:"Check-out del crucero a las 08:00.",dur:""},
-  {h:"08:30",m:510,n:"Abu Simbel (opcional)",ic:"castle",la:22.3372,lo:31.6258,q:"Abu Simbel temples",img:"abusimbel",
-   t:"Dos templos de Ramsés II, uno para él y otro para su esposa Nefertari, con cuatro estatuas sentadas de 20 metros en la fachada. En los años 60 los cortaron en bloques y los subieron 65 metros para salvarlos del lago Nasser. Queda a unos 280 km de Asuán.",tip:"Opcional: lo cotiza el operador. Es una salida muy temprano.",dur:""},
   {h:"15:00",m:900,n:"Vuelo Asuán → El Cairo",ic:"plane",la:null,lo:null,q:"",t:"Vuelo de Egyptair. Hora por confirmar.",dur:""},
   {h:"18:00",m:1080,n:"Sheraton Cairo",ic:"bed",la:30.0390,lo:31.2240,q:"Sheraton Cairo Hotel",dir:1,t:"Check-in y descanso.",dur:""}]},
  {f:"2027-04-10",c:"El Cairo",t:"Pirámides de Giza",w:"Y la Esfinge",st:[
   {h:"08:30",m:510,n:"Pirámides de Giza",ic:"castle",la:29.9792,lo:31.1342,q:"Giza Pyramids",img:"giza",
-   t:"La gran pirámide es la de Keops: medía 146 metros y fue el edificio más alto del mundo durante casi 4.000 años. Al lado, Kefrén y Micerinos, la más pequeña. Desde el mirador se ven las nueve pirámides juntas.",tip:"Entrar a Keops es opcional y con entrada aparte (unos 1.500 EGP): el pasillo es estrecho, empinado y caluroso. Micerinos es más corta y tranquila (unos 200 EGP).",dur:"2 h 30 min"},
+   t:"La gran pirámide es la de Keops: medía 146 metros y fue el edificio más alto del mundo durante casi 4.000 años. Al lado, Kefrén y Micerinos, la más pequeña. Desde el mirador se ven las nueve pirámides juntas.",tip:"Entrar a las pirámides es opcional y con entrada aparte; no lo recomendamos: los pasillos son estrechos, empinados y calurosos. Se disfrutan mucho más desde fuera y desde el mirador.",dur:"2 h 30 min"},
   {h:"11:00",m:660,n:"La Esfinge",ic:"art",la:29.9753,lo:31.1376,q:"Great Sphinx of Giza",img:"esfinge",
    t:"Mide unos 73 metros de largo: cuerpo de león y cabeza de faraón, tallada en la misma roca de la meseta.",dur:"45 min"}]},
  {f:"2027-04-11",c:"El Cairo",t:"El Gran Museo Egipcio",w:"El tesoro de Tutankamón",st:[
@@ -229,7 +227,7 @@ const UTIL_EXTRA=[
   <li>{{ic:church}}<span><b>Mezquitas e iglesias:</b> hombros y rodillas cubiertos; María Teresa, un pañuelo para la cabeza.</span></li>
   <li>{{ic:shirt}}<span><b>Madrid y noches en el barco:</b> una chaqueta liviana.</span></li>
   <li>{{ic:drop}}<span><b>Agua:</b> solo embotellada, también para lavarse los dientes. Los enchufes son como los de Chile (dos patas redondas, 220 V).</span></li></ul>`],
- ["u-cred","Crédito fotos","info",`<p class="note" style="font-size:12.5px">Fotos de los lugares de Egipto: Wikimedia Commons — Templo de Karnak, Valle de los Reyes, Hatshepsut, Colosos de Memnón, Obelisco inacabado y Khan el-Khalili: Diego Delso (CC BY-SA 4.0) · Templo de Luxor, Filae y faluca en Asuán: Marc Ryckaert (CC BY 3.0) · Kom Ombo, Presa Alta y Abu Simbel: Olaf Tausch (CC BY 3.0) · Esna: Dennis G. Jarvis (CC BY-SA 2.0) · Edfu: Steven C. Price (CC BY-SA 4.0) · Pirámides de Giza: Ricardo Liberato (CC BY-SA 2.0) · Esfinge y Mezquita de Alabastro: kallerna (CC BY-SA 4.0 / 3.0) · Iglesia Colgante: Ovedc (CC BY-SA 4.0). Only YOU Boutique Hotel: Booking.com.</p>`]];
+ ["u-cred","Crédito fotos","info",`<p class="note" style="font-size:12.5px">Fotos de los lugares de Egipto: Wikimedia Commons — Templo de Karnak, Valle de los Reyes, Hatshepsut, Colosos de Memnón, Obelisco inacabado y Khan el-Khalili: Diego Delso (CC BY-SA 4.0) · Templo de Luxor, Filae y faluca en Asuán: Marc Ryckaert (CC BY 3.0) · Kom Ombo y Presa Alta: Olaf Tausch (CC BY 3.0) · Esna: Dennis G. Jarvis (CC BY-SA 2.0) · Edfu: Steven C. Price (CC BY-SA 4.0) · Pirámides de Giza: Ricardo Liberato (CC BY-SA 2.0) · Esfinge y Mezquita de Alabastro: kallerna (CC BY-SA 4.0 / 3.0) · Iglesia Colgante: Ovedc (CC BY-SA 4.0). Only YOU Boutique Hotel: Booking.com.</p>`]];
 const ESPECIAL=[];
 const RELOJ={casa:"Santiago",tzCasa:"America/Santiago"};
 const COSTOS={
@@ -239,8 +237,7 @@ const COSTOS={
  "2027-04-06":[["Tumba de Tutankamón (opcional)","entrada aparte"]],
  "2027-04-07":[["Propina del cochero en Edfu","50–100 EGP"]],
  "2027-04-08":[["Propina del capitán de la faluca","100–200 EGP en total"]],
- "2027-04-09":[["Abu Simbel (opcional)","lo cotiza el operador"]],
- "2027-04-10":[["Entrar a la pirámide de Keops (opcional)","unos 1.500 EGP"],["Entrar a Micerinos (opcional)","unos 200 EGP"]]};
+};
 const SECRETOS={
  "2027-04-02":["Los molinos de la Quinta","En la Quinta de los Molinos quedan los molinos de viento que sacaban agua para regar la finca. Búsquenlos en la parte alta del parque.",40.4466,-3.6214,"Quinta de los Molinos Madrid"],
  "2027-04-04":["Luxor de noche","El templo de Luxor se puede visitar de noche, iluminado. Con menos calor y menos gente, es otro templo.",25.6995,32.6391,"Luxor Temple"],
@@ -258,7 +255,7 @@ const LLUVIA_DIA={
  "2027-04-06":"El Valle de los Reyes es lo más caluroso: temprano, con sombrero. Dentro de las tumbas está más fresco.",
  "2027-04-07":"En Edfu, ir en calesa desde el muelle; Kom Ombo se visita al atardecer.",
  "2027-04-08":"Asuán es lo más cálido del viaje: las visitas temprano y la siesta a bordo.",
- "2027-04-09":"Si van a Abu Simbel, es muy temprano: desayuno, agua y sombrero.",
+ "2027-04-09":"Día de viaje: descanso en el hotel al llegar.",
  "2027-04-10":"En la meseta no hay sombra: ir temprano y descansar en el bus entre parada y parada.",
  "2027-04-11":"Día bajo techo, con aire acondicionado.",
  "2027-04-12":"En el mercado hay sombra entre los pasillos; un té en un café para descansar."};
