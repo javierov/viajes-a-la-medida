@@ -2704,4 +2704,18 @@ async function load(){const now=Date.now();let ch=0;for(const f of L){if(now<f.t
  try{const r=await fetch(`${VV.api}?n=${f.n}&d=${f.d}`);if(!r.ok)continue;const j=await r.json();if(j&&!j.error){j.at=now;put("flt-"+f.n,j);ch=1}}catch(e){}}if(ch)draw()}
 draw();setTimeout(load,1500);setInterval(()=>{if(!document.hidden){draw();load()}},5*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden){draw();load()}})})();
 </script>
+<style id="eg-portada">
+/* Egipto: portada aprobada (imagen de arcilla entera, título centrado), sin polaroids, sello, relojes ni pase */
+.alb-band.convid{height:calc(min(87.1vw,418px) + 125px);padding:0!important;background:var(--bg)!important}
+.alb-band.convid .alb-vid{inset:0;height:auto!important;background:var(--bg)}
+.alb-band.convid .alb-vid::after{background:linear-gradient(180deg,rgba(244,230,212,0) 86%,var(--bg) 100%)!important}
+.alb-band.convid .alb-vid .m{left:0!important;top:auto!important;bottom:calc(min(21.3vw,102px)*-1);width:100%!important;aspect-ratio:9/16!important;height:auto!important}
+.alb-band.convid .alb-k,.alb-band.convid .alb-sello,.alb-band.convid .alb-polas,.alb-band.convid #albrel,.alb-pase{display:none!important}
+.alb-band.convid .alb-t{text-align:center;padding:calc(env(safe-area-inset-top) + 20px) 12px 0!important;margin:0;color:#a8472c!important;font-size:58px!important;line-height:1!important;letter-spacing:8px;text-shadow:0 2px 0 rgba(255,245,235,.6)!important}
+.eg-sub{position:relative;z-index:1;text-align:center;margin:4px 0 0;font:500 15px "DM Sans",sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#3d6e6c}
+html[data-theme="nilo"] .top{background:linear-gradient(145deg,#b9553a,#9a3f27)!important;border-color:transparent!important}
+html[data-theme="nilo"] .top button[aria-selected="true"]{background:rgba(251,243,234,.22)!important}
+.eg-quien{position:relative;z-index:1;text-align:center;margin:2px 0 0;font:700 18px "DM Sans",sans-serif;color:#3a2a22}
+</style>
+<script>addEventListener("DOMContentLoaded",()=>{const t=document.querySelector(".alb-t");if(t&&!document.querySelector(".eg-sub"))t.insertAdjacentHTML("afterend",'<p class="eg-sub">Luxor · el Nilo · El Cairo</p><p class="eg-quien">María Teresa y Pablo</p>')})</script>
 </body></html>
