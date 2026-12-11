@@ -545,6 +545,7 @@ button.ft{font:inherit}
 .sc.sjust{animation:sjust .7s ease}@keyframes sjust{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}}
 #nav button{letter-spacing:.01em!important}@media (max-width:420px){#nav button{letter-spacing:0!important;font-size:10px!important}}@media (max-width:345px){#nav button{font-size:9.2px!important}}
 .ucred{margin:4px 2px 18px;font-size:12px}.ucred summary{font-weight:500;font-size:12px}.ucred p{font-size:12px;line-height:1.45}.navt{display:inline-block;white-space:nowrap;transform-origin:50% 50%}.flr{padding:12px 0;border-top:1px solid var(--line2)}.flr:first-of-type{border-top:0;padding-top:4px}.flh{display:flex;align-items:center;gap:8px;justify-content:space-between}.fln{font-weight:800;letter-spacing:.02em}.flr b{display:block;font-size:16px;margin-top:2px}.flr small{display:block;color:var(--ink2,#5b6573);font-size:14px;line-height:1.45;margin-top:2px}.flv{font-size:13px;font-weight:700;border-radius:999px;padding:5px 11px;background:var(--line2);color:inherit;text-decoration:none;white-space:nowrap}.flv.ok{background:#dff3e6;color:#16613a}.flv.warn{background:#fdecc8;color:#8a5a00}.flv.bad{background:#fbdcd8;color:#9b2318}.flres{font-weight:700;color:inherit}.flbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.scred{margin-top:16px;font-size:13px}.scred summary{cursor:pointer;color:var(--mute);font-weight:600}.scred p{margin-top:6px;font-size:12.5px}
+#revbar{background:#2a8585;color:#fff;font:700 14px/1.3 "DM Sans",system-ui,sans-serif;text-align:center;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
 </style>
 <style>/* Leaflet 1.9.4 — BSD-2-Clause, © Volodymyr Agafonkin */
 /* required styles */
@@ -2219,7 +2220,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
  /* --- lugar secreto: se abre solo el día que toca --- */
  function secreto(x){const el=$("secbox");if(!el)return;const s=(X.SECRETOS||{})[x.f];if(!s){el.hidden=true;return}el.hidden=false;
    let ab=[];try{ab=JSON.parse(localStorage.getItem(PFX+"secab"))||[]}catch(e){}
-   const o=ab.includes(x.f),ok=hoyK()>=x.f;
+   const rv=(()=>{try{return localStorage.getItem(PFX+"rev")==="1"}catch(e){return false}})(),o=rv||ab.includes(x.f),ok=rv||hoyK()>=x.f;
    el.innerHTML=`<h3 class="bh"><span class="bi">${ico(o||ok?"key":"lock",2)}</span>Lugar secreto del día</h3>`+(o?
     `<div class="sec-o"><b>${esc(s[0])}</b><p class="stx" style="margin:0">${esc(s[1])}</p>${s[4]?`<div class="acts" style="margin-top:10px"><a class="btn ghost" style="display:inline-grid;place-items:center;text-decoration:none" href="${map(s[4])}" target="_blank" rel="noopener">Ver en Google Maps</a></div>`:""}</div>`:
     `<div class="sec-l"><span class="lk">${ico(ok?"key":"lock",2)}</span><p class="note" style="margin:0">${ok?"El secreto de hoy ya se puede abrir.":`Es una sorpresa: se abre el ${esc(wdl(x))} ${x.d} de ${MSL[x.mo]}.`}</p></div><div class="acts" style="margin-top:10px"><button type="button" class="btn${ok?"":" ghost"}" data-secgo="${x.f}">${ok?"Abrir el secreto":"Ver los secretos"}</button></div>`)}
@@ -2285,10 +2286,13 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
    const c=LS("coche");d.innerHTML=`<b>¿Dónde quedó la SUV?</b>`+(c&&c.la?`<p class="note" style="margin:0 0 8px">Marcada a las ${carCuando()}.</p><div class="acts" style="margin:0"><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${c.la},${c.lo}" target="_blank" rel="noopener">Volver a la SUV</a><button class="btn ghost" type="button" data-aparcar>📍 Marcar de nuevo</button></div>`:`<p class="note" style="margin:0 0 8px">Al estacionar, tóquenlo: el GPS guarda el lugar y después los lleva caminando de vuelta.</p><div class="acts" style="margin:0"><button class="btn" type="button" data-aparcar>📍 Estacioné aquí</button></div>`)}
 
  /* --- pestaña «Secretos»: un lugar por día, con foto borrosa y candado hasta su fecha --- */
- const SFOTO={"2027-02-06":"sec-mirador","2027-02-07":"hollywood","2027-02-08":"sec-cubierta","2027-02-09":"sec-capilla","2027-02-10":"cabo","2027-02-11":"sec-clavadistas","2027-02-12":"sec-cuale","2027-02-13":"sec-hielo","2027-02-14":"sec-comedor","2027-02-15":"bahia"};
- const SDIAS=DIAS.filter(x=>(X.SECRETOS||{})[x.f]);let sAb=new Set(LS("secab")||[]),sF="";
+ const SFOTO={"2027-04-02":"mol-sendero","2027-04-04":"luxor","2027-04-05":"karnak","2027-04-06":"esna","2027-04-07":"komombo","2027-04-08":"faluca","2027-04-10":"giza","2027-04-11":"gem-escalera","2027-04-12":"khan","2027-04-14":"oy-azulejos"};
+ /* versión de revisión para la Cata (?cata): todos los secretos abiertos, sin contar visitas; ?cata=no la quita */
+ let REV=false;try{const m=location.search.match(/[?&]cata(=([^&]*))?/);if(m){if(m[2]==="no")localStorage.removeItem(PFX+"rev");else{localStorage.setItem(PFX+"rev","1");localStorage.setItem(PFX+"nostats","1")}}REV=localStorage.getItem(PFX+"rev")==="1"}catch(e){}
+ if(REV&&!document.getElementById("revbar")){const b=document.createElement("div");b.id="revbar";b.textContent="Revisión para Catalina · secretos abiertos";document.body.prepend(b)}
+ const SDIAS=DIAS.filter(x=>(X.SECRETOS||{})[x.f]);let sAb=new Set(REV?SDIAS.map(x=>x.f):(LS("secab")||[])),sF="";
  const sCi=x=>{const c=ciOf(x.c);return c.corto||c.n};
- const sPuede=x=>hoyK()>=x.f;
+ const sPuede=x=>REV||hoyK()>=x.f;
  const sFecha=x=>`${wd(x)} ${x.d} ${MSC[x.mo]}`;
  function renderSec(){const g=$("secrets");if(!g)return;
    const n=SDIAS.filter(x=>sAb.has(x.f)).length;$("scount").textContent=`${n} de ${SDIAS.length} descubiertos`;$("sbar").style.width=(n/SDIAS.length*100)+"%";
