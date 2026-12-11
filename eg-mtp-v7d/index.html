@@ -2226,7 +2226,15 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
     `<div class="sec-o"><b>${esc(s[0])}</b><p class="stx" style="margin:0">${esc(s[1])}</p>${s[4]?`<div class="acts" style="margin-top:10px"><a class="btn ghost" style="display:inline-grid;place-items:center;text-decoration:none" href="${map(s[4])}" target="_blank" rel="noopener">Ver en Google Maps</a></div>`:""}</div>`:
     `<div class="sec-l"><span class="lk">${ico(ok?"key":"lock",2)}</span><p class="note" style="margin:0">${ok?"El secreto de hoy ya se puede abrir.":`Es una sorpresa: se abre el ${esc(wdl(x))} ${x.d} de ${MSL[x.mo]}.`}</p></div><div class="acts" style="margin-top:10px"><button type="button" class="btn${ok?"":" ghost"}" data-secgo="${x.f}">${ok?"Abrir el secreto":"Ver los secretos"}</button></div>`)}
  /* --- plan B si llueve: primero el de este día --- */
- function lluvia(x){const t=(X.LLUVIA_DIA||{})[x.f];if(!t)return;$("lluv").innerHTML=`<li><span class="ic">${ico("rain")}</span><span><b>Si llueve el ${esc(wdl(x))} ${x.d}:</b> ${esc(t)}</span></li>`}
+ function lluvia(x){const t=(X.LLUVIA_DIA||{})[x.f];
+  if(t){$("lluv").innerHTML=`<li><span class="ic">${ico("rain")}</span><span><b>Si llueve el ${esc(wdl(x))} ${x.d}:</b> ${esc(t)}</span></li>`;return}
+  if(x.c==="Madrid"){$("lluv").innerHTML=`<li><span class="ic">${ico("rain")}</span><span>En abril en Madrid puede caer algún chubasco. Paraguas plegable en la cartera; si llueve, un museo (el Prado, el Thyssen o el Sorolla) o un café del barrio.</span></li>`;return}
+  $("lluv").innerHTML=(LLUVIA||[]).map(([i,tx])=>`<li><span class="ic">${ico(i)}</span><span>${tx}</span></li>`).join("")}
+ /* --- barrio, series y películas del Only YOU: también en el plan del 13 y 14 --- */
+ function madBox(x){let b=$("madbox");const u=(V.UTIL_EXTRA||[]).find(e=>e[0]==="u-mad2");
+  if(!u||!["2027-04-13","2027-04-14"].includes(x.f)){if(b)b.remove();return}
+  if(!b){b=document.createElement("details");b.id="madbox";b.className="box blk";$("costbox").after(b)}
+  const i=u[3].indexOf("<h4");b.innerHTML=`<summary class="bh" style="cursor:pointer"><span class="ic">${ico("home")}</span>El barrio del hotel, series y películas</summary><div style="padding:0 16px 14px">${u[3].slice(i)}</div>`}
  /* --- audioguías: botón en la parada --- */
  function audStops(){(X.AUDIOS||[]).forEach(a=>{const s=ST.findIndex(z=>z.n===a.stop);const el=s>=0&&$("st"+s);if(!el)return;const acts=el.querySelector(".acts");if(!acts||acts.querySelector("[data-aud]"))return;
    const b=document.createElement("button");b.type="button";b.className="btn ghost";b.dataset.aud=a.id;b.textContent="▶ Audioguía";acts.prepend(b)})}
@@ -2309,7 +2317,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
    const t=e.target.closest("[data-secgo]");if(t){const k=t.dataset.secgo;location.hash="secretos";setTimeout(()=>{const el=$("sc-"+k);el&&goTo(el)},160)}});
  if(location.hash==="#secretos")renderSec();
  /* engancha todo al dibujar la portada y cada día */
- const _rd=renderDay;renderDay=function(k){_rd(k);const x=DIAS[DSEL];costos(x);secreto(x);lluvia(x);audStops();
+ const _rd=renderDay;renderDay=function(k){_rd(k);const x=DIAS[DSEL];costos(x);secreto(x);lluvia(x);madBox(x);audStops();
    document.querySelectorAll("#route .stp").forEach(a=>{const i=+a.id.slice(2);if(ST[i]&&ST[i].vuelta)a.classList.add("vb-stp")})};
  /* rincones solo de la ciudad del día (y solo en RIN_DIAS si viene); el auto solo en AUTO_DIAS */
  function porDia(){const x=DIAS[DSEL],ok=!X.RIN_DIAS||X.RIN_DIAS.includes(x.f);let cur="",vis=0;
@@ -2318,7 +2326,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
    document.querySelectorAll("#rincones>li.rch").forEach(li=>{let n=li.nextElementSibling,v=false;while(n&&!n.classList.contains("rch")){if(!n.hidden)v=true;n=n.nextElementSibling}li.hidden=!v});
    if(RN&&RN.length){$("rinh").hidden=!vis;$("rinbox").hidden=!vis}
    if(X.AUTO_DIAS&&TREN&&TREN.length)$("viajebox").hidden=!X.AUTO_DIAS.includes(x.f)}
- const _rh=renderHome;renderHome=function(){_rh();tareas();maleta();ordenAntes();opCard();pinta();lluvia(DIAS[DSEL]);carPanel();porDia()};
+ const _rh=renderHome;renderHome=function(){_rh();tareas();maleta();ordenAntes();opCard();pinta();lluvia(DIAS[DSEL]);madBox(DIAS[DSEL]);carPanel();porDia()};
  const _rdy=renderDay;renderDay=function(k){_rdy(k);porDia();ordenAntes()};
  renderHome();setInterval(()=>{if(!$("s-viaje").hidden){pinta();opCard()}},60000);
 }

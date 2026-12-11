@@ -129,7 +129,7 @@ const DIAS=[
   {h:"06:00",m:360,n:"Check-out del Sheraton",ic:"case",la:30.0390,lo:31.2240,q:"Sheraton Cairo Hotel",t:"Salida temprano: el vuelo sale a las 09:25 y conviene estar en el aeropuerto unas tres horas antes. El traslado está incluido.",dur:""},
   {h:"09:25",m:565,n:"Vuelo Egyptair El Cairo → Madrid",ic:"plane",la:null,lo:null,q:"",t:"Vuelo MS 753, en Business, desde el Terminal 3. Llegan a Madrid (Terminal 1) a las 14:30, hora de España.",tip:"Reserva 2IW2M4.",dur:""},
   {h:"15:30",m:930,n:"Only YOU Boutique Hotel",ic:"bed",la:40.4220,lo:-3.6965,q:"Only YOU Boutique Hotel Madrid",dir:1,img:"oy-patio",
-   t:"Un palacio del siglo XIX restaurado, con diseño de Lázaro Rosa-Violán, en la calle Barquillo 21. Cuatro estrellas, en el mejor barrio para pasear.",tip:"Lo que cuenta la Cata del barrio está en «Útil» › «Madrid a la vuelta».",dur:""}]},
+   t:"Un palacio del siglo XIX restaurado, con diseño de Lázaro Rosa-Violán, en la calle Barquillo 21. Cuatro estrellas, en el mejor barrio para pasear.",tip:"El barrio, las series y las películas: más abajo, en «El barrio del hotel».",dur:""}]},
  {f:"2027-04-14",c:"Madrid",t:"Madrid a su aire",w:"Las Salesas, Justicia y Chueca",st:[
   {h:"10:30",m:630,n:"Paseo por Las Salesas",ic:"walk",la:40.4240,lo:-3.6950,q:"Calle Fernando VI Madrid",img:"oy-azulejos",
    t:"Calles Fernando VI y Conde de Xiquena: edificios del siglo XIX con balcones de hierro, tiendas de autor, perfumerías y cafés de especialidad.",dur:"2 h"},
@@ -263,6 +263,8 @@ const LLUVIA_DIA={
  "2027-04-09":"Día de viaje: descanso en el hotel al llegar.",
  "2027-04-10":"En la meseta no hay sombra: ir temprano y descansar en el bus entre parada y parada.",
  "2027-04-11":"Día bajo techo, con aire acondicionado.",
+ "2027-04-02":"Los parques se dejan para otro rato: el Museo del Prado o el Thyssen, a 15 minutos en taxi.",
+ "2027-04-14":"El Museo Sorolla o el Thyssen, a un paseo del hotel, y un café en Las Salesas.",
  "2027-04-12":"En el mercado hay sombra entre los pasillos; un té en un café para descansar."};
 /* avances: tráiler corto para escuchar antes de llegar (voz de Azure) */
 const AUDIOS=[
