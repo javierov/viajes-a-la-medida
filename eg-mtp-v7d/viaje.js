@@ -14,7 +14,7 @@ const T={
   lugar:"Egipto", origen:"Santiago", origenIni:"S",
   sub:"Del 1 al 15 de abril de 2027", sub2:"Madrid, Luxor, el Nilo y El Cairo",
   antes:"sale el vuelo de LATAM a Madrid a las 20:00.",
-  antesLista:[["plane","Vuelo LATAM desde Santiago a las 20:00 (reserva ENYHGD). Llegan a Madrid el viernes 2 a las 14:00."],["case","Pasaportes, dólares en billetes chicos para la visa y las propinas, y los remedios en el bolso de mano."]],
+  antesLista:[["plane","Vuelo LATAM LA 706 desde Santiago (Terminal 2) a las 20:00 (reserva ENYHGD). Llegan a Madrid el viernes 2 a las 14:00."],["case","Pasaportes, dólares en billetes chicos para la visa y las propinas, y los remedios en el bolso de mano."]],
   hoyAntes:"¡Hoy vuelan a Madrid! El vuelo de LATAM sale a las 20:00.",
   hoyLista:[["case","Pasaportes, el bolso de mano con los remedios y los cargadores."],["ticket","Lleguen al aeropuerto unas 3 horas antes del vuelo."]],
   despues:"Ojalá el viaje haya sido inolvidable.",
@@ -40,7 +40,7 @@ const DIAS=[
   {h:"17:00",m:1020,n:"Al aeropuerto de Santiago",ic:"car",la:-33.3930,lo:-70.7858,q:"Aeropuerto Internacional Arturo Merino Benítez",
    t:"Tres horas antes del vuelo internacional. Pasaportes y la reserva LATAM ENYHGD a mano.",dur:""},
   {h:"20:00",m:1200,n:"Vuelo LATAM a Madrid",ic:"plane",la:null,lo:null,q:"",
-   t:"Vuelo de noche. Llegan a Madrid el viernes 2 a las 14:00, hora de España.",tip:"Reserva ENYHGD.",dur:""}]},
+   t:"Vuelo LA 706, de noche y en Clase Ejecutiva. Sale del Terminal 2. Llegan a Madrid (Terminal 4S) el viernes 2 a las 14:00, hora de España.",tip:"Reserva ENYHGD.",dur:""}]},
  {f:"2027-04-02",c:"Madrid",t:"Una tarde en Madrid",w:"Meliá Avenida de América · 1 noche",st:[
   {h:"14:00",m:840,n:"Aterrizaje, equipaje y traslado",img:"mel-shuttle",ic:"plane",la:40.4719,lo:-3.5626,q:"Aeropuerto Adolfo Suárez Madrid-Barajas",
    t:"14:00 – 15:15: aterrizaje, equipaje y traslado (unos 15 min en taxi, o el traslado gratis del hotel si coincide).",dur:"1 h 15 min"},
@@ -54,9 +54,9 @@ const DIAS=[
    t:"20:30 – 21:30: cocina mediterránea en el mismo hotel. Después, el piano bar, tranquilo.",dur:"1 h"}]},
  {f:"2027-04-03",c:"Luxor",t:"De Madrid a Luxor",w:"Vuelo Egyptair · Hilton Luxor",st:[
   {h:"10:30",m:630,n:"Check-out y al aeropuerto",ic:"car",la:40.4469,lo:-3.6455,q:"Meliá Avenida de América Madrid",
-   t:"Check-out (hasta las 12:00) y traslado al aeropuerto con el servicio del hotel.",dur:""},
+   t:"Check-out (hasta las 12:00) y traslado al aeropuerto con el servicio del hotel. Ojo: Egyptair sale del Terminal 1 de Barajas.",dur:""},
   {h:"14:00",m:840,n:"Vuelo Egyptair a Luxor",ic:"plane",la:null,lo:null,q:"",
-   t:"Llegan a Luxor a las 19:00, hora de Egipto.",tip:"En Egipto se paga la visa: USD 45 por persona.",dur:""},
+   t:"Vuelo MS 2754, en Business, desde el Terminal 1. Llegan a Luxor a las 19:00, hora de Egipto.",tip:"Reserva 2IW2M4. En Egipto se paga la visa: USD 45 por persona.",dur:""},
   {h:"19:00",m:1140,n:"Llegada a Luxor y traslado al Hilton",img:"hil-piscina",ic:"bed",la:25.7366,lo:32.6567,q:"Hilton Luxor Resort & Spa",dir:1,
    t:"Hilton Luxor, a orillas del Nilo. Check-in desde las 15:00.",dur:""}]},
  {f:"2027-04-04",c:"Luxor",t:"Día libre en Luxor",w:"Descanso y opcionales",st:[
@@ -108,7 +108,7 @@ const DIAS=[
   {h:"21:00",m:1260,n:"Espectáculo nubio",ic:"heart",la:null,lo:null,q:"",t:"Música y baile de Nubia, por la noche.",dur:""}]},
  {f:"2027-04-09",c:"El Cairo",t:"Rumbo a El Cairo",w:"Desembarque y vuelo a El Cairo",st:[
   {h:"08:00",m:480,n:"Desembarque",ic:"case",la:24.0889,lo:32.8998,q:"Aswan Corniche",t:"Check-out del crucero a las 08:00.",dur:""},
-  {h:"15:00",m:900,n:"Vuelo Asuán → El Cairo",ic:"plane",la:null,lo:null,q:"",t:"Vuelo de Egyptair. Hora por confirmar.",dur:""},
+  {h:"15:00",m:900,n:"Vuelo Asuán → El Cairo",ic:"plane",la:null,lo:null,q:"",t:"Vuelo doméstico incluido en el programa. La hora exacta la confirma el operador en Egipto.",dur:""},
   {h:"18:00",m:1080,n:"Sheraton Cairo",img:"sh-noche",ic:"bed",la:30.0390,lo:31.2240,q:"Sheraton Cairo Hotel",dir:1,t:"Check-in y descanso.",dur:""}]},
  {f:"2027-04-10",c:"El Cairo",t:"Pirámides de Giza",w:"Y la Esfinge",st:[
   {h:"08:30",m:510,n:"Pirámides de Giza",ic:"castle",la:29.9792,lo:31.1342,q:"Giza Pyramids",img:"giza",
@@ -126,9 +126,9 @@ const DIAS=[
   {h:"15:00",m:900,n:"Mercado Khan el-Khalili",ic:"bag",la:30.0477,lo:31.2622,q:"Khan el-Khalili",img:"khan",
    t:"Un bazar del siglo XIV: pasillos de lámparas, especias, plata, papiros y telas. Aquí se regatea siempre, sin apuro y con buen humor (ver «Propinas y regateo» en Útil). Para descansar, un té de menta en el café El Fishawy, abierto desde 1773.",dur:"2 h"}]},
  {f:"2027-04-13",c:"Madrid",t:"Vuelta a Madrid",w:"Only YOU Boutique Hotel · 2 noches",st:[
-  {h:"12:00",m:720,n:"Check-out del Sheraton",ic:"case",la:30.0390,lo:31.2240,q:"Sheraton Cairo Hotel",t:"",dur:""},
-  {h:"15:00",m:900,n:"Vuelo Egyptair El Cairo → Madrid",ic:"plane",la:null,lo:null,q:"",t:"Hora por confirmar.",dur:""},
-  {h:"20:00",m:1200,n:"Only YOU Boutique Hotel",ic:"bed",la:40.4220,lo:-3.6965,q:"Only YOU Boutique Hotel Madrid",dir:1,img:"oy-patio",
+  {h:"06:00",m:360,n:"Check-out del Sheraton",ic:"case",la:30.0390,lo:31.2240,q:"Sheraton Cairo Hotel",t:"Salida temprano: el vuelo sale a las 09:25 y conviene estar en el aeropuerto unas tres horas antes. El traslado está incluido.",dur:""},
+  {h:"09:25",m:565,n:"Vuelo Egyptair El Cairo → Madrid",ic:"plane",la:null,lo:null,q:"",t:"Vuelo MS 753, en Business, desde el Terminal 3. Llegan a Madrid (Terminal 1) a las 14:30, hora de España.",tip:"Reserva 2IW2M4.",dur:""},
+  {h:"15:30",m:930,n:"Only YOU Boutique Hotel",ic:"bed",la:40.4220,lo:-3.6965,q:"Only YOU Boutique Hotel Madrid",dir:1,img:"oy-patio",
    t:"Un palacio del siglo XIX restaurado, con diseño de Lázaro Rosa-Violán, en la calle Barquillo 21. Cuatro estrellas, en el mejor barrio para pasear.",tip:"Lo que cuenta la Cata del barrio está en «Útil» › «Madrid a la vuelta».",dur:""}]},
  {f:"2027-04-14",c:"Madrid",t:"Madrid a su aire",w:"Las Salesas, Justicia y Chueca",st:[
   {h:"10:30",m:630,n:"Paseo por Las Salesas",ic:"walk",la:40.4240,lo:-3.6950,q:"Calle Fernando VI Madrid",img:"oy-azulejos",
@@ -136,8 +136,8 @@ const DIAS=[
   {h:"19:00",m:1140,n:"Tarde en la calle Barquillo",ic:"cup",la:40.4225,lo:-3.6962,q:"Calle del Barquillo Madrid",
    t:"Al caer la tarde, la calle se llena de tabernas, coctelerías de autor y terrazas.",dur:""}]},
  {f:"2027-04-15",c:"Madrid",t:"De vuelta a casa",w:"Madrid → Santiago",st:[
-  {h:"10:00",m:600,n:"Al aeropuerto",ic:"car",la:40.4220,lo:-3.6965,q:"Only YOU Boutique Hotel Madrid",t:"Tres horas antes del vuelo.",dur:""},
-  {h:"13:15",m:795,n:"Vuelo LATAM a Santiago",ic:"plane",la:null,lo:null,q:"",t:"Llegan a Santiago a las 20:45.",tip:"Reserva ENYHGD.",dur:""}]}];
+  {h:"10:00",m:600,n:"Al aeropuerto",ic:"car",la:40.4220,lo:-3.6965,q:"Only YOU Boutique Hotel Madrid",t:"Tres horas antes del vuelo. LATAM sale del Terminal 4S de Barajas.",dur:""},
+  {h:"13:15",m:795,n:"Vuelo LATAM a Santiago",ic:"plane",la:null,lo:null,q:"",t:"Vuelo LA 707, en Clase Ejecutiva. Llegan a Santiago (Terminal 2) a las 20:45.",tip:"Reserva ENYHGD.",dur:""}]}];
 const RN=[];
 const LLUVIA=[["sun","En Egipto casi nunca llueve: el plan B es para el <b>calor</b>. Las visitas al aire libre, temprano; de 12 a 16, barco, hotel o museo."],["drop","Agua siempre a mano, sombrero y protector solar."]];
 const RT={},R=[],PLATOS=[];
@@ -155,19 +155,25 @@ const MALETA=[
  ["En el bolso de mano",[["pasaporte","Pasaportes y reservas"],["remedios","Remedios habituales"],["dolares","Dólares en billetes chicos"],["cargador","Cargadores del celular"],["abrigo","Algo abrigado para el avión"]]],
  ["En la maleta",[["fresca","Ropa fresca de algodón o lino"],["cubierta","Algo que cubra hombros y rodillas (mezquitas)"],["panuelo","Pañuelo para la cabeza (María Teresa)"],["chaqueta","Chaqueta liviana: Madrid y noches del Nilo"],["zapatos","Zapatos cómodos ya usados"],["bano","Traje de baño"],["sol","Sombrero, lentes de sol y protector solar"],["estomago","Remedios para el estómago, por si la comida les cae mal"],["toallitas","Toallitas húmedas y alcohol gel"]]]];
 const TREN=[["boat","<b>Crucero Nile Style</b>: del lunes 5 al viernes 9 de abril, 4 noches, de Luxor a Asuán."],["clock","<b>Embarque</b>: lunes 5, desde las 13:00. <b>Desembarque</b>: viernes 9, a las 08:00."],["pin","<b>Ruta</b>: Luxor · Esna · Edfu · Kom Ombo · Asuán."],["sos","En cada parada, el guía dice a qué hora vuelve a zarpar el barco: anótenla en el celular."]];
+const VUELOS_VIVO={api:"https://script.google.com/macros/s/AKfycbzPt457cM2dqgFFR-G2q6p-ozQXOvo0ZsQ-aPd-zTQs0mHWwtrQZakzOJCvnpoyWDhy/exec",
+ checkin:"https://www.latamairlines.com/cl/es/check-in",checkin2:"https://digital.egyptair.com/ssci/identification",res:"Reserva ENYHGD",lista:[
+ {n:"LA706",res:"Reserva LATAM ENYHGD",num:"LA 706",d:"2027-04-01",dep:"2027-04-01T20:00:00-03:00",arr:"2027-04-02T14:00:00+02:00",dia:"jue 1 abr",de:"Santiago",a:"Madrid",ca:"SCL",cb:"MAD",h1:"20:00",h2:"14:00 (vie 2)",as:"Clase Ejecutiva · sale del Terminal 2, llega al 4S · 2 maletas cada uno"},
+ {n:"MS2754",res:"Reserva Egyptair 2IW2M4",num:"MS 2754",d:"2027-04-03",dep:"2027-04-03T14:00:00+02:00",arr:"2027-04-03T19:00:00+02:00",dia:"sáb 3 abr",de:"Madrid",a:"Luxor",ca:"MAD",cb:"LXR",h1:"14:00",h2:"19:00",as:"Business · sale de Barajas Terminal 1 · 2 maletas cada uno"},
+ {n:"MS753",res:"Reserva Egyptair 2IW2M4",num:"MS 753",d:"2027-04-13",dep:"2027-04-13T09:25:00+02:00",arr:"2027-04-13T14:30:00+02:00",dia:"mar 13 abr",de:"El Cairo",a:"Madrid",ca:"CAI",cb:"MAD",h1:"09:25",h2:"14:30",as:"Business · sale del Terminal 3 de El Cairo, llega a Barajas Terminal 1"},
+ {n:"LA707",res:"Reserva LATAM ENYHGD",num:"LA 707",d:"2027-04-15",dep:"2027-04-15T13:15:00+02:00",arr:"2027-04-15T20:45:00-04:00",dia:"jue 15 abr",de:"Madrid",a:"Santiago",ca:"MAD",cb:"SCL",h1:"13:15",h2:"20:45",as:"Clase Ejecutiva · sale de Barajas Terminal 4S, llega al Terminal 2"}]};
 const TRAYECTOS=[
- {f:"2027-04-01",de:"Santiago",a:"Madrid",cod:["SCL","MAD"],tipo:"avion",sale:"20:00",llega:"14:00 (vie 2)",emp:"LATAM",tip:"Reserva ENYHGD."},
- {f:"2027-04-03",de:"Madrid",a:"Luxor",cod:["MAD","LXR"],tipo:"avion",sale:"14:00",llega:"19:00",emp:"Egyptair"},
+ {f:"2027-04-01",de:"Santiago",a:"Madrid",cod:["SCL","MAD"],tipo:"avion",sale:"20:00",llega:"14:00 (vie 2)",num:"LA 706",live:"LAN706",emp:"LATAM",dur:"13 h",tip:"Clase Ejecutiva, 2 maletas cada uno. Sale del Terminal 2 de Santiago y llega al Terminal 4S de Barajas. Reserva ENYHGD."},
+ {f:"2027-04-03",de:"Madrid",a:"Luxor",cod:["MAD","LXR"],tipo:"avion",sale:"14:00",llega:"19:00",num:"MS 2754",live:"MSR2754",emp:"Egyptair",dur:"5 h",tip:"Business, 2 maletas cada uno. Ojo: sale del Terminal 1 de Barajas. Reserva 2IW2M4."},
  {f:"2027-04-05",de:"Luxor",a:"Asuán",tipo:"barco",sale:"13:00",num:"Nile Style",emp:"Crucero por el Nilo",dur:"4 noches"},
- {f:"2027-04-09",de:"Asuán",a:"El Cairo",cod:["ASW","CAI"],tipo:"avion",emp:"Egyptair",tip:"Hora por confirmar."},
- {f:"2027-04-13",de:"El Cairo",a:"Madrid",cod:["CAI","MAD"],tipo:"avion",emp:"Egyptair",tip:"Hora por confirmar."},
- {f:"2027-04-15",de:"Madrid",a:"Santiago",cod:["MAD","SCL"],tipo:"avion",sale:"13:15",llega:"20:45",emp:"LATAM",tip:"Reserva ENYHGD."}];
+ {f:"2027-04-09",de:"Asuán",a:"El Cairo",cod:["ASW","CAI"],tipo:"avion",emp:"Vuelo doméstico",tip:"Va incluido en el programa: la hora la confirma el operador en Egipto."},
+ {f:"2027-04-13",de:"El Cairo",a:"Madrid",cod:["CAI","MAD"],tipo:"avion",sale:"09:25",llega:"14:30",num:"MS 753",live:"MSR753",emp:"Egyptair",dur:"5 h 05 min",tip:"Business. Sale del Terminal 3 de El Cairo y llega al Terminal 1 de Barajas. Reserva 2IW2M4."},
+ {f:"2027-04-15",de:"Madrid",a:"Santiago",cod:["MAD","SCL"],tipo:"avion",sale:"13:15",llega:"20:45",num:"LA 707",live:"LAN707",emp:"LATAM",dur:"13 h 30 min",tip:"Clase Ejecutiva. Sale del Terminal 4S de Barajas y llega al Terminal 2 de Santiago. Reserva ENYHGD."}];
 const RESERVAS={grupos:{vuelo:["Vuelos","plane"],aloj:["Hoteles y crucero","bed"]},lista:[
- ["vu-ida","vuelo","LATAM Santiago → Madrid · jue 1","Reserva ENYHGD",""],
- ["vu-lxr","vuelo","Egyptair Madrid → Luxor · sáb 3","",""],
- ["vu-cai","vuelo","Egyptair Asuán → El Cairo · vie 9","",""],
- ["vu-mad","vuelo","Egyptair El Cairo → Madrid · mar 13","",""],
- ["vu-vue","vuelo","LATAM Madrid → Santiago · jue 15","Reserva ENYHGD",""],
+ ["vu-ida","vuelo","LATAM LA 706 Santiago → Madrid · jue 1, 20:00","Reserva ENYHGD",""],
+ ["vu-lxr","vuelo","Egyptair MS 2754 Madrid → Luxor · sáb 3, 14:00","Reserva 2IW2M4",""],
+ ["vu-cai","vuelo","Vuelo Asuán → El Cairo · vie 9","Incluido en el programa",""],
+ ["vu-mad","vuelo","Egyptair MS 753 El Cairo → Madrid · mar 13, 09:25","Reserva 2IW2M4",""],
+ ["vu-vue","vuelo","LATAM LA 707 Madrid → Santiago · jue 15, 13:15","Reserva ENYHGD",""],
  ["ho-mel","aloj","Meliá Avenida de América · 2–3 abr","1 noche",""],
  ["ho-hil","aloj","Hilton Luxor · 3–5 abr","2 noches",""],
  ["cr-nil","aloj","Crucero Nile Style · 5–9 abr","4 noches",""],
@@ -264,5 +270,5 @@ const AUDIOS=[
 const OPINION={desde:"2027-04-15",hora:600,wa:"56973764358",quien:"Catalina",usos:["El plan día a día","«Hoy»","El mapa","Las guías de cada lugar","Los avances","El crucero","Madrid","Gastos y conversor","Fotos y video","Frases en árabe"]};
 const AUTO_DIAS=["2027-04-05","2027-04-06","2027-04-07","2027-04-08","2027-04-09"];
 const RIN_DIAS=[];
-return {AUTO_DIAS,RIN_DIAS,ESPECIAL,RELOJ,COSTOS,SECRETOS,LLUVIA_DIA,AUDIOS,OPINION,MALETA,APP,STATS,DISENO,ESTILO,PORTADA,T,TRANSPORTE,ANF,CAJA,NOMBRE,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TREN,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS,EMERG_NOTA,UTIL_EXTRA};
+return {VUELOS_VIVO,AUTO_DIAS,RIN_DIAS,ESPECIAL,RELOJ,COSTOS,SECRETOS,LLUVIA_DIA,AUDIOS,OPINION,MALETA,APP,STATS,DISENO,ESTILO,PORTADA,T,TRANSPORTE,ANF,CAJA,NOMBRE,BANY,BDN,CIUDADES,DIAS,RN,LLUVIA,RT,R,PLATOS,TAREAS,TREN,TRAYECTOS,RESERVAS,GASTOS,MONEDAS,EMERGENCIAS,EMERG_NOTA,UTIL_EXTRA};
 })();

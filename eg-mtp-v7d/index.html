@@ -2702,8 +2702,8 @@ function draw(){const now=Date.now(),fs=L.filter(f=>now<f.t1+3*3600e3);if(!fs.le
   if(s&&!s.error&&s.status&&FST[s.status]){const [l,c]=FST[s.status],dp=s.dep||{},ar=s.arr||{},late=dp.rev&&dp.sched&&hm(dp.rev)!==hm(dp.sched);
    chip=`<a class="flv ${late&&c==="ok"?"warn":c}" href="${live}" target="_blank" rel="noopener">${l}${late?" · "+hm(dp.rev):""}</a>`;
    line=`Sale ${hm(dp.rev||dp.sched)||f.h1} · llega ${hm(ar.rev||ar.sched)?hm(ar.rev||ar.sched)+((f.h2.match(/ \(.*\)/)||[""])[0]):f.h2}${dp.term?" · terminal "+e2(dp.term):""}${dp.gate?" · puerta "+e2(dp.gate):""}`}
-  return `<div class="flr"><div class="flh"><span class="fln">${f.num} · ${f.dia}</span>${chip}</div><b>${f.de} → ${f.a}</b><small>${line}</small><small>${e2(f.as)}</small><small class="flres">${e2(VV.res)}</small></div>`}).join("")}
- <div class="flbt"><a class="btn" href="${VV.checkin}" target="_blank" rel="noopener">Check-in LATAM ↗</a></div>
+  return `<div class="flr"><div class="flh"><span class="fln">${f.num} · ${f.dia}</span>${chip}</div><b>${f.de} → ${f.a}</b><small>${line}</small><small>${e2(f.as)}</small><small class="flres">${e2(f.res||VV.res)}</small></div>`}).join("")}
+ <div class="flbt"><a class="btn" href="${VV.checkin}" target="_blank" rel="noopener">Check-in LATAM ↗</a>${VV.checkin2?`<a class="btn" href="${VV.checkin2}" target="_blank" rel="noopener">Check-in Egyptair ↗</a>`:""}</div>
  <p class="note" style="margin-top:8px;font-size:13px">El check-in se abre 48 horas antes de cada vuelo. El estado del vuelo se actualiza solo desde 8 horas antes.</p></div>`}
 async function load(){const now=Date.now();let ch=0;for(const f of L){if(now<f.t0-8*3600e3||now>f.t1+3*3600e3)continue;const o=get("flt-"+f.n);if(o&&now-o.at<15*60e3)continue;
  try{const r=await fetch(`${VV.api}?n=${f.n}&d=${f.d}`);if(!r.ok)continue;const j=await r.json();if(j&&!j.error){j.at=now;put("flt-"+f.n,j);ch=1}}catch(e){}}if(ch)draw()}
