@@ -2234,7 +2234,7 @@ if("serviceWorker" in navigator&&/github\.io$|pages\.dev$/.test(location.hostnam
  function madBox(x){let b=$("madbox");const u=(V.UTIL_EXTRA||[]).find(e=>e[0]==="u-mad2");
   if(!u||!["2027-04-13","2027-04-14"].includes(x.f)){if(b)b.remove();return}
   if(!b){b=document.createElement("details");b.id="madbox";b.className="box blk";$("costbox").after(b)}
-  const i=u[3].indexOf("<h4");b.innerHTML=`<summary class="bh" style="cursor:pointer"><span class="ic">${ico("home")}</span>El barrio del hotel, series y películas</summary><div style="padding:0 16px 14px">${u[3].slice(i)}</div>`}
+  const i=u[3].indexOf("<h4");const tx=u[3].slice(i).replace(/\{\{ic:(\w+)\}\}/g,(_,k)=>`<span class="ic">${ico(k)}</span>`);b.innerHTML=`<summary class="bh" style="cursor:pointer"><span class="ic">${ico("home")}</span>El barrio del hotel, series y películas</summary><div style="padding:0 16px 14px">${tx}</div>`}
  /* --- audioguías: botón en la parada --- */
  function audStops(){(X.AUDIOS||[]).forEach(a=>{const s=ST.findIndex(z=>z.n===a.stop);const el=s>=0&&$("st"+s);if(!el)return;const acts=el.querySelector(".acts");if(!acts||acts.querySelector("[data-aud]"))return;
    const b=document.createElement("button");b.type="button";b.className="btn ghost";b.dataset.aud=a.id;b.textContent="▶ Audioguía";acts.prepend(b)})}
