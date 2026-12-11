@@ -191,7 +191,6 @@ const EMERGENCIAS=[
  ["+56 9 7376 4358","Catalina Rozas","Su asesora de viaje","+56973764358"]];
 const EMERG_NOTA="Los datos del seguro de viaje y del operador en Egipto se suman aquí cuando lleguen.";
 const UTIL_EXTRA=[
- ["u-inst","Instalar la app","phone",`<p class="note" style="margin-bottom:10px">Instalada en la pantalla de inicio se abre como una app y funciona sin internet.</p><div class="acts"><button class="btn" type="button" onclick="aszInst()">Ver cómo instalarla</button></div>`],
  ["u-nilo","Su crucero por el Nilo","boat",`<img src="fotos/faluca.jpg" alt="" style="width:100%;border-radius:6px;margin-bottom:10px" onerror="this.remove()">
   <p class="note" style="margin-bottom:8px"><b>Nile Style</b> · del lunes 5 al viernes 9 de abril · Luxor → Asuán.</p>
   <ul class="list"><li>{{ic:clock}}<span>Embarque desde las 13:00 del lunes 5; desembarque a las 08:00 del viernes 9.</span></li>
