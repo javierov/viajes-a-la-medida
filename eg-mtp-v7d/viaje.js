@@ -42,25 +42,25 @@ const DIAS=[
   {h:"20:00",m:1200,n:"Vuelo LATAM a Madrid",ic:"plane",la:null,lo:null,q:"",
    t:"Vuelo de noche. Llegan a Madrid el viernes 2 a las 14:00, hora de España.",tip:"Reserva ENYHGD.",dur:""}]},
  {f:"2027-04-02",c:"Madrid",t:"Una tarde en Madrid",w:"Meliá Avenida de América · 1 noche",st:[
-  {h:"14:00",m:840,n:"Aterrizaje, equipaje y traslado",ic:"plane",la:40.4719,lo:-3.5626,q:"Aeropuerto Adolfo Suárez Madrid-Barajas",
+  {h:"14:00",m:840,n:"Aterrizaje, equipaje y traslado",img:"mel-shuttle",ic:"plane",la:40.4719,lo:-3.5626,q:"Aeropuerto Adolfo Suárez Madrid-Barajas",
    t:"14:00 – 15:15: aterrizaje, equipaje y traslado (unos 15 min en taxi, o el traslado gratis del hotel si coincide).",dur:"1 h 15 min"},
-  {h:"15:15",m:915,n:"Check-in (15:00) y descanso",ic:"bed",la:40.4469,lo:-3.6455,q:"Meliá Avenida de América Madrid",dir:1,img:"oy-habitacion",
+  {h:"15:15",m:915,n:"Check-in (15:00) y descanso",ic:"bed",la:40.4469,lo:-3.6455,q:"Meliá Avenida de América Madrid",dir:1,img:"mel-fachada",
    t:"15:15 – 16:30: check-in en el Meliá Avenida de América (C/ Juan Ignacio Luca de Tena 36) y descanso.",tip:"El hotel tiene traslado gratis ida y vuelta al aeropuerto, a pedido. Desayuno buffet de 7 a 11 (aparte).",dur:"1 h 15 min"},
-  {h:"16:30",m:990,n:"Quinta de los Molinos o Torre Arias",ic:"tree",la:40.4466,lo:-3.6214,q:"Parque Quinta de los Molinos Madrid",
+  {h:"16:30",m:990,n:"Quinta de los Molinos o Torre Arias",img:"mol-almendros",ic:"tree",la:40.4466,lo:-3.6214,q:"Parque Quinta de los Molinos Madrid",
    t:"16:30 – 18:30: paseo por la Quinta de los Molinos o por la Quinta de Torre Arias. Molinos si quieren baños y café; Torre Arias si quieren silencio. Se pasa de una a otra por la Puerta Entrequintas.",tip:"Molinos abre todos los días de 6:30 a 22:00; Torre Arias de martes a domingo, de 10:00 a 20:30. Lo que cuenta la Cata de cada parque está en «Útil» › «Madrid a la ida».",dur:"2 h"},
-  {h:"18:45",m:1125,n:"Masaje o sauna",ic:"drop",la:40.4469,lo:-3.6455,q:"Meliá Avenida de América Madrid",
+  {h:"18:45",m:1125,n:"Masaje o sauna",img:"mel-sauna",ic:"drop",la:40.4469,lo:-3.6455,q:"Meliá Avenida de América Madrid",
    t:"18:45 – 20:00: área de bienestar del hotel, solo adultos: sauna, masajes y tratamientos.",tip:"Con costo extra. Reservar escribiendo al hotel unos días antes.",dur:"1 h 15 min"},
-  {h:"20:30",m:1230,n:"Cena en el restaurante Uno",ic:"food",la:40.4469,lo:-3.6455,q:"Meliá Avenida de América Madrid",
+  {h:"20:30",m:1230,n:"Cena en el restaurante Uno",img:"mel-terraza",ic:"food",la:40.4469,lo:-3.6455,q:"Meliá Avenida de América Madrid",
    t:"20:30 – 21:30: cocina mediterránea en el mismo hotel. Después, el piano bar, tranquilo.",dur:"1 h"}]},
  {f:"2027-04-03",c:"Luxor",t:"De Madrid a Luxor",w:"Vuelo Egyptair · Hilton Luxor",st:[
   {h:"10:30",m:630,n:"Check-out y al aeropuerto",ic:"car",la:40.4469,lo:-3.6455,q:"Meliá Avenida de América Madrid",
    t:"Check-out (hasta las 12:00) y traslado al aeropuerto con el servicio del hotel.",dur:""},
   {h:"14:00",m:840,n:"Vuelo Egyptair a Luxor",ic:"plane",la:null,lo:null,q:"",
    t:"Llegan a Luxor a las 19:00, hora de Egipto.",tip:"En Egipto se paga la visa: USD 45 por persona.",dur:""},
-  {h:"19:00",m:1140,n:"Llegada a Luxor y traslado al Hilton",ic:"bed",la:25.7366,lo:32.6567,q:"Hilton Luxor Resort & Spa",dir:1,
+  {h:"19:00",m:1140,n:"Llegada a Luxor y traslado al Hilton",img:"hil-piscina",ic:"bed",la:25.7366,lo:32.6567,q:"Hilton Luxor Resort & Spa",dir:1,
    t:"Hilton Luxor, a orillas del Nilo. Check-in desde las 15:00.",dur:""}]},
  {f:"2027-04-04",c:"Luxor",t:"Día libre en Luxor",w:"Descanso y opcionales",st:[
-  {h:"09:00",m:540,n:"Mañana tranquila en el Hilton",ic:"sun",la:25.7366,lo:32.6567,q:"Hilton Luxor Resort & Spa",
+  {h:"09:00",m:540,n:"Mañana tranquila en el Hilton",img:"hil-terraza",ic:"sun",la:25.7366,lo:32.6567,q:"Hilton Luxor Resort & Spa",
    t:"Desayuno sin apuro y piscina frente al Nilo. De 12 a 16, mejor a la sombra: es la hora de más calor.",dur:""},
   {h:"10:30",m:630,n:"Museo de Luxor (opcional)",ic:"art",la:25.7074,lo:32.6449,q:"Luxor Museum",
    t:"Pequeño, fresco y muy bien montado. Buen plan para las horas de calor.",dur:"1 h 30 min"},
@@ -109,14 +109,14 @@ const DIAS=[
  {f:"2027-04-09",c:"El Cairo",t:"Rumbo a El Cairo",w:"Desembarque y vuelo a El Cairo",st:[
   {h:"08:00",m:480,n:"Desembarque",ic:"case",la:24.0889,lo:32.8998,q:"Aswan Corniche",t:"Check-out del crucero a las 08:00.",dur:""},
   {h:"15:00",m:900,n:"Vuelo Asuán → El Cairo",ic:"plane",la:null,lo:null,q:"",t:"Vuelo de Egyptair. Hora por confirmar.",dur:""},
-  {h:"18:00",m:1080,n:"Sheraton Cairo",ic:"bed",la:30.0390,lo:31.2240,q:"Sheraton Cairo Hotel",dir:1,t:"Check-in y descanso.",dur:""}]},
+  {h:"18:00",m:1080,n:"Sheraton Cairo",img:"sh-noche",ic:"bed",la:30.0390,lo:31.2240,q:"Sheraton Cairo Hotel",dir:1,t:"Check-in y descanso.",dur:""}]},
  {f:"2027-04-10",c:"El Cairo",t:"Pirámides de Giza",w:"Y la Esfinge",st:[
   {h:"08:30",m:510,n:"Pirámides de Giza",ic:"castle",la:29.9792,lo:31.1342,q:"Giza Pyramids",img:"giza",
    t:"La gran pirámide es la de Keops: medía 146 metros y fue el edificio más alto del mundo durante casi 4.000 años. Al lado, Kefrén y Micerinos, la más pequeña. Desde el mirador se ven las nueve pirámides juntas.",tip:"Entrar a las pirámides es opcional y con entrada aparte; no lo recomendamos: los pasillos son estrechos, empinados y calurosos. Se disfrutan mucho más desde fuera y desde el mirador.",dur:"2 h 30 min"},
   {h:"11:00",m:660,n:"La Esfinge",ic:"art",la:29.9753,lo:31.1376,q:"Great Sphinx of Giza",img:"esfinge",
    t:"Mide unos 73 metros de largo: cuerpo de león y cabeza de faraón, tallada en la misma roca de la meseta.",dur:"45 min"}]},
  {f:"2027-04-11",c:"El Cairo",t:"El Gran Museo Egipcio",w:"El tesoro de Tutankamón",st:[
-  {h:"09:30",m:570,n:"Gran Museo Egipcio",ic:"art",la:29.9942,lo:31.1197,q:"Grand Egyptian Museum",
+  {h:"09:30",m:570,n:"Gran Museo Egipcio",img:"gem-escalera",ic:"art",la:29.9942,lo:31.1197,q:"Grand Egyptian Museum",
    t:"Abrió por completo en noviembre de 2025, a 2 km de las pirámides: es el museo arqueológico más grande del mundo. En el atrio los recibe Ramsés II, una estatua de 11 metros y 83 toneladas. La Gran Escalera sube entre estatuas de faraones hasta una ventana con vista a las pirámides. Por primera vez se expone completo el tesoro de Tutankamón, más de 5.000 objetos, con la máscara de oro.",tip:"Día bajo techo y con aire acondicionado: el más cómodo del viaje.",dur:"4 h"}]},
  {f:"2027-04-12",c:"El Cairo",t:"El Cairo islámico y copto",w:"Ciudadela · barrio copto · Khan el-Khalili",st:[
   {h:"09:00",m:540,n:"Ciudadela y Mezquita de Alabastro",ic:"church",la:30.0287,lo:31.2599,q:"Mosque of Muhammad Ali Cairo",img:"ciudadela",
@@ -153,7 +153,7 @@ const TAREAS=[
  ["app","Abrir esta app una vez con internet para que quede todo guardado.","Antes de salir"]];
 const MALETA=[
  ["En el bolso de mano",[["pasaporte","Pasaportes y reservas"],["remedios","Remedios habituales"],["dolares","Dólares en billetes chicos"],["cargador","Cargadores del celular"],["abrigo","Algo abrigado para el avión"]]],
- ["En la maleta",[["fresca","Ropa fresca de algodón o lino"],["cubierta","Algo que cubra hombros y rodillas (mezquitas)"],["panuelo","Pañuelo para la cabeza (María Teresa)"],["chaqueta","Chaqueta liviana: Madrid y noches del Nilo"],["zapatos","Zapatos cómodos ya usados"],["bano","Traje de baño"],["sol","Sombrero, lentes de sol y protector solar"],["estomago","Algo para el estómago"],["toallitas","Toallitas húmedas y alcohol gel"]]]];
+ ["En la maleta",[["fresca","Ropa fresca de algodón o lino"],["cubierta","Algo que cubra hombros y rodillas (mezquitas)"],["panuelo","Pañuelo para la cabeza (María Teresa)"],["chaqueta","Chaqueta liviana: Madrid y noches del Nilo"],["zapatos","Zapatos cómodos ya usados"],["bano","Traje de baño"],["sol","Sombrero, lentes de sol y protector solar"],["estomago","Remedios para el estómago, por si la comida les cae mal"],["toallitas","Toallitas húmedas y alcohol gel"]]]];
 const TREN=[["boat","<b>Crucero Nile Style</b>: del lunes 5 al viernes 9 de abril, 4 noches, de Luxor a Asuán."],["clock","<b>Embarque</b>: lunes 5, desde las 13:00. <b>Desembarque</b>: viernes 9, a las 08:00."],["pin","<b>Ruta</b>: Luxor · Esna · Edfu · Kom Ombo · Asuán."],["sos","En cada parada, el guía dice a qué hora vuelve a zarpar el barco: anótenla en el celular."]];
 const TRAYECTOS=[
  {f:"2027-04-01",de:"Santiago",a:"Madrid",cod:["SCL","MAD"],tipo:"avion",sale:"20:00",llega:"14:00 (vie 2)",emp:"LATAM",tip:"Reserva ENYHGD."},
@@ -174,7 +174,7 @@ const RESERVAS={grupos:{vuelo:["Vuelos","plane"],aloj:["Hoteles y crucero","bed"
  ["ho-she","aloj","Sheraton Cairo · 9–13 abr","4 noches",""],
  ["ho-oy","aloj","Only YOU Boutique Hotel · 13–15 abr","2 noches",""]]};
 const GASTOS={presupuesto:0,moneda:"USD",nota:"Lo que gastan aparte del programa: propinas, opcionales, compras y comidas."};
-const MONEDAS={lista:[["EGP","Libra egipcia"],["USD","Dólar"],["EUR","Euro"],["CLP","Peso chileno"]],tasas:{USD:1,EGP:54,EUR:0.86,CLP:950},rapidos:[10,50,100,500,1000]};
+const MONEDAS={lista:[["EGP","Libra egipcia"],["USD","Dólar"],["EUR","Euro"],["CLP","Peso chileno"]],tasas:{USD:1,EGP:54,EUR:0.86,CLP:1029},rapidos:[10,50,100,500,1000]};
 const EMERGENCIAS=[
  ["126","Policía turística de Egipto","Para cualquier problema con turistas."],
  ["123","Ambulancia en Egipto",""],
@@ -217,8 +217,8 @@ const UTIL_EXTRA=[
   <ul class="list"><li>{{ic:wc}}<span>Baños: 10–20 EGP</span></li><li>{{ic:case}}<span>Maleteros: 20–50 EGP por maleta</span></li><li>{{ic:bed}}<span>Camarera del hotel: 50–100 EGP por noche</span></li><li>{{ic:food}}<span>Restaurante: un 10 %</span></li><li>{{ic:boat}}<span>Capitán de la faluca: 100–200 EGP en total</span></li></ul>
   <p class="note" style="margin:10px 0 6px"><b>Cómo regatear:</b> pregunten el precio sin apuro; ofrezcan alrededor de un tercio y suban de a poco; si no los convence, «La, shukran» (no, gracias) y sigan caminando. En calesas, camellos y taxis, acordar el precio total antes de subir.</p>
   <p class="note" style="opacity:.75">Montos aproximados (dic 2026). Tengan billetes chicos de libras en un bolsillo aparte.</p>`],
- ["u-fras","Frases útiles en árabe","head",`<ul class="list">
-  <li>{{ic:head}}<span><b>Salam aleikum</b> · Hola</span></li><li>{{ic:head}}<span><b>Sabah el jer</b> · Buenos días</span></li><li>{{ic:head}}<span><b>Shukran</b> · Gracias</span></li><li>{{ic:head}}<span><b>Min fadlak</b> · Por favor (a una mujer: min fadlik)</span></li><li>{{ic:head}}<span><b>Aiua / La</b> · Sí / No</span></li><li>{{ic:head}}<span><b>La, shukran</b> · No, gracias</span></li><li>{{ic:head}}<span><b>Bikam?</b> · ¿Cuánto cuesta?</span></li><li>{{ic:head}}<span><b>Ghali aui</b> · Muy caro</span></li><li>{{ic:head}}<span><b>Fein el hammam?</b> · ¿Dónde está el baño?</span></li><li>{{ic:head}}<span><b>El hisab, min fadlak</b> · La cuenta, por favor</span></li><li>{{ic:head}}<span><b>Shuaia shuaia</b> · Despacio, despacio</span></li></ul>`],
+ ["u-fras","Frases útiles en árabe","head",`<p class="note" style="margin:0 0 8px">Toquen una frase para escucharla, dicha como en Egipto.</p><ul class="list">
+  <li class="fr" data-fr="audio/egipto-frase-01.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>Salam aleikum</b> · Hola</span></li><li class="fr" data-fr="audio/egipto-frase-02.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>Sabah el jer</b> · Buenos días</span></li><li class="fr" data-fr="audio/egipto-frase-03.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>Shukran</b> · Gracias</span></li><li class="fr" data-fr="audio/egipto-frase-04.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>Min fadlak</b> · Por favor (a una mujer: min fadlik)</span></li><li class="fr" data-fr="audio/egipto-frase-05.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>Aiua / La</b> · Sí / No</span></li><li class="fr" data-fr="audio/egipto-frase-06.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>La, shukran</b> · No, gracias</span></li><li class="fr" data-fr="audio/egipto-frase-07.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>Bikam?</b> · ¿Cuánto cuesta?</span></li><li class="fr" data-fr="audio/egipto-frase-08.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>Ghali aui</b> · Muy caro</span></li><li class="fr" data-fr="audio/egipto-frase-09.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>Fein el hammam?</b> · ¿Dónde está el baño?</span></li><li class="fr" data-fr="audio/egipto-frase-10.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>El hisab, min fadlak</b> · La cuenta, por favor</span></li><li class="fr" data-fr="audio/egipto-frase-11.mp3" role="button" tabindex="0" aria-label="Escuchar">{{ic:head}}<span><b>Shuaia shuaia</b> · Despacio, despacio</span></li></ul>`],
  ["u-ropa","Qué ponerse","shirt",`<ul class="list"><li>{{ic:sun}}<span><b>Egipto:</b> ropa clara de algodón o lino, sombrero, lentes de sol y protector. Zapatos cómodos ya usados: en los templos se camina sobre arena y piedra.</span></li>
   <li>{{ic:church}}<span><b>Mezquitas e iglesias:</b> hombros y rodillas cubiertos; María Teresa, un pañuelo para la cabeza.</span></li>
   <li>{{ic:shirt}}<span><b>Madrid y noches en el barco:</b> una chaqueta liviana.</span></li>

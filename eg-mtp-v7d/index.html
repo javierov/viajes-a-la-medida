@@ -546,6 +546,7 @@ button.ft{font:inherit}
 #nav button{letter-spacing:.01em!important}@media (max-width:420px){#nav button{letter-spacing:0!important;font-size:10px!important}}@media (max-width:345px){#nav button{font-size:9.2px!important}}
 .ucred{margin:4px 2px 18px;font-size:12px}.ucred summary{font-weight:500;font-size:12px}.ucred p{font-size:12px;line-height:1.45}.navt{display:inline-block;white-space:nowrap;transform-origin:50% 50%}.flr{padding:12px 0;border-top:1px solid var(--line2)}.flr:first-of-type{border-top:0;padding-top:4px}.flh{display:flex;align-items:center;gap:8px;justify-content:space-between}.fln{font-weight:800;letter-spacing:.02em}.flr b{display:block;font-size:16px;margin-top:2px}.flr small{display:block;color:var(--ink2,#5b6573);font-size:14px;line-height:1.45;margin-top:2px}.flv{font-size:13px;font-weight:700;border-radius:999px;padding:5px 11px;background:var(--line2);color:inherit;text-decoration:none;white-space:nowrap}.flv.ok{background:#dff3e6;color:#16613a}.flv.warn{background:#fdecc8;color:#8a5a00}.flv.bad{background:#fbdcd8;color:#9b2318}.flres{font-weight:700;color:inherit}.flbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.scred{margin-top:16px;font-size:13px}.scred summary{cursor:pointer;color:var(--mute);font-weight:600}.scred p{margin-top:6px;font-size:12.5px}
 #revbar{background:#2a8585;color:#fff;font:700 14px/1.3 "DM Sans",system-ui,sans-serif;text-align:center;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top))}
+li.fr{cursor:pointer;border-radius:12px;transition:background .2s}li.fr.on{background:rgba(168,71,44,.12)}li.fr.on svg{color:#a8472c}
 </style>
 <style>/* Leaflet 1.9.4 — BSD-2-Clause, © Volodymyr Agafonkin */
 /* required styles */
@@ -2719,7 +2720,27 @@ draw();setTimeout(load,1500);setInterval(()=>{if(!document.hidden){draw();load()
 .eg-sub{position:relative;z-index:1;text-align:center;margin:4px 0 0;font:500 15px "DM Sans",sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#3d6e6c}
 html[data-theme="nilo"] .top{background:linear-gradient(145deg,#b9553a,#9a3f27)!important;border-color:transparent!important}
 html[data-theme="nilo"] .top button[aria-selected="true"]{background:rgba(251,243,234,.22)!important}
+#relbox{margin:14px 16px 0;padding:14px 16px;background:#fbf3ea;border-radius:22px;box-shadow:0 6px 16px rgba(120,70,40,.12)}
+#relbox h3{margin:0 0 8px;font:700 17px "DM Sans",sans-serif;color:#3a2a22}
+#relbox .alb-rel{margin:0;justify-content:space-around;display:flex!important}
+#relbox .rl{display:flex;flex-direction:column;align-items:center;gap:2px;color:#3a2a22}
+#relbox .rl svg{width:78px;height:78px}
+#relbox .rl-f{fill:#fff;stroke:#a8472c;stroke-width:2.5}#relbox .rl-t line{stroke:#7a6456}
+#relbox .rl-h{stroke:#3a2a22;stroke-width:5;stroke-linecap:round}#relbox .rl-m{stroke:#a8472c;stroke-width:3;stroke-linecap:round}#relbox .rl-c{fill:#a8472c}
+#relbox .rl b{font:700 20px "DM Sans",sans-serif;font-variant-numeric:tabular-nums;color:#3a2a22!important;text-shadow:none!important}#relbox .rl small{font-size:14px;color:#7a6456!important;text-shadow:none!important}
 .eg-quien{position:relative;z-index:1;text-align:center;margin:2px 0 0;font:700 18px "DM Sans",sans-serif;color:#3a2a22}
 </style>
 <script>addEventListener("DOMContentLoaded",()=>{const t=document.querySelector(".alb-t");if(t&&!document.querySelector(".eg-sub"))t.insertAdjacentHTML("afterend",'<p class="eg-sub">Luxor · el Nilo · El Cairo</p><p class="eg-quien">María Teresa y Pablo</p>')})</script>
+<script>/* Egipto: los dos relojes van más abajo, en su tarjeta, no en la portada */
+(function mv(n){const r=document.getElementById("albrel"),b=document.querySelector(".alb-band");if(!r||!b){if((n||0)<60)setTimeout(()=>mv((n||0)+1),100);return}
+ let box=document.getElementById("relbox");if(!box){box=document.createElement("section");box.id="relbox";box.innerHTML='<h3>La hora allá y en Santiago</h3>';b.after(box)}box.appendChild(r)})();</script>
+<script>
+/* frases en árabe: tocar una frase la reproduce (voz egipcia) */
+(function(){let au=null,cur=null;
+ function play(li){if(au){au.pause();cur&&cur.classList.remove("on")}if(cur===li){cur=null;return}
+  au=new Audio(li.dataset.fr);cur=li;li.classList.add("on");au.onended=()=>{li.classList.remove("on");if(cur===li)cur=null};au.play().catch(()=>{li.classList.remove("on")})}
+ document.addEventListener("click",e=>{const li=e.target.closest("li.fr[data-fr]");if(li)play(li)});
+ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("li.fr[data-fr]")){e.preventDefault();play(e.target)}});
+})();
+</script>
 </body></html>
