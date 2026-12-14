@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>/* datos del viaje: viaje.js; con ?ejemplo=vacaciones, el ejemplo de varios días */document.write('<script src="'+(/[?&]ejemplo=vacaciones\b/.test(location.search)?"ejemplo-vacaciones.js":"viaje.js")+'"><\/script>')</script>
-<script>try{var t=localStorage.getItem(PFX+"theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem(PFX+"theme2");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>/* diseño de la app (DISENO en viaje.js): "" = el de siempre, "album" = Álbum de viaje */if(VIAJE.DISENO)document.documentElement.dataset.diseno=VIAJE.DISENO</script>
 <style>
 /* VOICE everyday, app de viaje «Mis Vacaciones», elegante y nocturna
@@ -2355,7 +2355,7 @@ window.etFitTitle=fit;fit();addEventListener("resize",fit);document.fonts&&docum
 </div><button type="button" class="tha r" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="thd" aria-hidden="true"></div></div></div>
 <script>
 /* estilo de la app: el del cuestionario por defecto; el viajero puede cambiarlo y queda guardado */
-(function(){const QUIZ=(typeof VIAJE!=="undefined"&&VIAJE.ESTILO)||"noche",K=PFX+"theme",TC={noche:"#0b0c0f",luminoso:"#f7f7f5",cobalto:"#f6f7fb",calido:"#f6efe3",natura:"#111d17",sepia:"#f3ead8",nilo:"#f4e6d4",mar:"#f4f8fb",atardecer:"#1e1424",nordico:"#eef0f2",contraste:"#000000",rosa:"#fcf1f4",morado:"#17122a"};
+(function(){const QUIZ=(typeof VIAJE!=="undefined"&&VIAJE.ESTILO)||"noche",K=PFX+"theme2",TC={noche:"#0b0c0f",luminoso:"#f7f7f5",cobalto:"#f6f7fb",calido:"#f6efe3",natura:"#111d17",sepia:"#f3ead8",nilo:"#f4e6d4",mar:"#f4f8fb",atardecer:"#1e1424",nordico:"#eef0f2",contraste:"#000000",rosa:"#fcf1f4",morado:"#17122a"};
 function set(t,save){if(!TC[t])t="noche";document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=TC[t];
 document.querySelectorAll("[data-thm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.thm===t));if(save)try{localStorage.setItem(K,t)}catch(e){}document.dispatchEvent(new Event("themechange"))}
 let t=QUIZ;try{t=localStorage.getItem(K)||QUIZ}catch(e){}set(t);
