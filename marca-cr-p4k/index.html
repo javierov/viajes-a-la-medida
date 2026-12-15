@@ -272,6 +272,64 @@ p{margin:0 0 .8em}
 .send{text-align:center;margin-top:30px}
 .send .btn{background:var(--terra)}
 .send p{font-size:17px;color:var(--mut);margin:14px auto 0;max-width:32ch}
+.lst{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px;counter-reset:n}
+.lst li{counter-increment:n;background:#fff;box-shadow:0 6px 18px rgba(20,43,71,.08);padding:16px 16px 16px 74px;position:relative;font-size:18.5px;line-height:1.45}
+.lst li:before{content:counter(n);position:absolute;left:16px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--c,var(--terra));color:#fff;display:grid;place-items:center;font:400 20px/1 var(--h)}
+.lst b{display:block;font:400 21px/1.15 var(--h);margin-bottom:4px}
+.sub2{font:400 clamp(24px,6.6vw,34px)/1.08 var(--h);margin:40px 0 0}
+.ten{display:grid;gap:16px;margin-top:18px}
+.ten div{background:#fff;border-left:8px solid var(--c);padding:18px 18px 20px;box-shadow:0 6px 18px rgba(20,43,71,.08)}
+.ten b{display:block;font:400 22px/1.12 var(--h);margin-bottom:8px}
+.ten p{margin:0;font-size:18.5px}.ten p+p{margin-top:8px}
+.ten strong{color:var(--c)}
+.opt{display:grid;gap:16px;margin-top:20px}
+.opt div{background:#fff;padding:20px;box-shadow:0 8px 20px rgba(20,43,71,.1);position:relative}
+.opt .rec{background:var(--ink);color:var(--pap)}
+.opt small{display:inline-block;font:700 13px/1 var(--t);letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;background:var(--pap2);color:var(--ink)}
+.opt .rec small{background:var(--ocre)}
+.opt b{display:block;font:400 24px/1.1 var(--h);margin:12px 0 8px}
+.opt p{margin:0;font-size:18px}.opt .rec p{color:#d5dce8}
+.fra{display:grid;gap:12px;margin-top:20px}
+.fra p{margin:0;background:var(--rosa2);padding:16px 18px;font:700 20px/1.3 var(--t);transform:rotate(var(--r))}
+.pal{display:grid;gap:16px;margin-top:20px}
+.pal>div{background:#fff;padding:10px 10px 16px;box-shadow:0 8px 20px rgba(20,43,71,.1)}
+.pal .row{display:flex;height:64px}.pal .row i{flex:1}
+.pal b{display:block;font:400 21px/1.1 var(--h);margin:12px 6px 4px}
+.pal p{margin:0 6px;font-size:17.5px;color:var(--mut)}
+.pal em{display:inline-block;margin:10px 6px 0;font:700 13px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;padding:7px 9px;color:#fff}
+.dd{display:grid;gap:16px;margin-top:22px}
+.dd div{padding:20px;box-shadow:0 8px 20px rgba(20,43,71,.1)}
+.dd .si{background:var(--teal);color:#fff}.dd .no{background:#fff;border:2px dashed var(--mut)}
+.dd small{display:block;font:700 13px/1 var(--t);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.dd ul{margin:0;padding-left:22px}.dd li{font-size:18.5px;margin:8px 0}
+.dd .no li{color:var(--mut);text-decoration:line-through;text-decoration-thickness:2px}
+.use{display:grid;gap:14px;margin-top:20px}
+.use div{background:#fff;padding:16px 18px;box-shadow:0 6px 18px rgba(20,43,71,.08);border-left:8px solid var(--c)}
+.use small{display:block;font:700 13px/1.2 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.use b{display:block;font:400 21px/1.15 var(--h);margin:6px 0}
+.use p{margin:0;font-size:18px}
+.pay{background:var(--teal);color:#fff;margin-top:50px;padding:56px 0 60px}
+.pay h2{font-size:clamp(33px,9.4vw,59px)}.pay h2 em{color:#ffd98a}
+.pay .lead{color:#dbeceb}
+.tkt{background:var(--pap);color:var(--ink);margin-top:24px;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.tkt .hd{padding:18px 20px;background:var(--ink);color:var(--pap);display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tkt .hd b{font:400 24px/1 var(--h)}.tkt .hd span{font:700 13px/1 var(--t);letter-spacing:.1em;text-transform:uppercase;color:var(--ocre)}
+.tkt .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:15px 20px;border-bottom:2px dashed var(--pap2);align-items:baseline}
+.tkt .r span{font-size:18px}.tkt .r strong{font:400 23px/1 var(--h);white-space:nowrap}
+.tkt .r em{grid-column:1/-1;font-size:16px;color:var(--mut)}
+.tkt .r:last-child{border-bottom:0}
+.you{margin-top:28px;background:var(--ocre);color:var(--ink);padding:24px 20px;transform:rotate(-1deg);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.you b{display:block;font:400 clamp(24px,6.8vw,34px)/1.08 var(--h)}
+.you ol{margin:12px 0 0;padding-left:24px}.you li{font-size:18.5px;margin:8px 0}
+.grp{margin-top:34px}
+.grp .tag{margin-bottom:4px}
+.ord{margin-top:34px;background:var(--ink);color:var(--pap);padding:24px 20px}
+.ord b{display:block;font:400 clamp(24px,6.8vw,34px)/1.08 var(--h)}
+.ord ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:n}
+.ord li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;margin-top:12px;font-size:18.5px}
+.ord li:before{content:counter(n);width:40px;height:40px;border-radius:50%;background:var(--ocre);color:var(--ink);display:grid;place-items:center;font:400 19px/1 var(--h)}
+.lab1{max-width:420px;margin:24px auto 0}
+@media (min-width:760px){.lst,.ten,.pal,.dd,.use,.fra{grid-template-columns:1fr 1fr}.opt{grid-template-columns:repeat(3,1fr)}.tk2{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
 @media (min-width:760px){.vs{grid-template-columns:1fr 1fr}.sw{grid-template-columns:repeat(4,minmax(0,1fr))}.cp{grid-template-columns:1fr 1fr}.prob{grid-template-columns:1fr 1fr}.fr{max-width:560px}}
 </style>
 </head>
@@ -299,6 +357,25 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
+<section class="sec"><div class="wrap">
+  <span class="tag rv">Lo que ya tienes</span>
+  <h2 class="rv" style="margin-top:16px">Tu correo trae más marca de la que crees</h2>
+  <ol class="lst">
+   <li class="rv" style="--c:var(--terra)"><b>Una formación que nadie más ofrece</b>Historiadora del arte, con paso por diseño y arquitectura. Por eso eliges ciudades con patrimonio y hoteles con buenos espacios.</li>
+   <li class="rv" style="--c:var(--teal)"><b>Una forma de atender</b>No delegas y respondes tú. Tu frase es la mejor: «atendido por su propio dueño».</li>
+   <li class="rv" style="--c:var(--vino)"><b>Experiencia real</b>Más de un año viajando por el mundo, asesora desde 2016 y antes armando viajes en Cocha.</li>
+   <li class="rv" style="--c:var(--ocre2)"><b>Seguridad</b>Seguro de viaje con trato directo con la aseguradora y números de emergencia.</li>
+   <li class="rv" style="--c:var(--teal)"><b>Dos productos distintos</b>Escapadas todo incluido al mismo precio que internet, y viajes a la medida con fee y app.</li>
+   <li class="rv" style="--c:var(--terra)"><b>Pruebas</b>Mensajes reales de viajeros agradecidos.</li>
+  </ol>
+  <p class="lead rv">No falta contenido. Falta elegir qué va primero y decirlo siempre igual.</p>
+  <p class="sub2 rv">Dos cosas que conviene ordenar</p>
+  <div class="ten">
+   <div class="rv" style="--c:var(--terra)"><b>Boutique y «mismo precio que internet»</b><p>Las dos son verdad, pero dichas juntas se pisan.</p><p><strong>Cómo:</strong> dos líneas con nombre. El «mismo precio» se cuenta como tranquilidad, no como oferta.</p></div>
+   <div class="rv" style="--c:var(--teal)"><b>«No hay robots»</b><p>La promesa buena es «te respondo yo, siempre».</p><p><strong>Cómo:</strong> decirlo así y no como «sin tecnología», porque la app y los brochures son tecnología a tu favor.</p></div>
+  </div>
+ </div></section>
+
 <section class="sec">
  <div class="wrap">
   <span class="tag rv">El nombre</span>
@@ -309,6 +386,20 @@ p{margin:0 0 .8em}
   </div>
   <p class="lead rv">Y que la marca sea tu nombre: <b style="color:var(--ink)">Catalina Rozas · Diseñadora de viajes</b>. Tus viajeros ya te recomiendan por tu nombre, y calza con «atendido por su propia dueña».</p>
   <p class="lead rv">«Viajes a la medida» queda como descripción. Como nombre lo usa casi todo el mundo, incluidas Travel Designers.</p>
+  <p class="sub2 rv">Tres caminos para el nombre</p>
+  <div class="opt">
+   <div class="rec rv"><small>Recomendado</small><b>Catalina Rozas · Diseñadora de viajes</b><p>Coherente con «atendido por su dueña». No promete una agencia, y es difícil que alguien más lo tenga.</p></div>
+   <div class="rv"><small>Alternativa</small><b>Un nombre de estudio</b><p>Con tu nombre debajo. Ideas: Viajes con Mirada, Cuaderno de Ruta, Itinerario de Autor, Mirador. Falta revisar si están libres.</p></div>
+   <div class="rv"><small>No conviene</small><b>«Viaje a la medida»</b><p>Es la descripción del servicio. Lo usan Travel Designers, Viatica, Destinia y muchas más. Sirve como bajada.</p></div>
+  </div>
+  <p class="lead rv">Antes de decidir hay que revisar el nombre en nic.cl, Instagram e INAPI. Eso todavía no está hecho.</p>
+  <p class="sub2 rv">Frases para probar</p>
+  <div class="fra">
+   <p class="rv" style="--r:-1deg">«Tu viaje, diseñado por una historiadora del arte.»</p>
+   <p class="rv" style="--r:.8deg">«Viajes atendidos por su propia dueña.»</p>
+   <p class="rv" style="--r:-.6deg">«Viajar sabiendo mirar.»</p>
+   <p class="rv" style="--r:1deg">«Al mismo precio que internet, sumando seguridad, contenido y cero estrés.»</p>
+  </div>
  </div>
 </section>
 
@@ -331,6 +422,14 @@ p{margin:0 0 .8em}
    <small>Textos · Plus Jakarta Sans</small>
    <p class="b">Letra grande y clara, para leer cómodo en el teléfono.</p>
   </div>
+  <p class="sub2 rv">Las cuatro paletas que mandaste</p><div class="pal"><div class="rv"><div class="row"><i style="background:#555b22"></i><i style="background:#c9b964"></i><i style="background:#bd9a7a"></i><i style="background:#e0d5c7"></i><i style="background:#3a8080"></i></div><b>Playa</b><p>Bonita, pero es la de cualquier agencia de Caribe.</p><em style="background:var(--teal)">Para las escapadas</em></div><div class="rv"><div class="row"><i style="background:#003f3f"></i><i style="background:#005f5f"></i><i style="background:#1f8c8c"></i><i style="background:#d1a93a"></i><i style="background:#dcbc55"></i></div><b>Turquesa y dorado</b><p>Elegante, aunque fría y muy usada en spas y joyerías.</p><em style="background:var(--mut)">No</em></div><div class="rv"><div class="row"><i style="background:#1A3A6A"></i><i style="background:#E3B448"></i><i style="background:#F5F1E6"></i><i style="background:#B0C8E5"></i><i style="background:#2C2C2C"></i><i style="background:#A1A1A1"></i></div><b>Índigo profundo</b><p>Muy cerca de lo que describes. Le falta el rosa viejo.</p><em style="background:var(--ocre2)">Casi</em></div><div class="rv"><div class="row"><i style="background:#142850"></i><i style="background:#d9aa48"></i><i style="background:#dcc0a0"></i><i style="background:#b98a3a"></i><i style="background:#9a9a9a"></i><i style="background:#f1ebdc"></i></div><b>Índigo y ocre</b><p>La más cercana. De aquí sale la propuesta.</p><em style="background:var(--terra)">La base</em></div></div>
+  <p class="sub2 rv">Un recurso solo tuyo: la ficha de museo</p>
+  <p class="lead rv">En los museos, cada obra tiene al lado una ficha con dos líneas. Cada destino tuyo puede presentarse así. Ordena la información y recuerda que quien eligió es historiadora del arte.</p>
+  <figure class="lab lab1 rv" style="--r:-1.4deg;--c:var(--ocre2);margin-left:auto;margin-right:auto"><img src="img/m-karnak.jpg" alt="Karnak" loading="lazy"><div class="tx"><small>Luxor · Egipto</small><b>La sala de las 134 columnas</b><p>Mira hacia arriba: en lo alto todavía quedan restos del color original.</p><span class="by">En qué fijarse, por la Cata</span></div></figure>
+  <div class="ten" style="margin-top:34px">
+   <div class="rv" style="--c:var(--vino)"><b>Las fotos</b><p>Arquitectura, detalles, luz, calles, una mesa bien puesta. Menos playas de banco de imágenes. Los fondos de mar y arena que te gustan pueden ir como textura.</p></div>
+   <div class="rv" style="--c:var(--ocre2)"><b>Tu versión animada</b><p>Sirve como guiño: saludos, stickers, el cierre de un vídeo. La imagen principal conviene que sea tu retrato real, que transmite confianza.</p></div>
+  </div>
  </div>
 </section>
 
@@ -343,6 +442,15 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
+<section class="sec"><div class="wrap">
+  <span class="tag rv">La voz</span>
+  <h2 class="rv" style="margin-top:16px">Cómo habla tu marca</h2>
+  <div class="dd">
+   <div class="si rv"><small>Sí</small><ul><li>En primera persona: «yo investigo», «yo te respondo».</li><li>Cálida y simple, como en tu vídeo: «manda un mensajito».</li><li>Frases cortas y letra grande.</li><li>Un hecho concreto: «les reservé la entrada a las 8:30 para ver la sala sin gente».</li></ul></div>
+   <div class="no rv"><small>Palabras gastadas</small><ul><li>Exclusivo</li><li>Único</li><li>Inolvidable</li><li>Lujo</li><li>Experiencias</li></ul></div>
+  </div>
+ </div></section>
+
 <section class="sec">
  <div class="wrap">
   <span class="tag rv">La competencia</span>
@@ -350,6 +458,20 @@ p{margin:0 0 .8em}
   <p class="lead rv">Ocho que miramos, en España y en Chile. Toca los botones para verlas.</p>
   <div class="cp"><div class="cc rv" style="--c:var(--teal)"><small>España</small><h3>Travel Designers</h3><dl><dt class="g">Lo que hace bien</dt><dd>Seis puntos de servicio claros, sección de experiencias y un «sobre nosotras» en formato entrevista.</dd><dt class="f">Dónde flaquea</dt><dd>Parte de sus testimonios tiene texto de relleno sin terminar. No muestra precios. Instagram chico: 650 seguidores.</dd></dl><div class="lk"><a href="https://traveldesigners.es/" target="_blank" rel="noopener">Web</a><a href="https://www.instagram.com/traveldesigners_spain/" target="_blank" rel="noopener">Instagram</a></div></div><div class="cc rv" style="--c:var(--vino)"><small>España</small><h3>Viatica</h3><dl><dt class="g">Lo que hace bien</dt><dd>Tres cuadros «qué podemos hacer por ti», viajes en grupo con un tema y boletín.</dd><dt class="f">Dónde flaquea</dt><dd>Tono de crecimiento personal, lejos de tus viajeros. Las cifras de su portada están desordenadas.</dd></dl><div class="lk"><a href="https://viajesviatica.es/" target="_blank" rel="noopener">Web</a></div></div><div class="cc rv" style="--c:var(--terra)"><small>España</small><h3>AWE MADE</h3><dl><dt class="g">Lo que hace bien</dt><dd>Una sola persona. Cobra el diseño aparte, desde 600 €, y entrega una app del viaje que funciona sin conexión. Vende tarjetas de regalo.</dd><dt class="f">Dónde flaquea</dt><dd>No reserva: el cliente compra todo por su cuenta. Marca nueva, de 2026.</dd></dl><div class="lk"><a href="https://awemade.travel/" target="_blank" rel="noopener">Web</a></div></div><div class="cc rv" style="--c:var(--ocre2)"><small>Santiago</small><h3>Sara Private Travel</h3><dl><dt class="g">Lo que hace bien</dt><dd>Se presenta como «diseñadora de viajes a medida». Lujo y aventura, activa en Instagram.</dd><dt class="f">Dónde flaquea</dt><dd>Apunta a un público más joven y de aventura.</dd></dl><div class="lk"><a href="https://www.instagram.com/saraprivatetravel/" target="_blank" rel="noopener">Instagram</a></div></div><div class="cc rv" style="--c:var(--teal)"><small>Chile</small><h3>Smartrip</h3><dl><dt class="g">Lo que hace bien</dt><dd>Agencia boutique desde 2012, con 53 mil seguidores en Instagram.</dd><dt class="f">Dónde flaquea</dt><dd>Es una agencia grande: no hay una persona que te atienda de principio a fin.</dd></dl><div class="lk"><a href="https://www.instagram.com/smartripchile/" target="_blank" rel="noopener">Instagram</a></div></div><div class="cc rv" style="--c:var(--vino)"><small>Chile</small><h3>Ruta Privada</h3><dl><dt class="g">Lo que hace bien</dt><dd>Agencia boutique de lujo, con atención 24/7.</dd><dt class="f">Dónde flaquea</dt><dd>Mensaje genérico de lujo, igual al de muchas.</dd></dl><div class="lk"><a href="https://rutaprivada.cl/" target="_blank" rel="noopener">Web</a></div></div><div class="cc rv" style="--c:var(--terra)"><small>Chile</small><h3>Conexión Viajes</h3><dl><dt class="g">Lo que hace bien</dt><dd>Habla en primera persona, desde su experiencia de viajera por más de 50 países.</dd><dt class="f">Dónde flaquea</dt><dd>No tiene una especialidad que la distinga.</dd></dl><div class="lk"><a href="https://conexionviajes.cl/agencia-de-viajes-en-chile/" target="_blank" rel="noopener">Web</a></div></div><div class="cc rv" style="--c:var(--ocre2)"><small>Puerto Varas</small><h3>Tresvé Chile</h3><dl><dt class="g">Lo que hace bien</dt><dd>Muestra quién está detrás y usa «Travel Designer».</dd><dt class="f">Dónde flaquea</dt><dd>Presentación muy breve.</dd></dl><div class="lk"><a href="https://www.viajestresvechile.com/" target="_blank" rel="noopener">Web</a><a href="https://www.instagram.com/viajestresve_chile/" target="_blank" rel="noopener">Instagram</a></div></div></div>
   <div class="hit rv" style="--r:-1deg"><b>Casi nadie entrega una app</b><p>De las ocho, solo AWE MADE da una app propia del viaje, y cobra desde 600 € por el diseño. En Chile no encontramos ninguna asesora independiente que lo haga. Es tu ventaja: conviene mostrarla siempre.</p></div>
+  <p class="sub2 rv">Lo que te gustó, y cómo lo usamos</p>
+  <div class="use">
+   <div class="rv" style="--c:var(--vino)"><small>De Viatica</small><b>Los tres cuadros</b><p>Ya están en tu brochure: diseñar tu viaje, enseñarte a mirar y acompañarte.</p></div>
+   <div class="rv" style="--c:var(--teal)"><small>De Travel Designers</small><b>Los seis puntos</b><p>Tu «sello» convertido en seis timbres, cada uno con su línea.</p></div>
+   <div class="rv" style="--c:var(--teal)"><small>De Travel Designers</small><b>Experiencias</b><p>«Viajes que he diseñado», con fotos de los lugares y sin viajeros.</p></div>
+   <div class="rv" style="--c:var(--teal)"><small>De Travel Designers</small><b>La entrevista</b><p>«Seis preguntas», con tus propias respuestas del correo.</p></div>
+   <div class="rv" style="--c:var(--terra)"><small>Tuyo</small><b>Las opiniones</b><p>Los mensajes de WhatsApp de tu vídeo, sin nombres.</p></div>
+  </div>
+  <p class="sub2 rv">¿Y las apps de viaje?</p>
+  <div class="use">
+   <div class="rv" style="--c:var(--terra)"><small>La más parecida</small><b>AWE MADE</b><p>Diseñadora independiente que entrega una app privada del viaje. Diseño desde 600 €, mitad al encargar y mitad al entregar.</p></div>
+   <div class="rv" style="--c:var(--mut)"><small>Agencia grande</small><b>Exoticca</b><p>Tiene app para sus viajeros, pero es de viajes organizados en serie.</p></div>
+   <div class="rv" style="--c:var(--mut)"><small>Programas genéricos</small><b>Proposal.travel y Expan Pro</b><p>Herramientas para que las agencias armen propuestas con su logo. No son una app hecha para cada viaje.</p></div>
+  </div>
  </div>
 </section>
 
@@ -381,13 +503,54 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
-<section class="sec">
- <div class="wrap">
+<section class="pay"><div class="wrap">
+  <span class="tag rv" style="background:var(--ocre);color:var(--ink)">Cómo cobran las otras</span>
+  <h2 class="rv" style="margin-top:16px">El diseño <em>se cobra</em></h2>
+  <p class="lead rv">Viatica publica sus condiciones. Sirven para lo que preguntas: cuándo cobrar y qué hacer cuando piden varias cotizaciones.</p>
+  <div class="tk2">
+  <div class="tkt rv"><div class="hd"><b>Viatica</b><span>España</span></div>
+   <div class="r"><span>Primera conversación</span><strong>Gratis</strong><em>30 minutos por videollamada</em></div>
+   <div class="r"><span>Diseño del viaje</span><strong>25 € por día</strong><em>Mínimo 150 €</em></div>
+   <div class="r"><span>Versiones incluidas</span><strong>2</strong><em>Cada versión adicional: 50 €</em></div>
+   <div class="r"><span>Si confirma el viaje</span><strong>Se descuenta</strong><em>Si cancela, no se devuelve</em></div>
+   <div class="r"><span>Al confirmar</span><strong>40 %</strong><em>El resto, entre 45 y 30 días antes de salir</em></div>
+  </div>
+  <div class="tkt rv"><div class="hd"><b>AWE MADE</b><span>España</span></div>
+   <div class="r"><span>Diseño del viaje</span><strong>Desde 600 €</strong><em>Precio cerrado antes de empezar</em></div>
+   <div class="r"><span>Forma de pago</span><strong>50 % y 50 %</strong><em>Mitad al encargar, mitad al entregar</em></div>
+   <div class="r"><span>Cambios de ruta incluidos</span><strong>2</strong><em>Reservar por el cliente se cobra aparte</em></div>
+   <div class="r"><span>Tarjetas de regalo</span><strong>100 a 600 €</strong><em>Valen 12 meses</em></div>
+  </div>
+  </div>
+  <div class="you rv" style="--r:-1deg"><b>Una idea para ti</b><ol><li>Conversar siempre es gratis.</li><li>En las escapadas, la primera cotización va al mismo precio que internet.</li><li>Desde la segunda o tercera versión, el trabajo se cobra o lleva margen.</li><li>En los viajes a la medida, el fee de diseño se descuenta si el viaje se confirma.</li></ol></div>
+ </div></section>
+
+<section class="sec"><div class="wrap">
   <span class="tag rv">Ideas</span>
   <h2 class="rv" style="margin-top:16px">Para que te conozcan más</h2>
-  <div class="stk" style="grid-template-columns:minmax(0,1fr)"><div class="rv" style="--r:-1deg;background:var(--terra)"><b>«Mira esto»</b><p>Videos de 30 segundos donde enseñas en qué fijarse en un cuadro, una fachada o una plaza. Nadie de la competencia puede copiarlo.</p></div><div class="rv" style="--r:0.8deg;background:var(--teal)"><b>«Un viaje que diseñé»</b><p>Una ruta contada en cinco fotos de los lugares, sin clientes en las fotos.</p></div><div class="rv" style="--r:-0.7deg;background:var(--vino)"><b>Tarjetas de regalo</b><p>Para hijos que quieren regalarles un viaje a sus papás.</p></div><div class="rv" style="--r:1deg;background:var(--ocre2)"><b>Salidas con tema</b><p>Un grupo chico a ver arte y arquitectura, acompañado por ti.</p></div><div class="rv" style="--r:-0.9deg;background:var(--teal)"><b>Reseñas en Google</b><p>Una ficha a tu nombre donde tus viajeros dejen su opinión.</p></div><div class="rv" style="--r:0.7deg;background:var(--terra)"><b>Una idea al mes</b><p>Lista de difusión de WhatsApp con un destino cada mes, para mover los meses lentos.</p></div></div>
- </div>
-</section>
+  <div class="grp"><span class="tag rv" style="background:var(--terra)">Contenido con tu sello</span>
+   <div class="use">
+    <div class="rv" style="--c:var(--terra)"><b>«Mira esto»</b><p>Videos de 30 segundos donde enseñas en qué fijarse en un cuadro, una fachada o una plaza. Nadie de la competencia puede copiarlo.</p></div>
+    <div class="rv" style="--c:var(--terra)"><b>«Un viaje que diseñé»</b><p>Una ruta contada en cinco fotos de los lugares, sin viajeros.</p></div>
+    <div class="rv" style="--c:var(--terra)"><b>«Antes de viajar»</b><p>Consejos breves: seguro, asientos, cuántos días por ciudad.</p></div>
+   </div></div>
+  <div class="grp"><span class="tag rv" style="background:var(--teal)">Piezas</span>
+   <div class="use">
+    <div class="rv" style="--c:var(--teal)"><b>Tu brochure o sitio</b><p>Ya está armado. Falta tu visto bueno.</p></div>
+    <div class="rv" style="--c:var(--teal)"><b>Instagram ordenado</b><p>Biografía nueva, historias destacadas (Quién soy, Cómo trabajo, Viajes, Opiniones, La app) y grilla con tus colores.</p></div>
+    <div class="rv" style="--c:var(--teal)"><b>Plantillas</b><p>Firma de correo, cotización, estados de WhatsApp y portada de cada app.</p></div>
+    <div class="rv" style="--c:var(--teal)"><b>Vídeo remontado</b><p>Más tres piezas cortas: testimonios, quién soy y cómo trabajo.</p></div>
+   </div></div>
+  <div class="grp"><span class="tag rv" style="background:var(--vino)">Negocio</span>
+   <div class="use">
+    <div class="rv" style="--c:var(--vino)"><b>Tarjetas de regalo</b><p>Para hijos que quieren regalarles un viaje a sus papás.</p></div>
+    <div class="rv" style="--c:var(--vino)"><b>Reseñas en Google</b><p>Una ficha a tu nombre. Travel Designers muestra las suyas en la portada.</p></div>
+    <div class="rv" style="--c:var(--vino)"><b>Una idea al mes</b><p>Lista de difusión de WhatsApp con un destino cada mes.</p></div>
+    <div class="rv" style="--c:var(--vino)"><b>Salidas con tema</b><p>Un grupo chico a ver arte y arquitectura, acompañado por ti. Es lo que mejor le funciona a Viatica.</p></div>
+    <div class="rv" style="--c:var(--vino)"><b>Mover los meses lentos</b><p>Hoy te compran sobre todo de agosto a diciembre. Las tarjetas y las salidas ayudan con el resto del año.</p></div>
+   </div></div>
+  <div class="ord rv"><b>En qué orden</b><ol><li>Decides nombre y colores.</li><li>Cerramos tu brochure.</li><li>Instagram y plantillas con la identidad nueva.</li><li>Vídeo remontado.</li><li>Dominio, ficha de Google y tarjetas de regalo.</li></ol></div>
+ </div></section>
 
 <section class="ask">
  <div class="wrap">
