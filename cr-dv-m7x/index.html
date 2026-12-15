@@ -36,6 +36,7 @@ p{margin:0 0 .8em}
 .tag{display:inline-block;font:700 14px/1 var(--t);text-transform:uppercase;letter-spacing:.1em;padding:8px 11px;background:var(--ink);color:var(--pap)}
 .lead{font-size:21px;max-width:40ch;margin-top:14px;color:var(--mut)}
 
+.menu{display:none}
 .cover{background:var(--ink);color:var(--pap);min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;position:relative}
 .ctop{display:flex;justify-content:space-between;gap:10px;padding:18px max(5vw,18px);font:500 14px/1.3 var(--t);text-transform:uppercase;letter-spacing:.1em}
 .ctop span:last-child{color:var(--ocre);text-align:right}
@@ -181,6 +182,15 @@ p{margin:0 0 .8em}
 .slam.in{opacity:1;transform:scale(1) rotate(-14deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .2s}
 @media (prefers-reduced-motion:reduce){.rv,.slam{opacity:1!important;transition:none!important}.slam{transform:rotate(-14deg)}html{scroll-behavior:auto}}
 @media (min-width:860px){
+ html{scroll-padding-top:76px}
+ .menu{display:flex;position:fixed;top:0;left:0;right:0;z-index:30;background:var(--ink);align-items:center;justify-content:space-between;gap:20px;padding:0 max(4vw,24px);height:64px;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+ .menu a{color:var(--pap);text-decoration:none;font:500 16px/1 var(--t);padding:12px 2px}
+ .menu a:hover,.menu a:focus-visible{color:var(--ocre)}
+ .menu .mb{font:700 27px/1 var(--h)}
+ .menu div{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+ .menu .mc{background:var(--terra);padding:13px 18px;font-weight:700}
+ .menu .mc:hover,.menu .mc:focus-visible{color:#fff;background:#9d4532}
+ .ctop{visibility:hidden;padding-top:50px}
  .cover{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
  .ctop{grid-column:1/-1}
  .cbot{grid-column:1;grid-row:2;align-self:center;padding-bottom:70px}
@@ -202,7 +212,8 @@ p{margin:0 0 .8em}
 </head>
 <body>
 
-<header class="cover">
+<nav class="menu" aria-label="Secciones"><a class="mb" href="#inicio">Catalina Rozas</a><div><a href="#servicios">Servicios</a><a href="#sello">Mi sello</a><a href="#mirada">Mirada</a><a href="#sobre-mi">Sobre mí</a><a href="#viajes">Viajes</a><a href="#opiniones">Opiniones</a><a class="mc" href="#contacto">Conversemos</a></div></nav>
+<header class="cover" id="inicio">
  <div class="ctop"><span>Catalina Rozas</span><span>Diseñadora de viajes</span></div>
  <svg class="cstamp slam" id="cst" viewBox="0 0 200 200" aria-hidden="true"></svg>
  <div class="fan" id="fan"></div>
@@ -223,7 +234,7 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="servicios">
  <div class="wrap">
   <h2 class="rv">¿Qué puedo hacer por ti?</h2>
   <div class="stk">
@@ -234,7 +245,7 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
-<section class="sello">
+<section class="sello" id="sello">
  <div class="wrap">
   <h2 class="rv">Mi <em>sello</em></h2>
   <p class="lead rv">Seis cosas que no cambian, vayas donde vayas.</p>
@@ -242,7 +253,7 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
-<section class="mira">
+<section class="mira" id="mirada">
  <div class="wrap">
   <span class="tag rv" style="background:var(--ocre);color:var(--ink)">Historiadora del arte</span>
   <h2 class="rv" style="font-size:clamp(40px,11.5vw,72px);margin-top:16px">En qué <em>fijarse</em></h2>
@@ -251,7 +262,7 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="sobre-mi">
  <div class="wrap">
   <h2 class="rv">Seis preguntas</h2>
   <p class="lead rv">Lo que siempre me preguntan antes de empezar.</p>
@@ -259,7 +270,7 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="viajes">
  <div class="wrap">
   <h2 class="rv">Viajes que he diseñado</h2>
   <p class="lead rv">Algunos de los últimos. Cada uno partió de una conversación.</p>
@@ -267,7 +278,7 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
-<section class="voz">
+<section class="voz" id="opiniones">
  <div class="wrap">
   <h2 class="rv" style="font-size:clamp(40px,11.5vw,72px)">Lo que me <em>escriben</em> al volver</h2>
   <div class="chat"><p class="rv">Te lo agradezco tanto!! Todo funcionó perfecto!!! Volví tan feliz!!!</p><p class="rv r">Cataaaaaa, fue un viaje mágico!!!!</p><p class="rv">Gracias por los detalles y se nota que nos conoces</p><p class="rv r">GRACIAS con mayúscula porque nos sentimos siempre acompañadas</p><p class="rv">Linda Cata!! Es que fuiste clave para que todo saliera tan, pero tan bien!!!</p><p class="rv r">Te recomendaré sin duda y vamos pensando en repetir en mayo</p></div>
@@ -306,7 +317,7 @@ p{margin:0 0 .8em}
  </div>
 </section>
 
-<section class="end">
+<section class="end" id="contacto">
  <div class="wrap">
   <img class="px rv" src="img/cata-pixar.jpg" alt="Catalina, en versión animada" loading="lazy">
   <h2 class="rv">¿Armamos tu <em>viaje</em>?</h2>
