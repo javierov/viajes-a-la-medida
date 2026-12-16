@@ -1,0 +1,156 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Catalina Rozas · Diseñadora de viajes</title>
+<meta name="description" content="Historiadora del arte y diseñadora de viajes. Diseño tu viaje con todos los detalles y te acompaño yo misma.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catalina Rozas · Diseñadora de viajes">
+<meta property="og:description" content="Viajar sabiendo mirar. Diseño tu viaje con todos los detalles y te acompaño yo misma.">
+<meta property="og:url" content="https://viajes-a-la-medida.pages.dev/cr-mirar-t4n/">
+<meta property="og:image" content="https://viajes-a-la-medida.pages.dev/cr-mirar-t4n/img/portada-wa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:JO;src:url(fonts/jost-latin-300-normal.woff2) format("woff2");font-weight:300}
+@font-face{font-family:JO;src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:JO;src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:PJ;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:PJ;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
+:root{--rosa:#C79A9A;--blush:#EFDFDB;--ink:#142B47;--mut:#55617a;--h:JO,"Century Gothic",sans-serif;--t:PJ,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--blush);color:var(--ink);font:400 18px/1.6 var(--t);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.run{height:420vh;position:relative}
+.stage{--pad:24px;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:12px;padding:22px 24px 0;font:400 11px/1 var(--h);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;z-index:3;background:var(--blush);padding-bottom:14px}
+.top span:last-child{color:var(--mut)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 34px;background:var(--blush);z-index:2;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none}
+.cap.on{opacity:1;transform:none}
+.cap small{display:block;font:400 11px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.cap b{display:block;font:300 var(--fc,38px)/1.02 var(--h);letter-spacing:-.01em}
+.cap p{margin:12px 0 0;max-width:32ch}
+.fin{position:absolute;left:0;right:0;bottom:0;padding:0 24px 26px;z-index:2;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.fin.on{opacity:1;transform:none}
+h1{font:300 var(--fs,54px)/.92 var(--h);letter-spacing:-.02em;margin:0}
+h1 span{display:block}h1 em{font-style:normal;font-weight:500}
+.rule{width:54px;height:1px;background:var(--ink);margin:calc(var(--fs,54px)*.36) 0 calc(var(--fs,54px)*.26)}
+.sub{max-width:30ch;margin:0}
+.cta{display:inline-block;margin-top:18px;font:500 13px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:7px}
+.hint{display:flex;align-items:center;gap:12px;margin-top:20px;font:400 11px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;font-style:normal}
+.hint::after{content:"";display:block;height:1px;width:46px;background:var(--ink);animation:dn 1.8s ease-in-out infinite;transform-origin:left}
+@keyframes dn{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
+.hola{background:var(--blush);padding:10px 0 80px}
+.hola .ph{margin:0 0 0 24%}
+.hola img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 18%}
+.hola .tx{padding:28px 24px 0}
+.hola h2{font:300 clamp(40px,12vw,84px)/.96 var(--h);letter-spacing:-.02em;margin:0 0 16px}
+.hola h2 em{font-style:normal;font-weight:500}
+.hola p{max-width:34ch;margin:0}
+.tight .sub,.tight .rule{display:none}
+.tight .cta{margin-top:14px}
+.wide .cap{right:auto;top:var(--tb,50px);bottom:0;width:42%;padding:0 20px 0 var(--pad);display:flex;flex-direction:column;justify-content:center}
+.wide .fin{right:auto;top:var(--tb,50px);bottom:0;width:50%;padding:0 16px 0 var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.wide .top{padding:calc(var(--pad)*.55) var(--pad) 14px}
+.big .top{font-size:13.5px;letter-spacing:.24em}
+.big .sub{font-size:20px}
+@media(min-width:900px){
+ .hola{padding:60px 0 0}.hola .w{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+ .hola .ph{margin:0;order:2}.hola img{aspect-ratio:auto;height:80vh}
+ .hola .tx{padding:0 40px 90px 56px}
+}
+@media(prefers-reduced-motion:reduce){.run{height:auto}.stage{position:relative}}
+
+.vp{position:absolute;overflow:hidden;background:#d9c9c4;z-index:1}
+.vp img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;user-select:none;-webkit-user-drag:none}
+.pie{padding:26px 24px 30px;font:400 11px/1.4 var(--t);color:var(--mut);text-align:center}
+</style></head><body>
+<section class="run" id="run">
+ <div class="stage" id="stage">
+  <div class="top"><span>Catalina Rozas</span><span>Diseñadora de viajes</span></div>
+  <div class="vp" id="vp" role="img" aria-label="La cúpula de Santa Maria del Fiore y los tejados de Florencia"><img src="img/l0.jpg" alt="" width="2400" height="1716" decoding="async" data-x="0" data-y="0" data-w="7889"><img src="img/l1.jpg" alt="" width="1900" height="2336" decoding="async" data-x="3300" data-y="0" data-w="4589"><img src="img/l2.jpg" alt="" width="1700" height="2300" decoding="async" data-x="4800" data-y="700" data-w="1700"></div>
+  <div class="cap on" id="c0"><small>Florencia · Santa Maria del Fiore</small><b>¿Ves a esas personas?</b><p>Subieron 463 escalones para llegar ahí.</p><i class="hint">Sigue bajando</i></div>
+  <div class="cap" id="c1"><small>La cúpula de Brunelleschi · 1436</small><b>Están en la cima.</b><p>Es la cúpula de ladrillo más grande que se ha construido.</p></div>
+  <div class="fin" id="fin">
+   <h1><span>Viajar</span><span>sabiendo</span><span><em>mirar</em></span></h1>
+   <div class="rule"></div>
+   <p class="sub">Soy Catalina Rozas, historiadora del arte. Diseño tu viaje con todos los detalles y te acompaño yo misma.</p>
+   <a class="cta" href="#hola">Conversemos</a>
+  </div>
+ </div>
+</section>
+<section class="hola" id="hola"><div class="w">
+ <figure class="ph"><img src="img/cata.jpg" alt="Catalina Rozas"></figure>
+ <div class="tx"><h2>Hola, soy <em>la Cata</em></h2><p>Me gusta investigar a fondo los lugares y buscar un buen destino para mis clientes. Lo hago con tanta alegría como si yo fuese a ir también.</p></div>
+</div></section>
+<footer class="pie">Foto de la cúpula: Nan Palmero · CC BY 2.0 · Wikimedia Commons</footer>
+<script>
+(function(){
+ var run=document.getElementById('run'),st=document.getElementById('stage'),vp=document.getElementById('vp'),
+     L=[].slice.call(vp.querySelectorAll('img')),c0=document.getElementById('c0'),c1=document.getElementById('c1'),
+     fin=document.getElementById('fin'),topb=st.querySelector('.top');
+ var IW=7889,IH=5642, F={x:5640,y:1740};   // foto completa y el detalle (la gente en la linterna)
+ function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+ function cl(v,a,b){a=a||0;b=b==null?1:b;return v<a?a:v>b?b:v}
+ function mix(a,b,t){return a+(b-a)*t}
+ var G=null;
+ // Mide la pantalla y decide tamaños: el texto nunca puede quedar sobre la foto.
+ function layout(){
+  var w=st.clientWidth,h=st.clientHeight,wide=w>=900||w/h>1.15,big=w>=900&&h>=560;
+  st.classList.toggle('wide',wide); st.classList.toggle('big',big);
+  st.style.setProperty('--pad',(w>=900?56:24)+'px');
+  var fs=wide?cl(Math.min(w*.092,h*.15),26,150):cl(Math.min(w*.144,h*.085),26,128);
+  var fc=wide?cl(Math.min(w*.042,h*.09),22,66):cl(Math.min(w*.104,h*.055),22,58);
+  var top,e,fs0=fs;
+  function fits(min){
+   st.style.setProperty('--fs',fs.toFixed(1)+'px'); st.style.setProperty('--fc',fc.toFixed(1)+'px');
+   top=topb.offsetHeight; st.style.setProperty('--tb',top+'px');
+   if(wide){
+    e={x:w*.5,y:top,w:w*.5,h:h-top};
+    var need=0;[].forEach.call(fin.children,function(c){var cs=getComputedStyle(c);if(cs.display=='none')return;need+=c.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});
+    return need<=h-top-20&&fin.scrollWidth<=fin.clientWidth+1;
+   }
+   e={x:0,y:top,w:w,h:h-top-fin.offsetHeight-22};
+   return e.h>=h*min;
+  }
+  // 1) achicar el título hasta un mínimo legible; 2) si no alcanza, quitar el párrafo (se repite más abajo); 3) recién ahí ceder foto
+  var floor=wide?26:34, ok=false;
+  st.classList.remove('tight');
+  while(!(ok=fits(.44))&&fs>floor)fs=Math.max(floor,fs*.92);
+  if(!ok){st.classList.add('tight');fs=fs0;while(!(ok=fits(.44))&&fs>floor)fs=Math.max(floor,fs*.92);}
+  if(!ok){while(!(ok=fits(.3))&&fs>22)fs*=.92;}
+  if(e.h<60)e.h=60;
+  var capH=Math.max(c0.offsetHeight,c1.offsetHeight);
+  var f=wide?{x:.71,y:(top+(h-top)/2)/h}:{x:.5,y:(top+Math.max(60,h-capH-top)*.52)/h};
+  G={w:w,h:h,wide:wide,top:top,e:e,f:f};
+ }
+ var tick=false;
+ function draw(){
+  tick=false; if(!G)layout();
+  var w=G.w,h=G.h,wide=G.wide,e=G.e,f=G.f;
+  var p=cl(-run.getBoundingClientRect().top/(run.offsetHeight-h));
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)p=1;
+  var t=ease(cl((p-.08)/.7)), u=ease(cl((p-.5)/.28));      // t: alejamiento · u: la foto se recoge a su marco final
+  var r={x:mix(0,e.x,u),y:mix(0,e.y,u),w:mix(w,e.w,u),h:mix(h,e.h,u)};
+  vp.style.left=r.x+'px';vp.style.top=r.y+'px';vp.style.width=r.w+'px';vp.style.height=r.h+'px';
+  var W0=wide?Math.max(900,w*1.25):Math.max(620,w*1.9);
+  var a=e.w/e.h, W1=Math.min(4500,(IH-300)*a), H1=W1/a;
+  if(H1<3100){W1=Math.min(IW,3100*a);H1=W1/a}          // marco bajito: abrir más para que se vea la cúpula entera
+  var c1x=cl(5700,W1/2,IW-W1/2), c1y=H1>=3100?cl(300+H1/2,H1/2,IH-H1/2):cl(1900,H1/2,IH-H1/2);
+  if(W1<=4500)c1x=IW-W1/2;
+  var W=Math.exp(mix(Math.log(W0),Math.log(Math.max(W1,W0)),t)); W=Math.min(W,IW,IH*r.w/r.h);
+  var s=W1>W0?cl((W-W0)/(W1-W0)):1, H=W*r.h/r.w;
+  var cx=mix(F.x-(f.x-.5)*W0, c1x, s), cy=mix(F.y-(f.y-.5)*W0*h/w, c1y, s);
+  cx=cl(cx,W/2,IW-W/2); cy=cl(cy,H/2,IH-H/2);
+  var k=r.w/W;
+  for(var i=0;i<L.length;i++){var im=L[i],d=im.dataset,z=k*d.w/im.width;
+   im.style.transform='translate('+(r.w/2-(cx-d.x)*k).toFixed(2)+'px,'+(r.h/2-(cy-d.y)*k).toFixed(2)+'px) scale('+z.toFixed(5)+')';}
+  c0.classList.toggle('on',p<.14); c1.classList.toggle('on',p>=.2&&p<.44);
+  fin.classList.toggle('on',p>.7);
+ }
+ function req(){if(!tick){tick=true;requestAnimationFrame(draw)}}
+ function re(){G=null;req()}
+ addEventListener('scroll',req,{passive:true}); addEventListener('resize',re); addEventListener('load',re);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(re);
+ draw();
+})();
+</script></body></html>
