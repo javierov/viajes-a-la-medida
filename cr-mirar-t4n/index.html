@@ -63,6 +63,71 @@ h1 span{display:block}h1 em{font-style:normal;font-weight:500}
 .vp{position:absolute;overflow:hidden;background:#d9c9c4;z-index:1}
 .vp img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;user-select:none;-webkit-user-drag:none}
 .pie{padding:26px 24px 30px;font:400 11px/1.4 var(--t);color:var(--mut);text-align:center}
+
+/* ---------- resto del sitio ---------- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;background:rgba(239,223,219,.96);border-bottom:1px solid rgba(20,43,71,.14);font:400 11px/1 var(--h);letter-spacing:.2em;text-transform:uppercase;transform:translateY(-110%);transition:transform .35s}
+.nav.on{transform:none}
+.nav a{color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav .lk{display:none;gap:26px}
+.nav .go{border-bottom:1px solid var(--ink);padding-bottom:5px;font-weight:500}
+section[id]{scroll-margin-top:56px}
+.sec{padding:84px 24px}
+.sec .in{max-width:1120px;margin:0 auto}
+.pap{background:#FAF6F0}.osc{background:var(--ink);color:#FAF6F0}
+.ey{display:block;font:400 11px/1 var(--h);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
+.osc .ey{color:var(--rosa)}
+.sec h2{font:300 clamp(40px,11.5vw,92px)/.96 var(--h);letter-spacing:-.02em;margin:0 0 22px}
+.sec h2 em{font-style:normal;font-weight:500}
+.lead{max-width:40ch;margin:0 0 44px;font-size:19px}
+.sello{list-style:none;margin:0;padding:0;border-top:1px solid rgba(20,43,71,.22)}
+.sello li{display:grid;grid-template-columns:54px 1fr;gap:6px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(20,43,71,.22)}
+.sello i{font:300 30px/1 var(--h);font-style:normal;color:var(--rosa)}
+.sello b{display:block;font:400 24px/1.15 var(--h);letter-spacing:-.005em}
+.sello span{display:block;margin-top:6px;color:var(--mut);font-size:16.5px;line-height:1.5}
+.cita{margin:56px 0 0;font:300 clamp(30px,8.4vw,60px)/1.08 var(--h);letter-spacing:-.015em;max-width:17ch}
+.cita em{font-style:normal;font-weight:500}
+.qa{display:grid;gap:0;border-top:1px solid rgba(20,43,71,.22)}
+.qa div{padding:26px 0;border-bottom:1px solid rgba(20,43,71,.22)}
+.qa h3{font:500 13px/1.3 var(--h);letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.qa p{margin:0;max-width:52ch}
+.dos{display:grid;gap:0}
+.dos article{padding:34px 0;border-top:1px solid rgba(20,43,71,.22)}
+.dos article:last-child{border-bottom:1px solid rgba(20,43,71,.22)}
+.dos h3{font:300 clamp(30px,8vw,46px)/1.02 var(--h);letter-spacing:-.015em;margin:8px 0 14px}
+.dos h3 em{font-style:normal;font-weight:500}
+.dos p{margin:0 0 16px;max-width:44ch}
+.dos ul{list-style:none;margin:0;padding:0;font:400 12px/1.9 var(--h);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.viajes{list-style:none;margin:0;padding:0;border-top:1px solid rgba(20,43,71,.22)}
+.viajes li{display:grid;grid-template-columns:1fr;gap:4px;padding:24px 0;border-bottom:1px solid rgba(20,43,71,.22)}
+.viajes small{font:400 11px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.viajes b{font:300 clamp(28px,7.6vw,44px)/1.05 var(--h);letter-spacing:-.015em}
+.viajes span{color:var(--mut);max-width:50ch}
+.msgs{display:grid;gap:0;border-top:1px solid rgba(250,246,240,.25)}
+.msgs p{margin:0;padding:26px 0;border-bottom:1px solid rgba(250,246,240,.25);font:300 clamp(24px,6.6vw,34px)/1.2 var(--h);letter-spacing:-.01em}
+.nota{margin:22px 0 0;font-size:14px;color:var(--rosa)}
+.fin2{padding:96px 24px 70px}
+.fin2 h2{font:300 clamp(46px,13.5vw,120px)/.94 var(--h);letter-spacing:-.02em;margin:0 0 20px}
+.fin2 h2 em{font-style:normal;font-weight:500}
+.wa{display:inline-flex;align-items:center;gap:14px;margin-top:10px;padding:18px 28px;background:var(--ink);color:#FAF6F0;text-decoration:none;font:500 13px/1 var(--h);letter-spacing:.2em;text-transform:uppercase}
+.wa:hover{background:#0d1f35}
+.firma{display:flex;align-items:center;gap:16px;margin-top:54px}
+.firma img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none}
+.firma b{display:block;font:500 20px/1.2 var(--h)}
+.firma span{display:block;font-size:14.5px;color:var(--mut);line-height:1.45}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in-v{opacity:1;transform:none}
+@media(min-width:900px){
+ .nav{padding:18px 56px;font-size:12px}.nav .lk{display:flex}
+ .sec{padding:130px 56px}.fin2{padding:150px 56px 100px}
+ .two{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+ .two>header{position:sticky;top:110px}
+ .lead{font-size:20px}
+ .sello li{grid-template-columns:80px 1fr;padding:28px 0}.sello b{font-size:30px}.sello i{font-size:38px}
+ .dos{grid-template-columns:1fr 1fr;gap:0 70px}.dos article,.dos article:last-child{border-bottom:1px solid rgba(20,43,71,.22)}
+ .viajes li{grid-template-columns:150px 1fr 1.1fr;align-items:baseline;gap:30px;padding:30px 0}
+ .msgs{grid-template-columns:1fr 1fr;gap:0 70px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style></head><body>
 <section class="run" id="run">
  <div class="stage" id="stage">
@@ -74,13 +139,82 @@ h1 span{display:block}h1 em{font-style:normal;font-weight:500}
    <h1><span>Viajar</span><span>sabiendo</span><span><em>mirar</em></span></h1>
    <div class="rule"></div>
    <p class="sub">Soy Catalina Rozas, historiadora del arte. Diseño tu viaje con todos los detalles y te acompaño yo misma.</p>
-   <a class="cta" href="#hola">Conversemos</a>
+   <a class="cta" href="#contacto">Conversemos</a>
   </div>
  </div>
 </section>
 <section class="hola" id="hola"><div class="w">
  <figure class="ph"><img src="img/cata.jpg" alt="Catalina Rozas"></figure>
  <div class="tx"><h2>Hola, soy <em>la Cata</em></h2><p>Me gusta investigar a fondo los lugares y buscar un buen destino para mis clientes. Lo hago con tanta alegría como si yo fuese a ir también.</p></div>
+</div></section>
+
+<nav class="nav" id="nav"><a href="#run">Catalina Rozas</a>
+ <span class="lk"><a href="#sello">Mi sello</a><a href="#mirada">Mi mirada</a><a href="#formas">Cómo viajar</a><a href="#viajes">Viajes</a><a href="#opiniones">Opiniones</a></span>
+ <a class="go" href="#contacto">Conversemos</a></nav>
+
+<section class="sec pap" id="sello"><div class="in two">
+ <header class="rv"><span class="ey">Cómo trabajo</span><h2>Mi <em>sello</em></h2><p class="lead">Seis cosas que no cambian, vayas donde vayas.</p></header>
+ <div>
+  <ol class="sello">
+   <li class="rv"><i>01</i><div><b>Planifico con todos los detalles</b></div></li>
+   <li class="rv"><i>02</i><div><b>Te atiendo personalmente</b><span>No delego tu viaje en otros.</span></div></li>
+   <li class="rv"><i>03</i><div><b>Sin mensajes automáticos ni robots</b></div></li>
+   <li class="rv"><i>04</i><div><b>Respondo tus mensajes</b><span>Por WhatsApp y por correo.</span></div></li>
+   <li class="rv"><i>05</i><div><b>Atenta durante el viaje</b><span>A lo que necesites, mientras estás allá.</span></div></li>
+   <li class="rv"><i>06</i><div><b>Viajas con seguro</b><span>Tengo trato directo con la aseguradora por cualquier problema, y llevas los números de emergencias.</span></div></li>
+  </ol>
+  <p class="cita rv">Como el restaurante <em>atendido por su propio dueño</em>.</p>
+ </div>
+</div></section>
+
+<section class="sec" id="mirada"><div class="in two">
+ <header class="rv"><span class="ey">Historiadora del arte</span><h2>Mi <em>mirada</em></h2><p class="lead">Lo que siempre me preguntan antes de empezar.</p></header>
+ <div class="qa">
+  <div class="rv"><h3>¿Cómo llegaste a los viajes?</h3><p>Soy historiadora del arte de profesión, y tanto mis recorridos por el mundo como la búsqueda por la belleza me llevaron finalmente al turismo. Desde el 2016 trabajo con los mejores operadores de Chile.</p></div>
+  <div class="rv"><h3>¿Qué le suma la historia del arte a un viaje?</h3><p>Le da consistencia a los destinos en los que asesoro a mis clientes: contexto histórico y consejos para observar.</p></div>
+  <div class="rv"><h3>¿Y tu paso por diseño y arquitectura?</h3><p>Me sirve para elegir ciudades con patrimonio arquitectónico, buscar alojamiento bien ubicado, con espacialidad y terminaciones de calidad, y hacer presentaciones con gráfica clara y bonita.</p></div>
+  <div class="rv"><h3>¿Viajera o turista?</h3><p>Viajera. Pasé más de un año viajando por el mundo y viviendo en distintas ciudades. Ese gusto por estar en otros países lo transmito a mis clientes a la hora de elegir un destino.</p></div>
+  <div class="rv"><h3>¿Y si no conoces el destino?</h3><p>Los destinos que no he conocido los investigo a fondo para dar los consejos que necesiten mis clientes.</p></div>
+ </div>
+</div></section>
+
+<section class="sec pap" id="formas"><div class="in">
+ <header class="rv"><span class="ey">Tú eliges</span><h2>Dos formas de <em>viajar conmigo</em></h2></header>
+ <div class="dos">
+  <article class="rv"><span class="ey">A tu medida</span><h3>Viajes a la medida, <em>con mirada cultural</em></h3><p>Un diseño exhaustivo, con búsqueda de rutas nuevas para que viajes a tu ritmo. Cobro un fee por el diseño. Al final recibes una app con el itinerario detallado día a día, recomendaciones y tus boletos de tren o arriendos de auto.</p><ul><li>Europa</li><li>Medio Oriente</li><li>Destinos históricos</li><li>Latinoamérica</li></ul></article>
+  <article class="rv"><span class="ey">Playa y descanso</span><h3>Escapadas <em>todo incluido</em></h3><p>Paquetes al Caribe en All Inclusive, al mismo precio que cualquier agencia que encuentres en la web. La comisión la recibo del operador: no hay recargo para ti.</p><ul><li>Mismo precio final</li><li>Mismas condiciones</li><li>Conmigo de respaldo</li></ul></article>
+ </div>
+</div></section>
+
+<section class="sec" id="viajes"><div class="in">
+ <header class="rv"><span class="ey">Algunos de los últimos</span><h2>Viajes que he <em>diseñado</em></h2><p class="lead">Cada uno partió de una conversación.</p></header>
+ <ul class="viajes">
+  <li class="rv"><small>16 días</small><b>Europa en cinco ciudades</b><span>Madrid, Barcelona, París, Florencia y Roma, con trenes entre ciudades y hoteles a pasos de todo.</span></li>
+  <li class="rv"><small>Abril</small><b>Egipto, con escala en Madrid</b><span>El Cairo, las pirámides y el Nilo en barco, de templo en templo.</span></li>
+  <li class="rv"><small>22 días</small><b>China y Hong Kong</b><span>Siete ciudades con vuelos directos y unos días en Barcelona para descansar del cambio de hora.</span></li>
+  <li class="rv"><small>En familia</small><b>Los Ángeles y el Pacífico mexicano</b><span>Unos días en la ciudad y después un crucero en familia hasta Los Cabos.</span></li>
+ </ul>
+</div></section>
+
+<section class="sec osc" id="opiniones"><div class="in">
+ <header class="rv"><span class="ey">Mis viajeros</span><h2>Lo que me escriben <em>al volver</em></h2></header>
+ <div class="msgs">
+  <p class="rv">Te lo agradezco tanto!! Todo funcionó perfecto!!! Volví tan feliz!!!</p>
+  <p class="rv">Cataaaaaa, fue un viaje mágico!!!!</p>
+  <p class="rv">Gracias por los detalles y se nota que nos conoces</p>
+  <p class="rv">GRACIAS con mayúscula porque nos sentimos siempre acompañadas</p>
+  <p class="rv">Linda Cata!! Es que fuiste clave para que todo saliera tan, pero tan bien!!!</p>
+  <p class="rv">Te recomendaré sin duda y vamos pensando en repetir en mayo</p>
+ </div>
+ <p class="nota">Mensajes reales de mis viajeros, tal como llegaron a mi WhatsApp.</p>
+</div></section>
+
+<section class="fin2" id="contacto"><div class="in" style="max-width:1120px;margin:0 auto">
+ <span class="ey rv">Conversemos</span>
+ <h2 class="rv">¿Armamos tu <em>viaje</em>?</h2>
+ <p class="lead rv" style="margin-bottom:26px">Seguridad, contenido y cero estrés. Mándame un mensajito y nos ponemos a organizar tu viaje.</p>
+ <a class="wa rv" href="https://wa.me/56973764358" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+ <div class="firma rv"><img src="img/cata-pixar.jpg" alt="Catalina Rozas, versión animada" width="76" height="76" loading="lazy"><div><b>Catalina Rozas</b><span>Diseñadora de viajes · Historiadora del arte<br>+56 9 7376 4358</span></div></div>
 </div></section>
 <footer class="pie">Foto de la cúpula: Nan Palmero · CC BY 2.0 · Wikimedia Commons</footer>
 <script>
@@ -152,5 +286,15 @@ h1 span{display:block}h1 em{font-style:normal;font-weight:500}
  addEventListener('scroll',req,{passive:true}); addEventListener('resize',re); addEventListener('load',re);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(re);
  draw();
+})();
+
+(function(){
+ var nav=document.getElementById('nav'),run=document.getElementById('run');
+ function f(){nav.classList.toggle('on',run.getBoundingClientRect().bottom<60)}
+ addEventListener('scroll',f,{passive:true});f();
+ var els=[].slice.call(document.querySelectorAll('.rv'));
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in-v')});return}
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in-v');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(function(e){io.observe(e)});
 })();
 </script></body></html>
