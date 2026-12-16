@@ -12,123 +12,151 @@
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face{font-family:JO;src:url(fonts/jost-latin-300-normal.woff2) format("woff2");font-weight:300}
-@font-face{font-family:JO;src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400}
-@font-face{font-family:JO;src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500}
-@font-face{font-family:PJ;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
-@font-face{font-family:PJ;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
-:root{--rosa:#C79A9A;--blush:#EFDFDB;--ink:#142B47;--mut:#55617a;--h:JO,"Century Gothic",sans-serif;--t:PJ,system-ui,sans-serif}
+@font-face{font-family:BE;src:url(fonts/belleza-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PJ;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PJ;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+/* IDEA: una historiadora del arte enseña a mirar. La portada se aleja de un detalle al lugar entero.
+   COLOR: celeste claro de fondo, azul marino para lo fuerte, un solo acento (rosa viejo u oro, a elegir).
+   LETRA: Belleza en títulos (fina, elegante, sin serif clásica) y Plus Jakarta Sans en textos.
+   FOTOS: solo reales, a todo el ancho, con el título encima en blanco. */
+:root{--bg:#DCE8EE;--bg2:#F3F7F8;--ink:#142B47;--mut:#48586f;--acc:#C79A9A;--accd:#A46C6D;--onk:#F3F7F8;--line:rgba(20,43,71,.2);
+ --blush:var(--bg);--h:BE,"Century Gothic",sans-serif;--t:PJ,system-ui,sans-serif}
+html.oro{--acc:#D9AC45;--accd:#A27A16}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--blush);color:var(--ink);font:400 18px/1.6 var(--t);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--t);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+/* ---------- portada animada ---------- */
 .run{height:420vh;position:relative}
-.stage{--pad:24px;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:12px;padding:22px 24px 0;font:400 11px/1 var(--h);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;z-index:3;background:var(--blush);padding-bottom:14px}
+.stage{--pad:24px;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:22px 24px 14px;font:500 11px/1 var(--t);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;z-index:3;background:var(--bg)}
 .top span:last-child{color:var(--mut)}
-.cap{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 34px;background:var(--blush);z-index:2;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none}
+.vp{position:absolute;overflow:hidden;background:#c9d6dc;z-index:1}
+.vp img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;user-select:none;-webkit-user-drag:none}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:26px 24px 34px;background:var(--bg);z-index:2;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none}
 .cap.on{opacity:1;transform:none}
-.cap small{display:block;font:400 11px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
-.cap b{display:block;font:300 var(--fc,38px)/1.02 var(--h);letter-spacing:-.01em}
+.cap small{display:block;font:500 11px/1 var(--t);letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.cap b{display:block;font:400 var(--fc,38px)/1.04 var(--h);letter-spacing:-.005em}
 .cap p{margin:12px 0 0;max-width:32ch}
-.fin{position:absolute;left:0;right:0;bottom:0;padding:0 24px 26px;z-index:2;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
-.fin.on{opacity:1;transform:none}
-h1{font:300 var(--fs,54px)/.92 var(--h);letter-spacing:-.02em;margin:0}
-h1 span{display:block}h1 em{font-style:normal;font-weight:500}
-.rule{width:54px;height:1px;background:var(--ink);margin:calc(var(--fs,54px)*.36) 0 calc(var(--fs,54px)*.26)}
-.sub{max-width:30ch;margin:0}
-.cta{display:inline-block;margin-top:18px;font:500 13px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:7px}
-.hint{display:flex;align-items:center;gap:12px;margin-top:20px;font:400 11px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;font-style:normal}
+.hint{display:flex;align-items:center;gap:12px;margin-top:20px;font:500 11px/1 var(--t);letter-spacing:.2em;text-transform:uppercase;font-style:normal}
 .hint::after{content:"";display:block;height:1px;width:46px;background:var(--ink);animation:dn 1.8s ease-in-out infinite;transform-origin:left}
 @keyframes dn{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.hola{background:var(--blush);padding:10px 0 80px}
-.hola .ph{margin:0 0 0 24%}
-.hola img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 18%}
-.hola .tx{padding:28px 24px 0}
-.hola h2{font:300 clamp(40px,12vw,84px)/.96 var(--h);letter-spacing:-.02em;margin:0 0 16px}
-.hola h2 em{font-style:normal;font-weight:500}
-.hola p{max-width:34ch;margin:0}
-.tight .sub,.tight .rule{display:none}
-.tight .cta{margin-top:14px}
+.fin{position:absolute;left:0;right:0;bottom:0;padding:0 24px 26px;z-index:2;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.fin.on{opacity:1;transform:none}
+h1{font:400 var(--fs,54px)/.96 var(--h);letter-spacing:-.01em;margin:0}
+h1 span{display:block}h1 em,h2 em,h3 em{font-style:normal;color:var(--accd)}
+.rule{width:54px;height:2px;background:var(--acc);margin:calc(var(--fs,54px)*.34) 0 calc(var(--fs,54px)*.24)}
+.sub{max-width:30ch;margin:0}
+.cta{display:inline-block;margin-top:18px;font:500 13px/1 var(--t);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--acc);padding-bottom:7px}
+.stage:not(.wide) .fin{padding-bottom:82px}.stage:not(.wide) .cap{padding-bottom:86px}
+.tight .sub,.tight .rule{display:none}.tight .cta{margin-top:14px}
 .wide .cap{right:auto;top:var(--tb,50px);bottom:0;width:42%;padding:0 20px 0 var(--pad);display:flex;flex-direction:column;justify-content:center}
 .wide .fin{right:auto;top:var(--tb,50px);bottom:0;width:50%;padding:0 16px 0 var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .wide .top{padding:calc(var(--pad)*.55) var(--pad) 14px}
-.big .top{font-size:13.5px;letter-spacing:.24em}
-.big .sub{font-size:20px}
-@media(min-width:900px){
- .hola{padding:60px 0 0}.hola .w{display:grid;grid-template-columns:1fr 1fr;align-items:end}
- .hola .ph{margin:0;order:2}.hola img{aspect-ratio:auto;height:80vh}
- .hola .tx{padding:0 40px 90px 56px}
-}
-@media(prefers-reduced-motion:reduce){.run{height:auto}.stage{position:relative}}
-
-.vp{position:absolute;overflow:hidden;background:#d9c9c4;z-index:1}
-.vp img{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;max-width:none;user-select:none;-webkit-user-drag:none}
-.pie{padding:26px 24px 30px;font:400 11px/1.4 var(--t);color:var(--mut);text-align:center}
-
-/* ---------- resto del sitio ---------- */
-.nav{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;background:rgba(239,223,219,.96);border-bottom:1px solid rgba(20,43,71,.14);font:400 11px/1 var(--h);letter-spacing:.2em;text-transform:uppercase;transform:translateY(-110%);transition:transform .35s}
-.nav.on{transform:none}
-.nav a{color:var(--ink);text-decoration:none;white-space:nowrap}
-.nav .lk{display:none;gap:26px}
-.nav .go{border-bottom:1px solid var(--ink);padding-bottom:5px;font-weight:500}
-section[id]{scroll-margin-top:56px}
-.sec{padding:84px 24px}
-.sec .in{max-width:1120px;margin:0 auto}
-.pap{background:#FAF6F0}.osc{background:var(--ink);color:#FAF6F0}
-.ey{display:block;font:400 11px/1 var(--h);letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:18px}
-.osc .ey{color:var(--rosa)}
-.sec h2{font:300 clamp(40px,11.5vw,92px)/.96 var(--h);letter-spacing:-.02em;margin:0 0 22px}
-.sec h2 em{font-style:normal;font-weight:500}
-.lead{max-width:40ch;margin:0 0 44px;font-size:19px}
-.sello{list-style:none;margin:0;padding:0;border-top:1px solid rgba(20,43,71,.22)}
-.sello li{display:grid;grid-template-columns:54px 1fr;gap:6px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(20,43,71,.22)}
-.sello i{font:300 30px/1 var(--h);font-style:normal;color:var(--rosa)}
-.sello b{display:block;font:400 24px/1.15 var(--h);letter-spacing:-.005em}
-.sello span{display:block;margin-top:6px;color:var(--mut);font-size:16.5px;line-height:1.5}
-.cita{margin:56px 0 0;font:300 clamp(30px,8.4vw,60px)/1.08 var(--h);letter-spacing:-.015em;max-width:17ch}
-.cita em{font-style:normal;font-weight:500}
-.qa{display:grid;gap:0;border-top:1px solid rgba(20,43,71,.22)}
-.qa div{padding:26px 0;border-bottom:1px solid rgba(20,43,71,.22)}
-.qa h3{font:500 13px/1.3 var(--h);letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
-.qa p{margin:0;max-width:52ch}
+.big .top{font-size:12.5px}.big .sub{font-size:20px}
+/* ---------- sitio ---------- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;background:rgba(220,232,238,.96);border-bottom:1px solid var(--line);font:500 11px/1 var(--t);letter-spacing:.18em;text-transform:uppercase;transform:translateY(-110%);transition:transform .35s}
+.nav.on{transform:none}.nav a{color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav .lk{display:none;gap:26px}.nav .go{border-bottom:2px solid var(--acc);padding-bottom:5px}
+section[id]{scroll-margin-top:52px}
+.in{max-width:1160px;margin:0 auto}
+.sec{padding:76px 24px}
+.cl{background:var(--bg2)}
+.ey{display:block;font:500 11px/1 var(--t);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+h2{font:400 clamp(42px,12vw,96px)/.98 var(--h);letter-spacing:-.01em;margin:0 0 20px}
+.lead{max-width:38ch;margin:0;font-size:19px}
+/* hola */
+.hola{padding:20px 0 76px}
+.hola .ph{margin:0 0 0 22%}
+.hola .ph img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 18%}
+.hola .tx{padding:30px 24px 0}
+.hola p{max-width:34ch;margin:0}
+/* fotos a todo el ancho con título encima */
+.band{position:relative;height:74svh;min-height:420px;overflow:hidden;background:#243a52;color:#fff;display:flex;align-items:flex-end}
+.band>img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,28,48,.05) 30%,rgba(13,28,48,.72))}
+.band .tx{position:relative;z-index:1;padding:0 24px 40px;width:100%}
+.band .ey{color:#fff;opacity:.9}.band h2{margin:0;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.band h2 em{color:#fff}
+/* sello */
+.sello{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:0}
+.sello li{padding:26px 0;border-top:1px solid var(--line)}
+.sello i{display:block;font:400 64px/.9 var(--h);font-style:normal;color:var(--acc);margin-bottom:10px}
+.sello b{display:block;font:400 27px/1.12 var(--h)}
+.sello span{display:block;margin-top:8px;color:var(--mut);font-size:16.5px;line-height:1.5}
+.cita{margin:44px 0 0;padding-top:34px;border-top:2px solid var(--acc);font:400 clamp(32px,8.6vw,64px)/1.06 var(--h);max-width:16ch}
+/* mirada */
+.mir .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.qa{border-top:1px solid var(--line);margin-top:34px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:400 24px/1.15 var(--h)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font:400 30px/1 var(--h);color:var(--accd);flex:none;transition:transform .25s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa p{margin:0 0 24px;max-width:54ch}
+/* dos formas */
 .dos{display:grid;gap:0}
-.dos article{padding:34px 0;border-top:1px solid rgba(20,43,71,.22)}
-.dos article:last-child{border-bottom:1px solid rgba(20,43,71,.22)}
-.dos h3{font:300 clamp(30px,8vw,46px)/1.02 var(--h);letter-spacing:-.015em;margin:8px 0 14px}
-.dos h3 em{font-style:normal;font-weight:500}
-.dos p{margin:0 0 16px;max-width:44ch}
-.dos ul{list-style:none;margin:0;padding:0;font:400 12px/1.9 var(--h);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-.viajes{list-style:none;margin:0;padding:0;border-top:1px solid rgba(20,43,71,.22)}
-.viajes li{display:grid;grid-template-columns:1fr;gap:4px;padding:24px 0;border-bottom:1px solid rgba(20,43,71,.22)}
-.viajes small{font:400 11px/1 var(--h);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
-.viajes b{font:300 clamp(28px,7.6vw,44px)/1.05 var(--h);letter-spacing:-.015em}
-.viajes span{color:var(--mut);max-width:50ch}
-.msgs{display:grid;gap:0;border-top:1px solid rgba(250,246,240,.25)}
-.msgs p{margin:0;padding:26px 0;border-bottom:1px solid rgba(250,246,240,.25);font:300 clamp(24px,6.6vw,34px)/1.2 var(--h);letter-spacing:-.01em}
-.nota{margin:22px 0 0;font-size:14px;color:var(--rosa)}
-.fin2{padding:96px 24px 70px}
-.fin2 h2{font:300 clamp(46px,13.5vw,120px)/.94 var(--h);letter-spacing:-.02em;margin:0 0 20px}
-.fin2 h2 em{font-style:normal;font-weight:500}
-.wa{display:inline-flex;align-items:center;gap:14px;margin-top:10px;padding:18px 28px;background:var(--ink);color:#FAF6F0;text-decoration:none;font:500 13px/1 var(--h);letter-spacing:.2em;text-transform:uppercase}
+.dos article{position:relative;min-height:78svh;display:flex;align-items:flex-end;overflow:hidden;color:#fff;background:#243a52}
+.dos article>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dos article::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,28,48,0) 22%,rgba(13,28,48,.86) 78%)}
+.dos .tx{position:relative;z-index:1;padding:0 24px 36px}
+.dos .ey{color:#fff;opacity:.9}
+.dos h3{font:400 clamp(34px,9vw,54px)/1.02 var(--h);margin:0 0 14px;color:#fff}
+.dos p{margin:0 0 14px;max-width:44ch}
+.dos ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px;font:500 11.5px/1.9 var(--t);letter-spacing:.16em;text-transform:uppercase}
+.dos li::before{content:"";display:inline-block;width:14px;height:2px;background:var(--acc);vertical-align:middle;margin-right:8px}
+/* viajes */
+.viajes{list-style:none;margin:0;padding:0;display:grid;gap:44px}
+.viajes img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.viajes small{display:block;margin:16px 0 6px;font:500 11px/1 var(--t);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.viajes b{display:block;font:400 clamp(28px,7.6vw,40px)/1.05 var(--h)}
+.viajes span{display:block;margin-top:8px;color:var(--mut);max-width:46ch}
+/* opiniones */
+.osc{background:var(--ink);color:var(--onk)}
+.osc .ey{color:var(--acc)}.osc h2 em{color:var(--acc)}
+.msgs{display:grid;gap:0;border-top:1px solid rgba(243,247,248,.25);margin-top:30px}
+.msgs p{margin:0;padding:26px 0;border-bottom:1px solid rgba(243,247,248,.25);font:400 clamp(25px,6.8vw,36px)/1.18 var(--h)}
+.nota{margin:22px 0 0;font-size:14px;color:var(--acc)}
+/* contacto */
+.fin2{padding:90px 24px 70px}
+.fin2 h2{font-size:clamp(48px,14vw,124px)}
+.cara{width:150px;height:150px;border-radius:50%;object-fit:cover;margin-bottom:26px;border:3px solid var(--acc)}
+.wa{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:19px 30px;background:var(--ink);color:var(--onk);text-decoration:none;font:500 13px/1 var(--t);letter-spacing:.18em;text-transform:uppercase}
 .wa:hover{background:#0d1f35}
-.firma{display:flex;align-items:center;gap:16px;margin-top:54px}
-.firma img{width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none}
-.firma b{display:block;font:500 20px/1.2 var(--h)}
-.firma span{display:block;font-size:14.5px;color:var(--mut);line-height:1.45}
+.firma{margin-top:40px;font-size:15px;color:var(--mut);line-height:1.5}
+.firma b{display:block;font:400 26px/1.2 var(--h);color:var(--ink)}
+.pie{padding:26px 24px 96px;font:400 11px/1.6 var(--t);color:var(--mut);max-width:1160px;margin:0 auto}
+/* selector de la prueba de colores */
+.prueba{position:fixed;right:10px;bottom:12px;z-index:30;display:flex;align-items:center;gap:6px;padding:6px;background:#fff;box-shadow:0 6px 24px rgba(13,28,48,.22);font:500 11px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.prueba span{padding:0 8px 0 10px;color:var(--mut)}
+.prueba button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;background:transparent;color:var(--ink);padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.prueba button i{width:12px;height:12px;border-radius:50%;display:block}
+.prueba button[aria-pressed=true]{background:var(--ink);color:#fff}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .rv.in-v{opacity:1;transform:none}
+@media(max-width:720px){.prueba span{display:none}.prueba button{padding:9px 10px}}
 @media(min-width:900px){
  .nav{padding:18px 56px;font-size:12px}.nav .lk{display:flex}
- .sec{padding:130px 56px}.fin2{padding:150px 56px 100px}
- .two{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
- .two>header{position:sticky;top:110px}
+ .sec{padding:120px 56px}.fin2{padding:140px 56px 90px}.pie{padding:26px 56px 96px}
  .lead{font-size:20px}
- .sello li{grid-template-columns:80px 1fr;padding:28px 0}.sello b{font-size:30px}.sello i{font-size:38px}
- .dos{grid-template-columns:1fr 1fr;gap:0 70px}.dos article,.dos article:last-child{border-bottom:1px solid rgba(20,43,71,.22)}
- .viajes li{grid-template-columns:150px 1fr 1.1fr;align-items:baseline;gap:30px;padding:30px 0}
+ .hola{padding:70px 0 0}.hola .w{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+ .hola .ph{margin:0;order:2}.hola .ph img{aspect-ratio:auto;height:82vh}
+ .hola .tx{padding:0 40px 90px 56px}
+ .band{height:86vh}.band .tx{padding:0 56px 64px;max-width:1272px;margin:0 auto}
+ .sello{grid-template-columns:repeat(3,1fr);gap:0 56px;margin-top:56px}
+ .sello i{font-size:92px}
+ .mir .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
+ .mir .ph{position:sticky;top:96px}.mir .ph img{aspect-ratio:3/4}
+ .qa{margin-top:40px}.qa summary{font-size:28px}
+ .dos{grid-template-columns:1fr 1fr}.dos article{min-height:92vh}.dos .tx{padding:0 56px 60px}
+ .viajes{grid-template-columns:1fr 1fr;gap:64px 56px;margin-top:56px}
  .msgs{grid-template-columns:1fr 1fr;gap:0 70px}
+ .cara{width:190px;height:190px}
 }
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.run{height:auto}.stage{position:relative}.rv{opacity:1;transform:none}.band>img{top:0;height:100%}}
 </style></head><body>
+<nav class="nav" id="nav"><a href="#run">Catalina Rozas</a>
+ <span class="lk"><a href="#sello">Mi sello</a><a href="#mirada">Mi mirada</a><a href="#formas">Cómo viajar</a><a href="#viajes">Viajes</a><a href="#opiniones">Opiniones</a></span>
+ <a class="go" href="#contacto">Conversemos</a></nav>
 <section class="run" id="run">
  <div class="stage" id="stage">
   <div class="top"><span>Catalina Rozas</span><span>Diseñadora de viajes</span></div>
@@ -145,54 +173,55 @@ section[id]{scroll-margin-top:56px}
 </section>
 <section class="hola" id="hola"><div class="w">
  <figure class="ph"><img src="img/cata.jpg" alt="Catalina Rozas"></figure>
- <div class="tx"><h2>Hola, soy <em>la Cata</em></h2><p>Me gusta investigar a fondo los lugares y buscar un buen destino para mis clientes. Lo hago con tanta alegría como si yo fuese a ir también.</p></div>
+ <div class="tx rv"><span class="ey">Diseñadora de viajes</span><h2>Hola, soy <em>la Cata</em></h2><p>Me gusta investigar a fondo los lugares y buscar un buen destino para mis clientes. Lo hago con tanta alegría como si yo fuese a ir también.</p></div>
 </div></section>
 
-<nav class="nav" id="nav"><a href="#run">Catalina Rozas</a>
- <span class="lk"><a href="#sello">Mi sello</a><a href="#mirada">Mi mirada</a><a href="#formas">Cómo viajar</a><a href="#viajes">Viajes</a><a href="#opiniones">Opiniones</a></span>
- <a class="go" href="#contacto">Conversemos</a></nav>
+<div class="band" id="sello-foto"><img class="par" src="img/pano.jpg" alt="Florencia al atardecer, con el Duomo y el río Arno" loading="lazy">
+ <div class="tx rv"><span class="ey">Cómo trabajo</span><h2>Mi sello</h2></div></div>
+<section class="sec cl" id="sello"><div class="in">
+ <p class="lead rv">Seis cosas que no cambian, vayas donde vayas.</p>
+ <ol class="sello">
+  <li class="rv"><i>01</i><b>Planifico con todos los detalles</b></li>
+  <li class="rv"><i>02</i><b>Te atiendo personalmente</b><span>No delego tu viaje en otros.</span></li>
+  <li class="rv"><i>03</i><b>Sin mensajes automáticos ni robots</b></li>
+  <li class="rv"><i>04</i><b>Respondo tus mensajes</b><span>Por WhatsApp y por correo.</span></li>
+  <li class="rv"><i>05</i><b>Atenta durante el viaje</b><span>A lo que necesites, mientras estás allá.</span></li>
+  <li class="rv"><i>06</i><b>Viajas con seguro</b><span>Tengo trato directo con la aseguradora, y llevas los números de emergencias.</span></li>
+ </ol>
+ <p class="cita rv">Como el restaurante <em>atendido por su propio dueño</em>.</p>
+</div></section>
 
-<section class="sec pap" id="sello"><div class="in two">
- <header class="rv"><span class="ey">Cómo trabajo</span><h2>Mi <em>sello</em></h2><p class="lead">Seis cosas que no cambian, vayas donde vayas.</p></header>
+<section class="sec mir" id="mirada"><div class="in">
+ <figure class="ph rv" style="margin:0 0 34px"><img src="img/mirada.jpg" alt="La Gran Muralla china serpenteando por los cerros de Mutianyu" loading="lazy"></figure>
  <div>
-  <ol class="sello">
-   <li class="rv"><i>01</i><div><b>Planifico con todos los detalles</b></div></li>
-   <li class="rv"><i>02</i><div><b>Te atiendo personalmente</b><span>No delego tu viaje en otros.</span></div></li>
-   <li class="rv"><i>03</i><div><b>Sin mensajes automáticos ni robots</b></div></li>
-   <li class="rv"><i>04</i><div><b>Respondo tus mensajes</b><span>Por WhatsApp y por correo.</span></div></li>
-   <li class="rv"><i>05</i><div><b>Atenta durante el viaje</b><span>A lo que necesites, mientras estás allá.</span></div></li>
-   <li class="rv"><i>06</i><div><b>Viajas con seguro</b><span>Tengo trato directo con la aseguradora por cualquier problema, y llevas los números de emergencias.</span></div></li>
-  </ol>
-  <p class="cita rv">Como el restaurante <em>atendido por su propio dueño</em>.</p>
+  <header class="rv"><span class="ey">Historiadora del arte</span><h2>Mi <em>mirada</em></h2><p class="lead">Lo que siempre me preguntan antes de empezar.</p></header>
+  <div class="qa">
+   <details open><summary>¿Cómo llegaste a los viajes?</summary><p>Soy historiadora del arte de profesión, y tanto mis recorridos por el mundo como la búsqueda por la belleza me llevaron finalmente al turismo. Desde el 2016 trabajo con los mejores operadores de Chile.</p></details>
+   <details><summary>¿Qué le suma la historia del arte a un viaje?</summary><p>Le da consistencia a los destinos en los que asesoro a mis clientes: contexto histórico y consejos para observar.</p></details>
+   <details><summary>¿Y tu paso por diseño y arquitectura?</summary><p>Me sirve para elegir ciudades con patrimonio arquitectónico, buscar alojamiento bien ubicado, con espacialidad y terminaciones de calidad, y hacer presentaciones con gráfica clara y bonita.</p></details>
+   <details><summary>¿Viajera o turista?</summary><p>Viajera. Pasé más de un año viajando por el mundo y viviendo en distintas ciudades. Ese gusto por estar en otros países lo transmito a mis clientes a la hora de elegir un destino.</p></details>
+   <details><summary>¿Y si no conoces el destino?</summary><p>Los destinos que no he conocido los investigo a fondo para dar los consejos que necesiten mis clientes.</p></details>
+  </div>
  </div>
 </div></section>
 
-<section class="sec" id="mirada"><div class="in two">
- <header class="rv"><span class="ey">Historiadora del arte</span><h2>Mi <em>mirada</em></h2><p class="lead">Lo que siempre me preguntan antes de empezar.</p></header>
- <div class="qa">
-  <div class="rv"><h3>¿Cómo llegaste a los viajes?</h3><p>Soy historiadora del arte de profesión, y tanto mis recorridos por el mundo como la búsqueda por la belleza me llevaron finalmente al turismo. Desde el 2016 trabajo con los mejores operadores de Chile.</p></div>
-  <div class="rv"><h3>¿Qué le suma la historia del arte a un viaje?</h3><p>Le da consistencia a los destinos en los que asesoro a mis clientes: contexto histórico y consejos para observar.</p></div>
-  <div class="rv"><h3>¿Y tu paso por diseño y arquitectura?</h3><p>Me sirve para elegir ciudades con patrimonio arquitectónico, buscar alojamiento bien ubicado, con espacialidad y terminaciones de calidad, y hacer presentaciones con gráfica clara y bonita.</p></div>
-  <div class="rv"><h3>¿Viajera o turista?</h3><p>Viajera. Pasé más de un año viajando por el mundo y viviendo en distintas ciudades. Ese gusto por estar en otros países lo transmito a mis clientes a la hora de elegir un destino.</p></div>
-  <div class="rv"><h3>¿Y si no conoces el destino?</h3><p>Los destinos que no he conocido los investigo a fondo para dar los consejos que necesiten mis clientes.</p></div>
- </div>
-</div></section>
-
-<section class="sec pap" id="formas"><div class="in">
- <header class="rv"><span class="ey">Tú eliges</span><h2>Dos formas de <em>viajar conmigo</em></h2></header>
+<section id="formas">
+ <div class="sec cl" style="padding-bottom:44px"><div class="in rv"><span class="ey">Tú eliges</span><h2 style="margin:0">Dos formas de <em>viajar conmigo</em></h2></div></div>
  <div class="dos">
-  <article class="rv"><span class="ey">A tu medida</span><h3>Viajes a la medida, <em>con mirada cultural</em></h3><p>Un diseño exhaustivo, con búsqueda de rutas nuevas para que viajes a tu ritmo. Cobro un fee por el diseño. Al final recibes una app con el itinerario detallado día a día, recomendaciones y tus boletos de tren o arriendos de auto.</p><ul><li>Europa</li><li>Medio Oriente</li><li>Destinos históricos</li><li>Latinoamérica</li></ul></article>
-  <article class="rv"><span class="ey">Playa y descanso</span><h3>Escapadas <em>todo incluido</em></h3><p>Paquetes al Caribe en All Inclusive, al mismo precio que cualquier agencia que encuentres en la web. La comisión la recibo del operador: no hay recargo para ti.</p><ul><li>Mismo precio final</li><li>Mismas condiciones</li><li>Conmigo de respaldo</li></ul></article>
+  <article><img src="img/ciudad.jpg" alt="Tejados de Florencia y los cerros de la Toscana" loading="lazy"><div class="tx rv"><span class="ey">A tu medida</span><h3>Viajes a la medida, con mirada cultural</h3><p>Un diseño exhaustivo, con búsqueda de rutas nuevas para que viajes a tu ritmo. Cobro un fee por el diseño y recibes una app con el itinerario día a día.</p><ul><li>Europa</li><li>Medio Oriente</li><li>Destinos históricos</li><li>Latinoamérica</li></ul></div></article>
+  <article><img src="img/playa.jpg" alt="Playa de aguas turquesa en Tulum, con el templo maya sobre las rocas" loading="lazy"><div class="tx rv"><span class="ey">Playa y descanso</span><h3>Escapadas todo incluido</h3><p>Paquetes al Caribe en All Inclusive, al mismo precio que cualquier agencia que encuentres en la web. La comisión la recibo del operador: no hay recargo para ti.</p><ul><li>Mismo precio final</li><li>Mismas condiciones</li><li>Conmigo de respaldo</li></ul></div></article>
  </div>
-</div></section>
+</section>
 
+<div class="band" id="viajes-foto"><img class="par" src="img/egipto.jpg" alt="Las pirámides de Guiza en el desierto, con una caravana de camellos" loading="lazy">
+ <div class="tx rv"><span class="ey">Algunos de los últimos</span><h2>Viajes que he diseñado</h2></div></div>
 <section class="sec" id="viajes"><div class="in">
- <header class="rv"><span class="ey">Algunos de los últimos</span><h2>Viajes que he <em>diseñado</em></h2><p class="lead">Cada uno partió de una conversación.</p></header>
+ <p class="lead rv">Cada uno partió de una conversación.</p>
  <ul class="viajes">
-  <li class="rv"><small>16 días</small><b>Europa en cinco ciudades</b><span>Madrid, Barcelona, París, Florencia y Roma, con trenes entre ciudades y hoteles a pasos de todo.</span></li>
-  <li class="rv"><small>Abril</small><b>Egipto, con escala en Madrid</b><span>El Cairo, las pirámides y el Nilo en barco, de templo en templo.</span></li>
-  <li class="rv"><small>22 días</small><b>China y Hong Kong</b><span>Siete ciudades con vuelos directos y unos días en Barcelona para descansar del cambio de hora.</span></li>
-  <li class="rv"><small>En familia</small><b>Los Ángeles y el Pacífico mexicano</b><span>Unos días en la ciudad y después un crucero en familia hasta Los Cabos.</span></li>
+  <li class="rv"><img src="img/v-europa.jpg" alt="Florencia desde el Piazzale Michelangelo" loading="lazy"><small>16 días</small><b>Europa en cinco ciudades</b><span>Madrid, Barcelona, París, Florencia y Roma, con trenes entre ciudades y hoteles a pasos de todo.</span></li>
+  <li class="rv"><img src="img/v-egipto.jpg" alt="Pirámides de Guiza" loading="lazy"><small>Abril</small><b>Egipto, con escala en Madrid</b><span>El Cairo, las pirámides y el Nilo en barco, de templo en templo.</span></li>
+  <li class="rv"><img src="img/v-china.jpg" alt="La Gran Muralla en Mutianyu" loading="lazy"><small>22 días</small><b>China y Hong Kong</b><span>Siete ciudades con vuelos directos y unos días en Barcelona para descansar del cambio de hora.</span></li>
+  <li class="rv"><img src="img/v-cabos.jpg" alt="El Arco de Cabo San Lucas" loading="lazy"><small>En familia</small><b>Los Ángeles y el Pacífico mexicano</b><span>Unos días en la ciudad y después un crucero en familia hasta Los Cabos.</span></li>
  </ul>
 </div></section>
 
@@ -209,14 +238,19 @@ section[id]{scroll-margin-top:56px}
  <p class="nota">Mensajes reales de mis viajeros, tal como llegaron a mi WhatsApp.</p>
 </div></section>
 
-<section class="fin2" id="contacto"><div class="in" style="max-width:1120px;margin:0 auto">
+<section class="fin2" id="contacto"><div class="in">
+ <img class="cara rv" src="img/cata-pixar.jpg" alt="Catalina Rozas, en versión animada" width="190" height="190" loading="lazy">
  <span class="ey rv">Conversemos</span>
  <h2 class="rv">¿Armamos tu <em>viaje</em>?</h2>
- <p class="lead rv" style="margin-bottom:26px">Seguridad, contenido y cero estrés. Mándame un mensajito y nos ponemos a organizar tu viaje.</p>
+ <p class="lead rv">Seguridad, contenido y cero estrés. Mándame un mensajito y nos ponemos a organizar tu viaje.</p>
  <a class="wa rv" href="https://wa.me/56973764358" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
- <div class="firma rv"><img src="img/cata-pixar.jpg" alt="Catalina Rozas, versión animada" width="76" height="76" loading="lazy"><div><b>Catalina Rozas</b><span>Diseñadora de viajes · Historiadora del arte<br>+56 9 7376 4358</span></div></div>
+ <p class="firma rv"><b>Catalina Rozas</b>Diseñadora de viajes · Historiadora del arte<br>+56 9 7376 4358</p>
 </div></section>
-<footer class="pie">Foto de la cúpula: Nan Palmero · CC BY 2.0 · Wikimedia Commons</footer>
+<footer class="pie">Fotos (Wikimedia Commons). Cúpula y tejados de Florencia, y Florencia al atardecer: Nan Palmero, CC BY 2.0 · Pirámides de Guiza: kallerna, CC BY-SA 3.0 · Gran Muralla en Mutianyu: edward stojakovic, CC BY 2.0 · Tulum: Martin Falbisoner, CC BY-SA 4.0 · El Arco de Cabo San Lucas: rainer schmidt, CC BY 3.0.</footer>
+
+<div class="prueba" role="group" aria-label="Prueba de colores"><span>Prueba de colores</span>
+ <button type="button" data-t="" aria-pressed="true"><i style="background:#C79A9A"></i>Rosa</button>
+ <button type="button" data-t="oro" aria-pressed="false"><i style="background:#D9AC45"></i>Oro</button></div>
 <script>
 (function(){
  var run=document.getElementById('run'),st=document.getElementById('stage'),vp=document.getElementById('vp'),
@@ -287,14 +321,19 @@ section[id]{scroll-margin-top:56px}
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(re);
  draw();
 })();
-
 (function(){
- var nav=document.getElementById('nav'),run=document.getElementById('run');
- function f(){nav.classList.toggle('on',run.getBoundingClientRect().bottom<60)}
- addEventListener('scroll',f,{passive:true});f();
+ var nav=document.getElementById('nav'),run=document.getElementById('run'),par=[].slice.call(document.querySelectorAll('.par')),tk=false;
+ function f(){tk=false;nav.classList.toggle('on',run.getBoundingClientRect().bottom<60);
+  var vh=innerHeight;for(var i=0;i<par.length;i++){var r=par[i].parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+   var p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);par[i].style.transform='translate3d(0,'+(p*-9).toFixed(2)+'%,0)'}}
+ addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});f();
  var els=[].slice.call(document.querySelectorAll('.rv'));
- if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in-v')});return}
- var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in-v');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
- els.forEach(function(e){io.observe(e)});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in-v');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})}
+ else els.forEach(function(e){e.classList.add('in-v')});
+ // prueba de colores: rosa u oro
+ var bs=[].slice.call(document.querySelectorAll('.prueba button'));
+ function set(t){document.documentElement.classList.toggle('oro',t==='oro');bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))})}
+ bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.t)})});
+ if(location.hash==='#oro')set('oro');
 })();
 </script></body></html>
