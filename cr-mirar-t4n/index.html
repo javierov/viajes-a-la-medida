@@ -19,9 +19,8 @@
    COLOR: celeste claro de fondo, azul marino para lo fuerte, un solo acento (rosa viejo u oro, a elegir).
    LETRA: Belleza en títulos (fina, elegante, sin serif clásica) y Plus Jakarta Sans en textos.
    FOTOS: solo reales, a todo el ancho, con el título encima en blanco. */
-:root{--bg:#DCE8EE;--bg2:#F3F7F8;--ink:#142B47;--mut:#48586f;--acc:#C79A9A;--accd:#A46C6D;--onk:#F3F7F8;--line:rgba(20,43,71,.2);
+:root{--bg:#DCE8EE;--bg2:#F3F7F8;--ink:#142B47;--mut:#48586f;--acc:#D9AC45;--accd:#A27A16;--onk:#F3F7F8;--line:rgba(20,43,71,.2);
  --blush:var(--bg);--h:BE,"Century Gothic",sans-serif;--t:PJ,system-ui,sans-serif}
-html.oro{--acc:#D9AC45;--accd:#A27A16}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--t);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
@@ -125,15 +124,8 @@ h2{font:400 clamp(42px,12vw,96px)/.98 var(--h);letter-spacing:-.01em;margin:0 0 
 .firma{margin-top:40px;font-size:15px;color:var(--mut);line-height:1.5}
 .firma b{display:block;font:400 26px/1.2 var(--h);color:var(--ink)}
 .pie{padding:26px 24px 96px;font:400 11px/1.6 var(--t);color:var(--mut);max-width:1160px;margin:0 auto}
-/* selector de la prueba de colores */
-.prueba{position:fixed;right:10px;bottom:12px;z-index:30;display:flex;align-items:center;gap:6px;padding:6px;background:#fff;box-shadow:0 6px 24px rgba(13,28,48,.22);font:500 11px/1 var(--t);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.prueba span{padding:0 8px 0 10px;color:var(--mut)}
-.prueba button{font:inherit;letter-spacing:inherit;text-transform:inherit;border:0;background:transparent;color:var(--ink);padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:7px}
-.prueba button i{width:12px;height:12px;border-radius:50%;display:block}
-.prueba button[aria-pressed=true]{background:var(--ink);color:#fff}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .rv.in-v{opacity:1;transform:none}
-@media(max-width:720px){.prueba{right:8px;bottom:8px;padding:4px;gap:2px}.prueba span{display:none}.prueba button{padding:7px 8px;font-size:10px}}
 @media(min-width:900px){
  .nav{padding:18px 56px;font-size:12px}.nav .lk{display:flex}
  .sec{padding:120px 56px}.fin2{padding:140px 56px 90px}.pie{padding:26px 56px 96px}
@@ -248,9 +240,7 @@ h2{font:400 clamp(42px,12vw,96px)/.98 var(--h);letter-spacing:-.01em;margin:0 0 
 </div></section>
 <footer class="pie">Fotos (Wikimedia Commons). Cúpula y tejados de Florencia, y Florencia al atardecer: Nan Palmero, CC BY 2.0 · Pirámides de Guiza: kallerna, CC BY-SA 3.0 · Gran Muralla en Mutianyu: edward stojakovic, CC BY 2.0 · Tulum: Martin Falbisoner, CC BY-SA 4.0 · El Arco de Cabo San Lucas: rainer schmidt, CC BY 3.0.</footer>
 
-<div class="prueba" role="group" aria-label="Prueba de colores"><span>Prueba de colores</span>
- <button type="button" data-t="" aria-pressed="true"><i style="background:#C79A9A"></i>Rosa</button>
- <button type="button" data-t="oro" aria-pressed="false"><i style="background:#D9AC45"></i>Oro</button></div>
+
 <script>
 (function(){
  var run=document.getElementById('run'),st=document.getElementById('stage'),vp=document.getElementById('vp'),
@@ -330,10 +320,5 @@ h2{font:400 clamp(42px,12vw,96px)/.98 var(--h);letter-spacing:-.01em;margin:0 0 
  var els=[].slice.call(document.querySelectorAll('.rv'));
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in-v');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})}
  else els.forEach(function(e){e.classList.add('in-v')});
- // prueba de colores: rosa u oro
- var bs=[].slice.call(document.querySelectorAll('.prueba button'));
- function set(t){document.documentElement.classList.toggle('oro',t==='oro');bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===t))})}
- bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.t)})});
- if(location.hash==='#oro')set('oro');
 })();
 </script></body></html>
